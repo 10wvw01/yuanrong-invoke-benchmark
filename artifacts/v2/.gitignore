@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/20261201-v2-kvm/
+/20261201-v2-kvm/**/*.out
+/20261201-v2-kvm/**/logs/
+/20261201-v2-kvm/**/perf.data
+/20261201-v2-kvm/**/*-console.log
+/20261201-v2-kvm/**/*.local

@@ -1,0 +1,44 @@
+{
+  "started": "2026-11-30T16:34:21.802069+00:00",
+  "cold_sample": 8,
+  "before": [],
+  "status": "verified",
+  "job_id": "job-03fb3334",
+  "after_a": [
+    3249240
+  ],
+  "A": {
+    "pid": 3249240,
+    "instance_id": "24ca7700-0000-4000-8081-b717c6e02fd3",
+    "runtime_id": "runtime-24ca7700-0000-4000-8081-b717c6e02fd3-000000001733",
+    "pid_namespace": "pid:[4026531836]",
+    "time_namespace": "time:[4026531834]",
+    "boot_id": "0a07d6a0-3360-4ac5-80e7-afb274f04fee",
+    "log_dir": "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/datasystem-client-logs",
+    "role": "A",
+    "process_start_ticks": 1595706582,
+    "process_start_utc": "2026-11-30T16:34:20.820000+00:00"
+  },
+  "B": {
+    "pid": 3249325,
+    "instance_id": "bdcbc7ce-8091-4477-8000-00000000b861",
+    "runtime_id": "runtime-bdcbc7ce-8091-4477-8000-00000000b861-caf1dca1d4f2",
+    "process_start_ticks": 1595706611,
+    "process_start_utc": "2026-11-30T16:34:21.110000+00:00",
+    "inherited_log_dir": "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/datasystem-client-logs"
+  },
+  "remaining_new_children": [],
+  "ds_clients_logged": {
+    "A": true,
+    "B": true,
+    "Driver": false
+  },
+  "ds_metrics_written": true,
+  "counts": {
+    "cold": 1,
+    "warmup": 0,
+    "hot": 0
+  },
+  "validated": 1,
+  "ended": "2026-11-30T16:34:22.815583+00:00"
+}

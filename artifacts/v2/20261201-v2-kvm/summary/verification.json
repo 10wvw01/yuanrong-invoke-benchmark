@@ -1,0 +1,14 @@
+{
+  "formal_cold": 30,
+  "formal_warmup": 60,
+  "formal_hot": 3000,
+  "extra_warmup": 6,
+  "validated": 3096,
+  "unique_job_ids": 30,
+  "unique_runtime_pids": 60,
+  "unique_object_ids": 6192,
+  "diagnostic_repeat_jobs": 10,
+  "analyzed_diagnostic_calls": 20,
+  "root_kv_metrics_errors_in_archived_logs": 0,
+  "diagnostic_closure_error_max_ns": 0
+}

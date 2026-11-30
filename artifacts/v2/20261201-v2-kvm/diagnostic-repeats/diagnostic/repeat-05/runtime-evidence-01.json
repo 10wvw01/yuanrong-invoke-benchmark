@@ -1,0 +1,58 @@
+{
+  "started": "2026-11-30T16:35:55.901164+00:00",
+  "cold_sample": 1,
+  "before": [],
+  "status": "verified",
+  "job_id": "job-67c30281",
+  "after_a": [
+    3253513
+  ],
+  "A": {
+    "pid": 3253513,
+    "instance_id": "e919809b-0000-4000-8000-20c52def88bd",
+    "runtime_id": "runtime-e919809b-0000-4000-8000-20c52def88bd-9906b032bd13",
+    "pid_namespace": "pid:[4026531836]",
+    "time_namespace": "time:[4026531834]",
+    "boot_id": "0a07d6a0-3360-4ac5-80e7-afb274f04fee",
+    "log_dir": "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/datasystem-client-logs",
+    "role": "A",
+    "process_start_ticks": 1595715993,
+    "process_start_utc": "2026-11-30T16:35:54.930000+00:00"
+  },
+  "B": {
+    "pid": 3253608,
+    "instance_id": "2f4a8a9b-0000-4000-8000-55260962b3c0",
+    "runtime_id": "runtime-2f4a8a9b-0000-4000-8000-55260962b3c0-00000000003b",
+    "process_start_ticks": 1595716063,
+    "process_start_utc": "2026-11-30T16:35:55.630000+00:00",
+    "inherited_log_dir": "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/datasystem-client-logs"
+  },
+  "loaded_clients": {
+    "Driver": [
+      "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+      "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/.datasystem-build.9rH35R8W/datasystem-log.so"
+    ],
+    "A": [
+      "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+      "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/.datasystem-build.9rH35R8W/datasystem-log.so"
+    ],
+    "B": [
+      "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+      "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/.datasystem-build.9rH35R8W/datasystem-log.so"
+    ]
+  },
+  "remaining_new_children": [],
+  "ds_clients_logged": {
+    "A": true,
+    "B": true,
+    "Driver": false
+  },
+  "ds_metrics_written": true,
+  "counts": {
+    "cold": 1,
+    "warmup": 20,
+    "hot": 1
+  },
+  "validated": 22,
+  "ended": "2026-11-30T16:35:59.843156+00:00"
+}
