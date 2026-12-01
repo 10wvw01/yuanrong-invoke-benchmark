@@ -1,0 +1,4 @@
+probe_group,cold_or_hot,control_group,control_n,diag_n,control_mean_ms,diag_mean_ms,overhead_percent
+G4,hot,Control,100,100,11.66025695,14.74801173,26.481018327816507
+G5,cold,Control-G5,10,10,165.5608229,193.6542102,16.968620237511512
+G5,hot,Control-G5,100,100,18.62963647,16.28762226,-12.571443429781548

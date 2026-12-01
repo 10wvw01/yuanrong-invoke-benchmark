@@ -1,0 +1,54 @@
+2026-12-01 21:18:33.477 | INFO    | yr.cli.main:start:233 - Starting yr in master mode
+2026-12-01 21:18:33.493 | INFO    | yr.cli.utils:port_or_free:86 - port 32380 is occupied, use 42711 instead
+2026-12-01 21:18:33.493 | INFO    | yr.cli.utils:port_or_free:86 - port 32379 is occupied, use 53853 instead
+2026-12-01 21:18:33.493 | INFO    | yr.cli.utils:port_or_free:86 - port 12123 is occupied, use 38477 instead
+2026-12-01 21:18:33.493 | INFO    | yr.cli.utils:port_or_free:86 - port 31501 is occupied, use 50531 instead
+2026-12-01 21:18:33.493 | INFO    | yr.cli.utils:port_or_free:86 - port 22770 is occupied, use 37545 instead
+2026-12-01 21:18:33.493 | INFO    | yr.cli.utils:port_or_free:86 - port 22772 is occupied, use 42853 instead
+2026-12-01 21:18:33.494 | INFO    | yr.cli.utils:port_or_free:86 - port 22773 is occupied, use 39549 instead
+2026-12-01 21:18:33.494 | INFO    | yr.cli.utils:port_or_free:86 - port 22774 is occupied, use 57407 instead
+2026-12-01 21:18:33.494 | INFO    | yr.cli.utils:port_or_free:86 - port 58866 is occupied, use 44107 instead
+2026-12-01 21:18:33.590 | INFO    | yr.cli.system_launcher:start_all:449 - Starting system components...
+2026-12-01 21:18:33.590 | INFO    | yr.cli.system_launcher:_prepare_environment:693 - Created symlink /tmp/yr25.OMfNmzp2/latest -> /tmp/yr25.OMfNmzp2/20261201_211833
+2026-12-01 21:18:33.654 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:855 - Waiting for cluster to be ready...
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:865 - ✅ All components are healthy!
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:904 - Component Status:
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:905 - ------------------------------------------------------------
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:906 - Component            PID      Status
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:907 - ------------------------------------------------------------
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - etcd                 3961550  healthy
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_master            3961983  healthy
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_worker            3961568  healthy
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_master      3961938  healthy
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_proxy       3962430  healthy
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_agent       3962544  healthy
+2026-12-01 21:18:48.160 | INFO    | yr.cli.system_launcher:_print_status_from_session:913 - ------------------------------------------------------------
+To join an existing cluster, execute the following commands in your shell on worker nodes:
+
+yr start -s 'values.etcd.address=[ { ip = "10.3.0.8", peer_port = "42711", port = "53853" }, ]' -s 'values.ds_master.ip="10.3.0.8"' -s 'values.ds_master.port="38477"' -s 'values.function_master.ip="10.3.0.8"' -s 'values.function_master.global_scheduler_port="37545"'
+
+OR
+
+mkdir -p /etc/yuanrong/ && cat << EOF > /etc/yuanrong/config.toml && yr start
+[values.etcd]
+address = [
+    { ip = "10.3.0.8", peer_port = "42711", port = "53853" },
+]
+
+[values.ds_master]
+ip = "10.3.0.8"
+port = "38477"
+
+[values.function_master]
+ip = "10.3.0.8"
+global_scheduler_port = "37545"
+
+EOF
+
+OR
+
+yr start --master_address http://10.3.0.8:37545
+
+NOTE: If you have your own config file or additional -s overrides, merge them with the generated config and include the merged --config/-s options in the yr start command.
+
+❕Check logs in /tmp/yr25.OMfNmzp2/20261201_211833/logs for details.

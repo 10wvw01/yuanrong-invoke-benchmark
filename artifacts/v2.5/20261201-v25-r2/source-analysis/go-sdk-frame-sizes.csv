@@ -1,0 +1,49 @@
+state,group,object,sample_count,min_bytes,mean_bytes,max_bytes
+cold,Control,A completion,30,582,582.000000,582
+cold,Control,B completion,30,332,332.000000,332
+cold,Control,B input reference value,30,47,47.000000,47
+cold,Control-G3,A completion,30,582,582.000000,582
+cold,Control-G3,B completion,30,332,332.000000,332
+cold,Control-G3,B input reference value,30,47,47.000000,47
+cold,Control-G5,A completion,30,582,582.000000,582
+cold,Control-G5,B completion,30,332,332.000000,332
+cold,Control-G5,B input reference value,30,47,47.000000,47
+cold,G0,A completion,30,582,582.000000,582
+cold,G0,B completion,30,332,332.000000,332
+cold,G0,B input reference value,30,47,47.000000,47
+cold,G2,A completion,30,614,614.000000,614
+cold,G2,B completion,30,364,364.000000,364
+cold,G2,B input reference value,30,47,47.000000,47
+cold,G3,A completion,30,614,614.000000,614
+cold,G3,B completion,30,364,364.000000,364
+cold,G3,B input reference value,30,47,47.000000,47
+cold,G4,A completion,30,722,722.000000,722
+cold,G4,B completion,30,472,472.000000,472
+cold,G4,B input reference value,30,47,47.000000,47
+cold,G5,A completion,30,675,675.000000,675
+cold,G5,B completion,30,364,364.000000,364
+cold,G5,B input reference value,30,47,47.000000,47
+hot,Control,A completion,300,582,582.000000,582
+hot,Control,B completion,300,332,332.000000,332
+hot,Control,B input reference value,300,47,47.000000,47
+hot,Control-G3,A completion,300,582,582.000000,582
+hot,Control-G3,B completion,300,332,332.000000,332
+hot,Control-G3,B input reference value,300,47,47.000000,47
+hot,Control-G5,A completion,300,582,582.000000,582
+hot,Control-G5,B completion,300,332,332.000000,332
+hot,Control-G5,B input reference value,300,47,47.000000,47
+hot,G0,A completion,3000,582,582.000000,582
+hot,G0,B completion,3000,332,332.000000,332
+hot,G0,B input reference value,3000,47,47.000000,47
+hot,G2,A completion,300,614,614.000000,614
+hot,G2,B completion,300,364,364.000000,364
+hot,G2,B input reference value,300,47,47.000000,47
+hot,G3,A completion,300,614,614.000000,614
+hot,G3,B completion,300,364,364.000000,364
+hot,G3,B input reference value,300,47,47.000000,47
+hot,G4,A completion,300,722,722.000000,722
+hot,G4,B completion,300,472,472.000000,472
+hot,G4,B input reference value,300,47,47.000000,47
+hot,G5,A completion,300,675,675.000000,675
+hot,G5,B completion,300,364,364.000000,364
+hot,G5,B input reference value,300,47,47.000000,47

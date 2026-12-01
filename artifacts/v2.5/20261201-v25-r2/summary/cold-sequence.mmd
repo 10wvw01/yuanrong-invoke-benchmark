@@ -1,0 +1,35 @@
+sequenceDiagram
+participant L0 as Driver
+participant L1 as Worker A
+participant L2 as Function Proxy
+participant L3 as Local Scheduler
+participant L4 as Function Agent
+participant L5 as Runtime Manager
+participant L6 as Worker B
+participant L7 as Data System
+L0->>L1: 异步 Invoke A、同步 Get A completion · 未测
+L1->>L1: 生成 10KB 随机 ASCII · 未测
+L1->>L7: A PUT 10KB 原生调用，取得 ref1 · 2.182813 ms
+L1->>L1: T0 至原生任务提交入口 P1 · 0.176428 ms
+L1->>L2: 按需创建 B 实例 · 未测
+L2->>L3: 本地资源选择 · 未测
+L2->>L4: 部署 B 的请求 · 未测
+L4->>L5: 启动 Go Worker B · 未测
+L5->>L6: 创建进程并加载 Go POSIX 插件 · 未测
+L6->>L6: Go 原生 CInit 入口至返回 · 7.105954 ms
+L1->>L2: 原生分发调用 P2 · 未测
+L2->>L6: 转发 Call，Go Runtime 接收 · 未测
+L1->>L6: P2 经 Proxy 到 Go 执行回调的合计 · 1.672619 ms
+L6->>L6: Go 执行回调至 B 业务入口 P3 · 0.039764 ms
+L6->>L7: GET 10KB · 66.168576 ms
+L6->>L6: 校验 ASCII · 0.007079 ms
+L6->>L6: 累加 20,000 次 · 0.011363 ms
+L6->>L6: 追加 10KB 字符 B · 0.091676 ms
+L6->>L7: PUT 20KB，取得 ref2 · 2.552309 ms
+L6->>L7: 发布包含 ref2 管理关系的独立 completion · 1.582679 ms
+L6->>L2: 发送 CallResult · 未测
+L2->>L1: 回传结果就绪通知 · 未测
+L1->>L7: 同步 Get completion（含等待） · 214.009189 ms
+L1->>L1: Go 帧及 JSON 解码 · 0.234845 ms
+L1->>L7: 恢复 ref2 引用，至 T1 · 1.566802 ms
+L1->>L7: 校验原对象及输出，移交 ref2 至 Driver · 未测

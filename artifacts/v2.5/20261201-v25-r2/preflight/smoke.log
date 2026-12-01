@@ -1,0 +1,17 @@
+GO_POC_SESSION /tmp/yr25.OMfNmzp2
+GO_MATRIX_START round=1 group=G0
+GO_MATRIX_COMPLETE round=1 group=G0 cold=1 hot=2
+GO_MATRIX_START round=1 group=G2
+GO_MATRIX_COMPLETE round=1 group=G2 cold=1 hot=2
+GO_MATRIX_START round=1 group=Control
+GO_MATRIX_COMPLETE round=1 group=Control cold=1 hot=2
+GO_MATRIX_START round=1 group=G3
+GO_MATRIX_COMPLETE round=1 group=G3 cold=1 hot=2
+GO_MATRIX_START round=1 group=Control-G3
+GO_MATRIX_COMPLETE round=1 group=Control-G3 cold=1 hot=2
+GO_MATRIX_START round=1 group=G4
+GO_MATRIX_COMPLETE round=1 group=G4 cold=1 hot=2
+GO_MATRIX_START round=1 group=G5
+GO_MATRIX_COMPLETE round=1 group=G5 cold=1 hot=2
+GO_MATRIX_START round=1 group=Control-G5
+GO_MATRIX_COMPLETE round=1 group=Control-G5 cold=1 hot=2

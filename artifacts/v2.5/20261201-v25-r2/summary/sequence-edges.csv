@@ -1,0 +1,48 @@
+edge_id,cold_or_hot,stage,sender,receiver,operation,metric,mean_ms,p50_ms,p95_ms,p99_ms,sample_count,probe_group,measurement_status,evidence,experiment_version
+C01,cold,计时外,Driver,Worker A,异步 Invoke A、同步 Get A completion,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C02,cold,计时外,Worker A,Worker A,生成 10KB 随机 ASCII,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C03,cold,计时外,Worker A,Data System,A PUT 10KB 原生调用，取得 ref1,PRE_A_PUT_NATIVE,2.1828130000000003,0.8990495000000001,12.368608699999996,15.162528310000003,30,G4,MEASURED,audited-samples.jsonl,V2.5
+C04,cold,M01,Worker A,Worker A,T0 至原生任务提交入口 P1,M01,0.17642839999999999,0.154091,0.2592943999999999,0.4425367800000002,30,G2,MEASURED,audited-samples.jsonl,V2.5
+C05,cold,M02,Worker A,Function Proxy,按需创建 B 实例,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C06,cold,M02,Function Proxy,Local Scheduler,本地资源选择,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C07,cold,M02,Function Proxy,Function Agent,部署 B 的请求,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C08,cold,M02,Function Agent,Runtime Manager,启动 Go Worker B,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C09,cold,M02,Runtime Manager,Worker B,创建进程并加载 Go POSIX 插件,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C10,cold,M02,Worker B,Worker B,Go 原生 CInit 入口至返回,S_INIT,7.1059539,6.360791,12.561045399999998,14.387235650000001,30,G3,MEASURED,audited-samples.jsonl,V2.5
+C11,cold,M03,Worker A,Function Proxy,原生分发调用 P2,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C12,cold,M03,Function Proxy,Worker B,转发 Call，Go Runtime 接收,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C13,cold,M03,Worker A,Worker B,P2 经 Proxy 到 Go 执行回调的合计,D_DISPATCH,1.6726187000000001,1.0543795,4.177283149999999,6.403120840000002,30,G3,MEASURED,audited-samples.jsonl,V2.5
+C14,cold,M03,Worker B,Worker B,Go 执行回调至 B 业务入口 P3,D_CALLBACK,0.039763766666666665,0.0245925,0.09395024999999985,0.22963726000000012,30,G3,MEASURED,audited-samples.jsonl,V2.5
+C15,cold,M04,Worker B,Data System,GET 10KB,B_GET,66.16857616666667,66.2459975,76.24531939999999,90.50875582000002,30,G4,MEASURED,audited-samples.jsonl,V2.5
+C16,cold,M04,Worker B,Worker B,校验 ASCII,B_CHECK,0.0070793,0.007239000000000001,0.007971449999999998,0.009589,30,G4,MEASURED,audited-samples.jsonl,V2.5
+C17,cold,M04,Worker B,Worker B,"累加 20,000 次",B_LOOP,0.011362966666666667,0.0118235,0.01277155,0.01898239000000001,30,G4,MEASURED,audited-samples.jsonl,V2.5
+C18,cold,M04,Worker B,Worker B,追加 10KB 字符 B,B_APPEND,0.09167600000000001,0.0228175,0.43853774999999817,1.0804963300000003,30,G4,MEASURED,audited-samples.jsonl,V2.5
+C19,cold,M04,Worker B,Data System,PUT 20KB，取得 ref2,B_PUT,2.552309166666667,2.1874875,4.658900049999998,5.976777560000001,30,G4,MEASURED,audited-samples.jsonl,V2.5
+C20,cold,M05,Worker B,Data System,发布包含 ref2 管理关系的独立 completion,R_PUBLISH,1.5826793,1.0789325,4.8225329499999905,7.2020431500000015,30,G5,MEASURED,audited-samples.jsonl,V2.5
+C21,cold,M05,Worker B,Function Proxy,发送 CallResult,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C22,cold,M05,Function Proxy,Worker A,回传结果就绪通知,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+C23,cold,M05,Worker A,Data System,同步 Get completion（含等待）,R_GET_FULL,214.00918906666666,156.311932,380.88121799999936,1161.9752756800008,30,G5,MEASURED,audited-samples.jsonl,V2.5
+C24,cold,M05,Worker A,Worker A,Go 帧及 JSON 解码,R_DECODE,0.23484460000000001,0.050406,0.4141136499999989,3.3449585100000037,30,G5,MEASURED,audited-samples.jsonl,V2.5
+C25,cold,M05,Worker A,Data System,恢复 ref2 引用，至 T1,R_REF_RESTORE,1.5668022333333333,1.086926,3.859618549999994,5.22877169,30,G5,MEASURED,audited-samples.jsonl,V2.5
+C26,cold,计时外,Worker A,Data System,校验原对象及输出，移交 ref2 至 Driver,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+H01,hot,计时外,Driver,Worker A,异步 Invoke A、同步 Get A completion,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+H02,hot,计时外,Worker A,Worker A,生成 10KB 随机 ASCII,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+H03,hot,计时外,Worker A,Data System,A PUT 10KB 原生调用，取得 ref1,PRE_A_PUT_NATIVE,1.10699269,0.9596340000000001,1.934443150000002,3.8442974999999997,300,G4,MEASURED,audited-samples.jsonl,V2.5
+H04,hot,M01,Worker A,Worker A,T0 至原生任务提交入口 P1,M01,0.16582195000000002,0.132903,0.34406250000000005,0.5622146999999991,300,G2,MEASURED,audited-samples.jsonl,V2.5
+H05,hot,M02,Worker A,Worker A,复用同一 B 实例,M02,0.09307245333333333,0.073134,0.19983200000000004,0.4133165399999994,300,G2,MEASURED,audited-samples.jsonl,V2.5
+H06,hot,M03,Worker A,Function Proxy,原生分发调用 P2,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+H07,hot,M03,Function Proxy,Worker B,转发 Call，Go Runtime 接收,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+H08,hot,M03,Worker A,Worker B,P2 经 Proxy 到 Go 执行回调的合计,D_DISPATCH,0.9295689066666667,0.83395,1.5313213500000002,2.8485661899999997,300,G3,MEASURED,audited-samples.jsonl,V2.5
+H09,hot,M03,Worker B,Worker B,Go 执行回调至 B 业务入口 P3,D_CALLBACK,0.028896333333333336,0.0176385,0.05959000000000001,0.3310037799999998,300,G3,MEASURED,audited-samples.jsonl,V2.5
+H10,hot,M04,Worker B,Data System,GET 10KB,B_GET,0.9562200266666667,0.823542,1.8246778000000003,2.8854095499999994,300,G4,MEASURED,audited-samples.jsonl,V2.5
+H11,hot,M04,Worker B,Worker B,校验 ASCII,B_CHECK,0.01117608,0.00679,0.023624500000000027,0.13912037999999988,300,G4,MEASURED,audited-samples.jsonl,V2.5
+H12,hot,M04,Worker B,Worker B,"累加 20,000 次",B_LOOP,0.027068790000000002,0.011979,0.0678745,0.2773953399999994,300,G4,MEASURED,audited-samples.jsonl,V2.5
+H13,hot,M04,Worker B,Worker B,追加 10KB 字符 B,B_APPEND,0.05964675999999999,0.020233,0.12237305000000002,0.46546840999999395,300,G4,MEASURED,audited-samples.jsonl,V2.5
+H14,hot,M04,Worker B,Data System,PUT 20KB，取得 ref2,B_PUT,2.16943178,1.949209,3.5501484500000013,5.831766669999991,300,G4,MEASURED,audited-samples.jsonl,V2.5
+H15,hot,M05,Worker B,Data System,发布包含 ref2 管理关系的独立 completion,R_PUBLISH,0.9847697133333333,0.884091,1.69708835,2.624574209999995,300,G5,MEASURED,audited-samples.jsonl,V2.5
+H16,hot,M05,Worker B,Function Proxy,发送 CallResult,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+H17,hot,M05,Function Proxy,Worker A,回传结果就绪通知,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
+H18,hot,M05,Worker A,Data System,同步 Get completion（含等待）,R_GET_FULL,10.258271383333334,9.553633000000001,17.154415500000002,20.88807631999999,300,G5,MEASURED,audited-samples.jsonl,V2.5
+H19,hot,M05,Worker A,Worker A,Go 帧及 JSON 解码,R_DECODE,0.07361807666666666,0.0414755,0.20283045000000008,0.6739395399999984,300,G5,MEASURED,audited-samples.jsonl,V2.5
+H20,hot,M05,Worker A,Data System,恢复 ref2 引用，至 T1,R_REF_RESTORE,1.3986519133333333,1.1652795,2.793382100000001,4.679280939999987,300,G5,MEASURED,audited-samples.jsonl,V2.5
+H21,hot,计时外,Worker A,Data System,校验原对象及输出，移交 ref2 至 Driver,,,,,,,,NOT_MEASURED,组件日志与源码路径,V2.5
