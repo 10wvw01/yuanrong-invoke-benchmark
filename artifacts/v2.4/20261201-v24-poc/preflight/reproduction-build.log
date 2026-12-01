@@ -1,0 +1,15 @@
+go version go1.24.1 linux/amd64
+	build	-buildmode=plugin
+	build	-compiler=gc
+	build	-gcflags=all=-trimpath=/home/ubuntu/go/pkg/mod=>/opt/buildtools/go_workspace/pkg/mod;/tmp/yr-v24-repro=>/home/jenkins/agent/workspace/openyuanrong/openeuler22_release_compile_x86_64/yuanrong
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+b0526051365ad4534335e0da32667d763030b08926fc0abc0abcf43aa23ff4a2  /tmp/yr-v24-repro/plugin/hello.so
+746610e9e3ed6b7d2f8870d09223ac23da5b0ca83d08b3a686427f0cbf2a52bb  /tmp/yr-v24-repro/plugin/posix-cc.so
+4d048e3998d24f8111f4b0c91380127ad0521b1fbb8d13864dcff4e7f0041164  /tmp/yr-v24-repro/plugin/posix.so

@@ -1,0 +1,22 @@
+
+Displaying notes found in: .note.gnu.property
+  Owner                Data size 	Description
+  GNU                  0x00000010	NT_GNU_PROPERTY_TYPE_0
+      Properties: x86 ISA needed: x86-64-baseline
+
+Displaying notes found in: .note.gnu.build-id
+  Owner                Data size 	Description
+  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)
+    Build ID: d4d535cb9f907b68867be0aa76566510348f2099
+
+Displaying notes found in: .note.ABI-tag
+  Owner                Data size 	Description
+  GNU                  0x00000010	NT_GNU_ABI_TAG (ABI version tag)
+    OS: Linux, ABI: 3.2.0
+
+Displaying notes found in: .note.go.buildid
+  Owner                Data size 	Description
+  Go                   0x00000053	GO BUILDID
+   description data: 4e 72 44 53 78 66 50 77 5a 63 4c 48 43 6d 58 73 4f 78 78 33 2f 4b 68 56 46 31 32 43 72 50 64 47 43 67 50 79 33 46 66 57 71 2f 61 41 6a 71 46 35 54 4d 41 70 48 67 78 4a 4f 66 33 6d 48 79 2f 4c 65 72 67 54 39 76 42 51 62 6c 49 6a 36 47 50 70 57 36 68
+
+Displaying notes found in: .gnu.build.attributes

@@ -1,0 +1,12 @@
+failed to open lib INIT_HANDLER not found
+failed to open lib CALL_HANDLER not found
+failed to open lib CHECKPOINT_HANDLER not found
+failed to open lib RECOVER_HANDLER not found
+failed to open lib SHUTDOWN_HANDLER not found
+failed to open lib SIGNAL_HANDLER not found
+failed to open lib HEALTH_CHECK_HANDLER not found
+Load function execution Intfs error:HEALTH_CHECK_HANDLER not found
+2026-12-01 12:00:43.923 | WARN | common/config.go:109 |  |  |  | read config failed, err open /home/sn/config/runtime.json: no such file or directory
+{  0  10.3.0.8:41361  0  false 12345678 runtime-6c6f0000-0000-4000-8056-8c73875d09aa-00000000e3ef   INFO /tmp/yr-v24-sessions/20261201_195828/logs 400 20 0 {0x5fe2fc0b17a0 0x5fe2fc0b1820 0x5fe2fc0b1960 0x5fe2fc0b19e0 0x5fe2fc0b1a60 0x5fe2fc0b1ac0 <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0     false 0    false    false}
+
+init runtime failed: failed to init libruntime, code: 4205, message: failed to establish grpc connection after 3 trys. instanceID(function-proxy), code:(4205), message(failed to connect to grpc server), stream null: 1

@@ -1,0 +1,13 @@
+/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/goruntime
+/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/libcpplibruntime.so
+/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/libcrypto.so.1.1
+/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/libcurl.so.4
+/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/libssl.so.1.1
+/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/libz.so.1
+/tmp/yr-v24-repro/plugin/posix-cc.so
+/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+/usr/lib/x86_64-linux-gnu/libc.so.6
+/usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+/usr/lib/x86_64-linux-gnu/libm.so.6
+/usr/lib/x86_64-linux-gnu/libresolv.so.2
+/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33

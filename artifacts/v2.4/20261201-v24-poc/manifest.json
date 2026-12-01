@@ -1,0 +1,26 @@
+{
+  "experiment_version": "V2.4",
+  "parent_version": "V2.3",
+  "experiment_variant": "python-a-go-b",
+  "language_a": "Python",
+  "language_b": "Go",
+  "runtime_b": "openYuanrong 0.10.0 goruntime (worker startup and POSIX stream verified; Hello handler blocked)",
+  "go_toolchain": "go1.24.1",
+  "loop_iterations": 20000,
+  "expected_loop_total": 200010000,
+  "baseline_code_commit": "67886ba253435d50a5a0fd873cf6a6bf9af45f18",
+  "baseline_result_commit": "bcef802cc16c1ba8bd53e04fca8088a7177f356c",
+  "baseline_report_commit": "e737018c29876d4fbdf044ad5c79c954fba4cc13",
+  "baseline_run": "artifacts/v2.3/20261201-v23-r1/",
+  "run_id": "20261201-v24-poc",
+  "run_kind": "feasibility",
+  "deployment": "isolated single-node process deployment using the host's existing 0.10.0 wheels",
+  "status": "blocked-at-native-go-hello",
+  "data_protocol": "V2.3 unchanged; Go interoperability not exercised",
+  "formal_sampling_started": false,
+  "formal_sample_counts": {
+    "cold": 0,
+    "hot": 0
+  },
+  "poc_source_commit": "61e64ebfc2db0ddd69415c9fb66ff470e5798c2f"
+}

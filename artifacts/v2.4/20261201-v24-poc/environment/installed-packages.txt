@@ -1,0 +1,4 @@
+openyuanrong                0.10.0
+openyuanrong-datasystem     0.10.0
+openyuanrong-functionsystem 0.10.0
+openyuanrong-runtime        0.10.0

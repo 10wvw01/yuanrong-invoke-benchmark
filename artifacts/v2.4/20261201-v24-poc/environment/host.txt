@@ -1,0 +1,9 @@
+2026-12-01T20:06:01+08:00
+Linux 6.8.0-117-generic x86_64 GNU/Linux
+2
+Model name:                              AMD EPYC 9754 128-Core Processor
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+VERSION_ID="24.04"
+MemTotal:        3747732 kB
+Python 3.11.18
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

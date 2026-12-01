@@ -1,0 +1,43 @@
+{"pid": 3816608, "instance_id": "142350c9-b56c-4300-8000-000000007162", "runtime_id": "runtime-142350c9-b56c-4300-8000-000000007162-3a524d30b314"}
+E1201 20:09:02.364408 3816573 task_submitter.cpp:255] 3816555,HandleFailInvokeNotify]job-c70db86f,driver]normal invoke requet fail, don't need retry, raw request id is 30dfcb1393a45aa400, code is: 2002, trace id is job-c70db86f-trace-0998f89612c41a32203ed3186f01dafb, seq is 0, complete request id is 30dfcb1393a45aa400
+E1201 20:09:02.364747 3816555 libruntime.cpp:956] 3816555,WaitBeforeGet]job-c70db86f,driver]WaitBeforeGet gets exceptionIds. exceptionIds: 30dfcb1393a45aa40000
+W1201 20:09:02.367761 3816555 normal_instance_manager.cpp:38] 3816555,operator()]job-c70db86f,driver]kill req send failed, instance id is 142350c9-b56c-4300-8000-000000007162
+Traceback (most recent call last):
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/poc.py", line 64, in <module>
+    main()
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/poc.py", line 57, in main
+    result = yr.get(a.invoke(args.urn, args.trace, args.mode, args.plugin), timeout=30)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/apis.py", line 126, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/apis.py", line 507, in get
+    objects = runtime_holder.global_runtime.get_runtime().get(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/cluster_mode_runtime.py", line 129, in get
+    raise obj.origin_error()
+yr.exception.YRInvokeError: Traceback (most recent call last):
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/executor/function_handler.py", line 135, in execute_function
+    result = self.__invoke_stateless_function(func_meta, args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/executor/function_handler.py", line 327, in __invoke_stateless_function
+    result = code(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/poc.py", line 38, in worker_a
+    return dict(a=identity, b=yr.get(completion, timeout=15))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/apis.py", line 126, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/apis.py", line 507, in get
+    objects = runtime_holder.global_runtime.get_runtime().get(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/cluster_mode_runtime.py", line 125, in get
+    results = self.libruntime.get(ids, timeout_ms, allow_partial)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "api/python/yr/fnruntime.pyx", line 1564, in yr.fnruntime.Fnruntime.get
+  File "api/python/yr/fnruntime.pyx", line 135, in yr.fnruntime.raise_timeout_error_from_cpp
+yr.exception.YRTimeoutError: failed to get object, code: 4005, module code: 20, msg: Get object timeout. allowPartial = 0 Failed objects: [ b136b300086ce2ea0000 ]
+
+
+Driver exit code: 1
