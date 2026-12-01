@@ -1,0 +1,141 @@
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1fc6828 0x1fc6828 R E 0x1000
+  LOAD           0x1fc6b60 0x0000000001fc7b60 0x0000000001fc7b60 0x0cfa08 0x109ae40 RW  0x1000
+00156dc8 0000000000000034 00007dcc FDE cie=0014f000 pc=0000000000487b40..0000000000487c08
+001857c0 0000000000000044 000367c4 FDE cie=0014f000 pc=000000000072d880..000000000072ddbd
+00185870 0000000000000054 00036874 FDE cie=0014f000 pc=000000000072e260..000000000072ea13
+176b3ce SubmitFunction
+176ba03 SendInvokeReq
+17af738 start submit stateless function, req id is {}, return obj id is {}, trace id is {}
+17af790 invoke function {}, instance: {}, lease: {}, req: {}, trace: {}
+19f2d60 *ZN2YR10Libruntime13TaskSubmitter13SendInvokeReqERKNS0_15RequestResourceESt10shared_ptrINS0_10InvokeSpecEEEUlRKN15runtime_service13NotifyRequestERKNS0_9ErrorInfoEE_
+
+/tmp/yr25-path/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000072d880 <CInit@@Base+0x2ec010>:
+  72d880:	55                   	push   %rbp
+  72d881:	48 89 e5             	mov    %rsp,%rbp
+  72d884:	41 57                	push   %r15
+  72d886:	41 56                	push   %r14
+  72d888:	41 55                	push   %r13
+  72d88a:	49 89 fd             	mov    %rdi,%r13
+  72d88d:	41 54                	push   %r12
+  72d88f:	53                   	push   %rbx
+  72d890:	48 89 f3             	mov    %rsi,%rbx
+  72d893:	48 81 ec 88 06 00 00 	sub    $0x688,%rsp
+  72d89a:	4c 8d 25 77 9d 96 01 	lea    0x1969d77(%rip),%r12        # 2097618 <pthread_mutex_unlock@@Base+0xc390f8>
+  72d8a1:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  72d8a8:	00 00
+  72d8aa:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  72d8ae:	31 c0                	xor    %eax,%eax
+
+/tmp/yr25-path/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000072db2e <CInit@@Base+0x2ec2be>:
+  72db2e:	48 8b 03             	mov    (%rbx),%rax
+  72db31:	48 8d 35 96 d8 03 01 	lea    0x103d896(%rip),%rsi        # 176b3ce <pthread_mutex_unlock@@Base+0x30ceae>
+  72db38:	48 8d 15 71 1a 08 01 	lea    0x1081a71(%rip),%rdx        # 17af5b0 <pthread_mutex_unlock@@Base+0x351090>
+  72db3f:	48 8b bd e0 f9 ff ff 	mov    -0x620(%rbp),%rdi
+  72db46:	48 8b 88 f8 01 00 00 	mov    0x1f8(%rax),%rcx
+  72db4d:	48 89 b5 90 f9 ff ff 	mov    %rsi,-0x670(%rbp)
+  72db54:	48 8d b0 30 02 00 00 	lea    0x230(%rax),%rsi
+  72db5b:	4c 8d 80 50 02 00 00 	lea    0x250(%rax),%r8
+  72db62:	56                   	push   %rsi
+  72db63:	8b b5 78 f9 ff ff    	mov    -0x688(%rbp),%esi
+  72db69:	ff b5 90 f9 ff ff    	push   -0x670(%rbp)
+  72db6f:	4c 8d 49 08          	lea    0x8(%rcx),%r9
+  72db73:	b9 52 00 00 00       	mov    $0x52,%ecx
+  72db78:	c7 85 88 f9 ff ff 8f 	movl   $0x18f,-0x678(%rbp)
+  72db7f:	01 00 00
+  72db82:	ff b5 88 f9 ff ff    	push   -0x678(%rbp)
+  72db88:	52                   	push   %rdx
+  72db89:	48 89 95 80 f9 ff ff 	mov    %rdx,-0x680(%rbp)
+  72db90:	48 8d 15 a1 1b 08 01 	lea    0x1081ba1(%rip),%rdx        # 17af738 <pthread_mutex_unlock@@Base+0x351218>
+  72db97:	e8 a4 e9 d7 ff       	call   4ac540 <CInit@@Base+0x6acd0>
+
+/tmp/yr25-path/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000072e47b <CInit@@Base+0x2ecc0b>:
+  72e47b:	48 8b bd 00 ff ff ff 	mov    -0x100(%rbp),%rdi
+  72e482:	4c 89 6d a0          	mov    %r13,-0x60(%rbp)
+  72e486:	48 89 50 18          	mov    %rdx,0x18(%rax)
+  72e48a:	48 8d 05 cf 92 00 00 	lea    0x92cf(%rip),%rax        # 737760 <CInit@@Base+0x2f5ef0>
+  72e491:	48 81 c6 c8 07 00 00 	add    $0x7c8,%rsi
+  72e498:	4c 89 fa             	mov    %r15,%rdx
+  72e49b:	48 89 45 88          	mov    %rax,-0x78(%rbp)
+  72e49f:	48 8d 05 7a 69 ff ff 	lea    -0x9686(%rip),%rax        # 724e20 <CInit@@Base+0x2e35b0>
+  72e4a6:	48 c7 45 a8 00 00 00 	movq   $0x0,-0x58(%rbp)
+  72e4ad:	00
+  72e4ae:	c6 45 b0 00          	movb   $0x0,-0x50(%rbp)
+  72e4b2:	48 89 45 80          	mov    %rax,-0x80(%rbp)
+  72e4b6:	e8 85 96 d5 ff       	call   487b40 <CInit@@Base+0x462d0>
+
+/tmp/yr25-path/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000072e5a9 <CInit@@Base+0x2ecd39>:
+  72e5a9:	48 8b 03             	mov    (%rbx),%rax
+  72e5ac:	48 8b 7d 90          	mov    -0x70(%rbp),%rdi
+  72e5b0:	44 89 ee             	mov    %r13d,%esi
+  72e5b3:	48 8d 0d 49 d4 03 01 	lea    0x103d449(%rip),%rcx        # 176ba03 <pthread_mutex_unlock@@Base+0x30d4e3>
+  72e5ba:	48 89 8d 20 ff ff ff 	mov    %rcx,-0xe0(%rbp)
+  72e5c1:	48 8d 15 e8 0f 08 01 	lea    0x1080fe8(%rip),%rdx        # 17af5b0 <pthread_mutex_unlock@@Base+0x351090>
+  72e5c8:	48 8d 88 30 02 00 00 	lea    0x230(%rax),%rcx
+  72e5cf:	48 89 95 10 ff ff ff 	mov    %rdx,-0xf0(%rbp)
+  72e5d6:	4c 8d 40 60          	lea    0x60(%rax),%r8
+  72e5da:	51                   	push   %rcx
+  72e5db:	48 8d 88 50 02 00 00 	lea    0x250(%rax),%rcx
+  72e5e2:	4c 8d 88 d0 06 00 00 	lea    0x6d0(%rax),%r9
+  72e5e9:	51                   	push   %rcx
+  72e5ea:	48 8d 88 f0 06 00 00 	lea    0x6f0(%rax),%rcx
+  72e5f1:	51                   	push   %rcx
+  72e5f2:	b9 3f 00 00 00       	mov    $0x3f,%ecx
+  72e5f7:	ff b5 20 ff ff ff    	push   -0xe0(%rbp)
+  72e5fd:	c7 85 18 ff ff ff 37 	movl   $0x237,-0xe8(%rbp)
+  72e604:	02 00 00
+  72e607:	ff b5 18 ff ff ff    	push   -0xe8(%rbp)
+  72e60d:	52                   	push   %rdx
+  72e60e:	48 8d 15 7b 11 08 01 	lea    0x108117b(%rip),%rdx        # 17af790 <pthread_mutex_unlock@@Base+0x351270>
+  72e615:	e8 c6 0a f6 ff       	call   68f0e0 <CInit@@Base+0x24d870>
+  72e61a:	48 83 c4 30          	add    $0x30,%rsp
+
+/tmp/yr25-path/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000487b6d <CInit@@Base+0x462fd>:
+  487b6d:	49 8b 07             	mov    (%r15),%rax
+  487b70:	48 c7 45 b0 00 00 00 	movq   $0x0,-0x50(%rbp)
+  487b77:	00
+  487b78:	48 8b 40 38          	mov    0x38(%rax),%rax
+  487b7c:	48 89 45 98          	mov    %rax,-0x68(%rbp)
+  487b80:	48 8b 42 10          	mov    0x10(%rdx),%rax
+  487b84:	48 85 c0             	test   %rax,%rax
+  487b87:	74 24                	je     487bad <CInit@@Base+0x4633d>
+  487b89:	48 89 d3             	mov    %rdx,%rbx
+  487b8c:	4c 8d 65 a0          	lea    -0x60(%rbp),%r12
+  487b90:	ba 02 00 00 00       	mov    $0x2,%edx
+  487b95:	48 89 de             	mov    %rbx,%rsi
+  487b98:	4c 89 e7             	mov    %r12,%rdi
+  487b9b:	ff d0                	call   *%rax
+  487b9d:	48 8b 43 18          	mov    0x18(%rbx),%rax
+  487ba1:	48 89 45 b8          	mov    %rax,-0x48(%rbp)
+  487ba5:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  487ba9:	48 89 45 b0          	mov    %rax,-0x50(%rbp)
+  487bad:	48 8b 45 98          	mov    -0x68(%rbp),%rax
+  487bb1:	44 89 f1             	mov    %r14d,%ecx
+  487bb4:	4c 89 e2             	mov    %r12,%rdx
+  487bb7:	4c 89 ee             	mov    %r13,%rsi
+  487bba:	4c 89 ff             	mov    %r15,%rdi
+  487bbd:	ff d0                	call   *%rax

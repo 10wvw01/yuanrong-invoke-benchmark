@@ -1,0 +1,21 @@
+GO_POC_SESSION /tmp/yr25.eQ0NxRDC
+GO_MATRIX_START round=1 group=G0
+GO_MATRIX_COMPLETE round=1 group=G0 cold=10 hot=1000
+GO_MATRIX_START round=1 group=G2
+GO_MATRIX_COMPLETE round=1 group=G2 cold=10 hot=1000
+GO_MATRIX_START round=1 group=Control
+GO_MATRIX_RETRY round=1 group=Control error=exit status 1
+GO_MATRIX_COMPLETE round=1 group=Control cold=10 hot=1000
+GO_MATRIX_START round=1 group=G3
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=/home/ubuntu/codes/openyuanrong/benchmark-v25/artifacts/v2.5/20261201-v25-balanced/raw/round-1/G3/job-01/samples.jsonl cold 1: p1 expected one event, got 0
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+GO_MATRIX_RETRY round=1 group=G3 error=exit status 1
+2026/12/01 22:12:18 round 1 group G3: /home/ubuntu/codes/openyuanrong/benchmark-v25/artifacts/v2.5/20261201-v25-balanced/raw/round-1/G3/job-01/samples.jsonl cold 1: p1 expected one event, got 0

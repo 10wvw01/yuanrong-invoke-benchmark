@@ -1,0 +1,19 @@
+{10.3.0.8:33319  0  10.3.0.8:38575  0  true job-9c0ea763 driver   INFO /tmp/yr25.RGqXcUlE/driver-logs 400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 22:20:39.014327 85263 libruntime_manager.cpp:211] 85263,Init]job-9c0ea763,driver]Job ID: job-9c0ea763, runtime ID: driver, log dir: /tmp/yr25.RGqXcUlE/driver-logs, log level is INFO, is Driver true
+I1201 22:20:39.024811 85263 fs_intf_impl.cpp:1446] 85263,operator()]job-9c0ea763,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-16127, node ip is 10.3.0.8
+I1201 22:20:39.024996 85263 fs_intf_grpc_client_reader_writer.cpp:285] 85263,BuildStreamWithRetry]job-9c0ea763,driver]start build grpc stream, src instance is driver-job-9c0ea763, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 22:20:39.026340 85320 fs_intf_grpc_client_reader_writer.cpp:152] 85263,ReceiveHandler]job-9c0ea763,driver]begin to receive msg from function-proxy
+I1201 22:20:39.026541 85263 libruntime_manager.cpp:242] 85263,Init]job-9c0ea763,driver]succeed to init libruntime, job ID: job-9c0ea763, tenant ID: default
+GO_DRIVER pid=85263 is_driver=true
+I1201 22:20:39.029720 85283 instance_manager.cpp:319] 85263,NeedCreateNewIns]job-9c0ea763,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go-a-data/$latest
+I1201 22:20:39.086138 85283 task_submitter.cpp:567] 85263,SendInvokeReq]job-9c0ea763,driver]invoke function BusinessA, instance: aed24607-85b4-4516-a000-0000000000dd, lease: , req: 5a37e9e6e2d6caae00, trace: v25-path-ready
+I1201 22:20:39.089248 85285 task_submitter.cpp:214] 85263,HandleFailInvokeIsDelayScaleDown]job-9c0ea763,driver]check if invoke is abnormal notify request code 0 requestid 5a37e9e6e2d6caae00
+I1201 22:20:39.089349 85285 task_submitter.cpp:332] 85263,HandleSuccessInvokeNotify]job-9c0ea763,driver]scheduler time: 57 ms, invoke time: 3 ms, req id: 5a37e9e6e2d6caae00, trace id: v25-path-ready
+GO_PATH_A_READY {PID:85323 InstanceID:aed24607-85b4-4516-a000-0000000000dd RuntimeID:runtime-aed24607-85b4-4516-a000-0000000000dd-0002a20070c1}
+I1201 22:20:39.090675 85283 task_submitter.cpp:567] 85263,SendInvokeReq]job-9c0ea763,driver]invoke function BusinessA, instance: aed24607-85b4-4516-a000-0000000000dd, lease: , req: 103c0104cfe28aeb00, trace: v25-path-85263-cold-1
+I1201 22:20:39.276885 85288 task_submitter.cpp:214] 85263,HandleFailInvokeIsDelayScaleDown]job-9c0ea763,driver]check if invoke is abnormal notify request code 0 requestid 103c0104cfe28aeb00
+2026-12-01T22:20:39.277262 | E | file_util.cpp:732 |   | 85263:85288 | f3a28418-8923-4d60-b7ab-7d1d42f7befb |  | Could not open /kv_metrics.log, errno: 13, errmsg: Permission denied
+I1201 22:20:39.331146 85288 datasystem_object_store.cpp:217] 85263,DoInitOnce]job-9c0ea763,driver]success to init ds object client
+I1201 22:20:39.331686 85288 task_submitter.cpp:332] 85263,HandleSuccessInvokeNotify]job-9c0ea763,driver]scheduler time: 0 ms, invoke time: 186 ms, req id: 103c0104cfe28aeb00, trace id: v25-path-85263-cold-1
+I1201 22:20:39.337007 85320 fs_intf_grpc_reader_writer.cpp:175] 85263,SingleRecv]job-9c0ea763,driver]Read failed from function-proxy
+I1201 22:20:39.337017 85320 fs_intf_grpc_client_reader_writer.cpp:171] 85263,ReceiveHandler]job-9c0ea763,driver]end to receiver from function-proxy

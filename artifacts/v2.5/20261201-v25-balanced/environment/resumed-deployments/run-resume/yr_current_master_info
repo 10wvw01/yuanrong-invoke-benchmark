@@ -1,0 +1,1 @@
+local_ip:10.3.0.8,master_ip:10.3.0.8,etcd_ip:10.3.0.8,etcd_port:32379,etcd_peer_port:54363,global_scheduler_port:58375,ds_master_port:33681,bus-proxy:50999,bus:33319,ds-worker:38575,

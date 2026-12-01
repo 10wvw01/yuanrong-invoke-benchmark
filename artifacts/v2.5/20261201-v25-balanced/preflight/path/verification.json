@@ -1,0 +1,20 @@
+{
+  "status": "path-preflight-passed",
+  "formal_benchmark_samples": 0,
+  "counts": {
+    "cold": 10,
+    "warmup": 21,
+    "hot": 10
+  },
+  "warmup_stable": true,
+  "worker_pids": 20,
+  "native_events": {
+    "p1": 99,
+    "p2": 99
+  },
+  "linked_native_events": 82,
+  "native_request_match": true,
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "lost_events": 0,
+  "clean_probes": true
+}

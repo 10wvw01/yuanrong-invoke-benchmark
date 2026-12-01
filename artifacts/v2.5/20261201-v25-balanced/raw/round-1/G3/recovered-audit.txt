@@ -1,0 +1,1 @@
+Round 1 G3 attempt 08 recovered from original perf and samples. The audit parser now accepts leading whitespace before short PIDs. The capture had passed all 50-warmup, 10-cold, and 1000-hot workload checks.

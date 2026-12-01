@@ -1,0 +1,14 @@
+{
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "hits": {
+    "callback": 53,
+    "init": 3,
+    "init_end": 3,
+    "p1": 51,
+    "p2": 51
+  },
+  "linked": 77,
+  "lost_events": 0,
+  "physical_probes": 5,
+  "probes_clean": true
+}

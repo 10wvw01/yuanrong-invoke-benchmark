@@ -1,0 +1,323 @@
+{
+  "experiment_version": "V2.5",
+  "parent_version": "V2.3",
+  "experiment_variant": "all-golang-posix-patched",
+  "status": "formal-repaired-platform-capture-complete",
+  "language_driver": "Go",
+  "language_a": "Go",
+  "language_b": "Go",
+  "runtime_a": "Go POSIX",
+  "runtime_b": "Go POSIX",
+  "platform_version": "0.10.0",
+  "go_version": "1.24.1",
+  "runtime_rebuilt": true,
+  "strict_single_variable_comparison": false,
+  "baseline_code_commit": "67886ba253435d50a5a0fd873cf6a6bf9af45f18",
+  "baseline_result_commit": "bcef802cc16c1ba8bd53e04fca8088a7177f356c",
+  "baseline_report_commit": "e737018c29876d4fbdf044ad5c79c954fba4cc13",
+  "baseline_run": "artifacts/v2.3/20261201-v23-r1/",
+  "yuanrong_source": "eb5bd9716f77e8fcf03227255587c5cfef6f1b6c",
+  "function_system_source": "ed739c0ed23fd9135bfa7ea2c0176e523065a965",
+  "loop_iterations": 20000,
+  "expected_loop_total": 200010000,
+  "input_bytes": 10240,
+  "appended_bytes": 10240,
+  "output_bytes": 20480,
+  "cpu_millicores_per_worker": 400,
+  "memory_mb_per_worker": 256,
+  "concurrency": 1,
+  "retry_times": 0,
+  "original_wheel_binaries_overwritten": false,
+  "native_cpp_modified": false,
+  "run_id": "20261201-v25-balanced",
+  "experiment_code_commit": "6aff220f8b8197f2de9603e5b2019a48a8e4d343",
+  "platform_patched": true,
+  "deployment": "single-node-process",
+  "patch": "function-a-to-b/v2.5/patches/posix-nested-completion.patch",
+  "goos": "linux",
+  "goarch": "amd64",
+  "goamd64": "v1",
+  "cgo_enabled": true,
+  "binaries": [
+    {
+      "path": "/tmp/yr25-balanced/service/go/bin/goruntime",
+      "sha256": "0a7489e0910a3922a6ded75828e2c8756d511f02906c128097767e913ed12e94",
+      "elf_build_id": "990525deeb5a1d9d584c819b8c1c39600b514899"
+    },
+    {
+      "path": "/tmp/yr25-balanced/service/go/bin/libcpplibruntime.so",
+      "sha256": "2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed",
+      "elf_build_id": "f33b92ccaf063c1529d25025c0b7003735801a27"
+    },
+    {
+      "path": "/tmp/yr25-balanced/plugin/hello.so",
+      "sha256": "2bb8b0a3d0d219cf5df4ce9309f5ca8e8a5f41ae27709f80a64f52e63d6ba57e",
+      "elf_build_id": "195b452777fd93aa797425c5ba70b0a73be4e05e"
+    },
+    {
+      "path": "/tmp/yr25-balanced/driver",
+      "sha256": "2f614faac820747d9cd71e255a59e03dcdc1808d67034eca051a6ee606084313",
+      "elf_build_id": "29c4b52e092b820c8e2ea3266f8f1eab1f052ce1"
+    },
+    {
+      "path": "/tmp/yr25-balanced/driver.resume",
+      "sha256": "2d0b677e7ac790864b19e7c62df91ba9303ba72329885ae183fe010a75132a42",
+      "elf_build_id": "3082a09fa8c42051d27d6d6e50e75e9f3782343a"
+    }
+  ],
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "record_layout": "little endian u64; current sequence then (sequence,p3,p4,complete)",
+  "invoke": "async SDK InvokeByFunctionName and sync Get with Go reference adapter",
+  "completed_groups": [
+    {
+      "group": "G0",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G2",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G3",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control-G3",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G4",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G5",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control-G5",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control-G5",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G5",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G4",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control-G3",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G3",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G2",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G0",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G0",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G2",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G3",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control-G3",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G4",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "G5",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    },
+    {
+      "group": "Control-G5",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000,
+      "warmup": 50
+    }
+  ],
+  "formal_samples": 24240,
+  "overhead_recheck": null,
+  "warmup_stable_groups": 24,
+  "warmup_groups": 24,
+  "deployment_settings": {
+    "faas_root": "/tmp/yr25-balanced",
+    "runtime_dir": "/tmp/yr25-balanced/service",
+    "proxy_address_file": "environment/yr_current_master_info"
+  },
+  "insufficient_source_intervals": [
+    "per-component transit and actor queue intervals",
+    "Data System server internals"
+  ],
+  "initial_experiment_code_commit": "7850254d9ea63130bcee8de3294824d86412e415",
+  "recovered_round_1_G3": "raw/round-1/G3/recovered-audit.txt",
+  "fixed_warmup_per_group": 50,
+  "hot_samples_per_group": 1000,
+  "retained_failed_capture_attempts": [
+    "raw/round-1/Control-G5.attempt-01-1796134484137466016.failed",
+    "raw/round-1/Control-G5.attempt-02-1796134494150207049.failed",
+    "raw/round-1/Control.attempt-01.failed",
+    "raw/round-1/G3.attempt-01.failed",
+    "raw/round-1/G3.attempt-02.failed",
+    "raw/round-1/G3.attempt-03.failed",
+    "raw/round-1/G3.attempt-04.failed",
+    "raw/round-1/G3.attempt-05.failed",
+    "raw/round-1/G3.attempt-06.failed",
+    "raw/round-1/G3.attempt-07.failed",
+    "raw/round-1/G3.attempt-09.failed",
+    "raw/round-1/G3.attempt-10.failed",
+    "raw/round-1/G3.attempt-11.failed",
+    "raw/round-1/G3.attempt-12.failed",
+    "raw/round-2/Control-G3.attempt-01-1796134685175251709.failed",
+    "raw/round-2/Control-G5.attempt-01-1796134531122766233.failed",
+    "raw/round-2/Control-G5.attempt-02-1796134541265730392.failed",
+    "raw/round-2/Control.attempt-01-1796134750136554708.failed",
+    "raw/round-2/Control.attempt-02-1796134760136435219.failed",
+    "raw/round-2/Control.attempt-03-1796134770194424603.failed",
+    "raw/round-2/G0.attempt-01-1796134847262479139.failed",
+    "raw/round-2/G0.attempt-02-1796134857263190857.failed",
+    "raw/round-2/G2.attempt-01-1796134807904482277.failed",
+    "raw/round-2/G5.attempt-01-1796134580317425306.failed",
+    "raw/round-2/G5.attempt-02-1796134592627331627.failed",
+    "raw/round-2/G5.attempt-03-1796134604894372864.failed",
+    "raw/round-2/G5.attempt-04-1796134616200119325.failed",
+    "raw/round-3/Control-G3.attempt-01-1796135147318541522.failed",
+    "raw/round-3/Control-G5.attempt-01-1796135269616044090.failed",
+    "raw/round-3/Control-G5.attempt-02-1796135279345719306.failed",
+    "raw/round-3/Control-G5.attempt-03-1796135289335070704.failed",
+    "raw/round-3/Control-G5.attempt-04-1796135299355436203.failed",
+    "raw/round-3/Control.attempt-01-1796134992318496023.failed",
+    "raw/round-3/Control.attempt-02-1796135002266607086.failed",
+    "raw/round-3/Control.attempt-03-1796135012300898680.failed",
+    "raw/round-3/Control.attempt-04-1796135022250452958.failed",
+    "raw/round-3/G0.attempt-01-1796134895264776938.failed",
+    "raw/round-3/G0.attempt-02-1796134905338278248.failed",
+    "raw/round-3/G0.attempt-03-1796134915293282598.failed",
+    "raw/round-3/G0.attempt-04-1796134925294287500.failed",
+    "raw/round-3/G3.attempt-01-1796135060320455776.failed",
+    "raw/round-3/G3.attempt-02-1796135072520276969.failed",
+    "raw/round-3/G3.attempt-03-1796135084703185865.failed",
+    "raw/round-3/G3.attempt-04-1796135096868890519.failed",
+    "raw/round-3/G3.attempt-05-1796135109087243695.failed",
+    "raw/round-3/G5.attempt-01-1796135216956327219.failed",
+    "raw/round-3/G5.attempt-02-1796135229291473435.failed"
+  ],
+  "service_log_coverage": {
+    "formal_b_requests": 24240,
+    "proxy_call_matched": 24239,
+    "proxy_call_result_matched": 24240,
+    "cold_b_deploy_matched": 240,
+    "cold_b_object_client_init": {
+      "G0": 30,
+      "G2": 30,
+      "Control": 30,
+      "G3": 30,
+      "Control-G3": 30,
+      "G4": 30,
+      "G5": 30,
+      "Control-G5": 30
+    }
+  }
+}
