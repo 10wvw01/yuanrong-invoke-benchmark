@@ -10,20 +10,54 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"yuanrong.org/kernel/runtime/libruntime/api"
 	"yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl"
 	"yuanrong.org/kernel/runtime/poc"
 )
 
+type clockAnchor struct {
+	RawBefore int64
+	Wall      int64
+	RawAfter  int64
+}
+
+type sequenceTiming struct {
+	DriverStart  int64
+	DriverResult int64
+	Before       clockAnchor
+	After        clockAnchor
+}
+
+func anchorClock() (clockAnchor, error) {
+	var best clockAnchor
+	for range 5 {
+		before, err := poc.RawClock()
+		if err != nil {
+			return clockAnchor{}, err
+		}
+		wall := time.Now().UnixNano()
+		after, err := poc.RawClock()
+		if err != nil {
+			return clockAnchor{}, err
+		}
+		if best.Wall == 0 || after-before < best.RawAfter-best.RawBefore {
+			best = clockAnchor{before, wall, after}
+		}
+	}
+	return best, nil
+}
+
 type pathSample struct {
-	State            string     `json:"state"`
-	Index            int        `json:"index"`
-	StartTicks       int64      `json:"b_start_ticks"`
-	ClockHz          int64      `json:"clock_hz"`
-	Sequence         uint64     `json:"sequence"`
-	DriverCompletion string     `json:"driver_completion"`
-	Data             poc.Result `json:"data"`
+	Timing           *sequenceTiming `json:"timing,omitempty"`
+	State            string          `json:"state"`
+	Index            int             `json:"index"`
+	StartTicks       int64           `json:"b_start_ticks"`
+	ClockHz          int64           `json:"clock_hz"`
+	Sequence         uint64          `json:"sequence"`
+	DriverCompletion string          `json:"driver_completion"`
+	Data             poc.Result      `json:"data"`
 }
 
 func startTicks(id poc.Identity, runtimeExe, nativeLibrary string) (int64, error) {
@@ -149,10 +183,32 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 		if marks != nil {
 			marks.Select(sequence)
 		}
+		var timing *sequenceTiming
+		if os.Getenv("YR_V25_WORKLOAD_PROFILE") == "Sequence" {
+			timing = &sequenceTiming{}
+			timing.Before, err = anchorClock()
+			if err != nil {
+				return 0, err
+			}
+			timing.DriverStart, err = poc.RawClock()
+			if err != nil {
+				return 0, err
+			}
+		}
 		trace := fmt.Sprintf("v25-path-%d-%s-%d", os.Getpid(), state, index)
 		result, completion, err := poc.Invoke(rt, target, handler, library, trace, path, nil)
 		if err != nil {
 			return 0, err
+		}
+		if timing != nil {
+			timing.DriverResult, err = poc.RawClock()
+			if err != nil {
+				return 0, err
+			}
+			timing.After, err = anchorClock()
+			if err != nil {
+				return 0, err
+			}
 		}
 		defer func() {
 			_, cleanupErr := rt.GDecreaseRef([]string{completion})
@@ -202,7 +258,7 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 		if _, err := rt.GDecreaseRef([]string{result.Ref2}); err != nil {
 			return 0, err
 		}
-		if err := enc.Encode(pathSample{state, index, bTicks, hz, sequence, completion, result}); err != nil {
+		if err := enc.Encode(pathSample{timing, state, index, bTicks, hz, sequence, completion, result}); err != nil {
 			return 0, err
 		}
 		sequence++

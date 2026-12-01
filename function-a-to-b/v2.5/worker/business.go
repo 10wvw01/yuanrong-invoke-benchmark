@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"time"
 
 	"golang.org/x/sys/unix"
 
@@ -45,10 +46,25 @@ func release(id string) error {
 	return err
 }
 
+var sequencePluginReady = func() int64 {
+	if os.Getenv("YR_V25_WORKLOAD_PROFILE") == "Sequence" {
+		return time.Now().UnixNano()
+	}
+	return 0
+}()
+
 func BusinessA(args []api.Arg) (_ []byte, nested []string, err error) {
 	if len(args) == 2 && string(args[1].Data) == "ready" {
 		frame, err := poc.Encode(poc.Result{Worker: identity()})
 		return frame, nil, err
+	}
+	var points *poc.SequenceMarks
+	if sequencePluginReady != 0 {
+		points = &poc.SequenceMarks{}
+		points.GenerateStart, err = poc.RawClock()
+		if err != nil {
+			return nil, nil, err
+		}
 	}
 	randData := make([]byte, 7680)
 	if _, err := rand.Read(randData); err != nil {
@@ -56,6 +72,12 @@ func BusinessA(args []api.Arg) (_ []byte, nested []string, err error) {
 	}
 	input := make([]byte, payloadSize)
 	base64.StdEncoding.Encode(input, randData)
+	if points != nil {
+		points.GenerateEnd, err = poc.RawClock()
+		if err != nil {
+			return nil, nil, err
+		}
+	}
 	ref1, err := put(input)
 	if err != nil {
 		return nil, nil, err
@@ -99,7 +121,17 @@ func BusinessA(args []api.Arg) (_ []byte, nested []string, err error) {
 		return nil, nil, fmt.Errorf("object data mismatch")
 	}
 
-	frame, err := poc.Encode(poc.Result{Worker: identity(), Child: &result.Worker, ChildCompletion: completion,
+	if points != nil {
+		if result.SequenceMarks == nil {
+			return nil, nil, fmt.Errorf("missing sequence markers from B")
+		}
+		points.PluginReadyWall = result.SequenceMarks.PluginReadyWall
+		points.Validated, err = poc.RawClock()
+		if err != nil {
+			return nil, nil, err
+		}
+	}
+	frame, err := poc.Encode(poc.Result{SequenceMarks: points, Worker: identity(), Child: &result.Worker, ChildCompletion: completion,
 		Ref1: ref1, Ref2: result.Ref2, LoopTotal: result.LoopTotal,
 		BusinessMarks: result.BusinessMarks, GetReturn: result.GetReturn, RefRestore: result.RefRestore,
 		BeforeBoot: beforeBoot, T0: bounds[0], T1: bounds[1], P3: result.P3, P4: result.P4})
@@ -199,6 +231,10 @@ func BusinessBCompat(args []api.Arg) ([]byte, []string, error) {
 			return nil, []string{ref2}, err
 		}
 	}
-	frame, err := poc.Encode(poc.Result{Worker: identity(), Ref2: ref2, LoopTotal: total, P3: p3, P4: p4, BusinessMarks: businessMarks})
+	var points *poc.SequenceMarks
+	if sequencePluginReady != 0 {
+		points = &poc.SequenceMarks{PluginReadyWall: sequencePluginReady}
+	}
+	frame, err := poc.Encode(poc.Result{SequenceMarks: points, Worker: identity(), Ref2: ref2, LoopTotal: total, P3: p3, P4: p4, BusinessMarks: businessMarks})
 	return frame, []string{ref2}, err
 }

@@ -24,10 +24,18 @@ type Identity struct {
 	RuntimeID  string
 }
 
+type SequenceMarks struct {
+	GenerateStart   int64
+	GenerateEnd     int64
+	Validated       int64
+	PluginReadyWall int64
+}
+
 type Result struct {
-	BusinessMarks   []int64 `json:",omitempty"`
-	GetReturn       int64   `json:",omitempty"`
-	RefRestore      int64   `json:",omitempty"`
+	SequenceMarks   *SequenceMarks `json:",omitempty"`
+	BusinessMarks   []int64        `json:",omitempty"`
+	GetReturn       int64          `json:",omitempty"`
+	RefRestore      int64          `json:",omitempty"`
 	BeforeBoot      int64
 	T0              int64
 	T1              int64
