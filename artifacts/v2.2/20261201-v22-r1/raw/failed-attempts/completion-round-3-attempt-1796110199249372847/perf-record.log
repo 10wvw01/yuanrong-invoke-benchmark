@@ -1,5 +1,0 @@
-Events disabled
-Events enabled
-[ perf record: Woken up 7 times to write data ]
-[ perf record: Captured and wrote 1.837 MB /home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2.2/20261201-v22-completion-detail-r2/diagnostic/completion/round-3/perf.data (8612 samples) ]
-/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/probes/record.sh: line 28: unexpected EOF while looking for matching `"'

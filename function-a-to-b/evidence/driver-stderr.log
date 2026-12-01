@@ -1,1 +1,0 @@
-2026-11-30T23:06:31.193194 | E | file_util.cpp:732 |   | 3216120:3216120 | 8ae16ea9-a07c-4a79-8270-a9351b39bd1b |  | Could not open /kv_metrics.log, errno: 13, errmsg: Permission denied

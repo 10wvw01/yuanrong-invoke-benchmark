@@ -13,6 +13,8 @@ TITLE = "openYuanrong V2.3 无状态函数嵌套调用及函数实例复用时�
 GROUP = {"benchmark":"G0","path":"G1","basic":"G2","function-system":"G3",
          "data-system":"G4","completion":"G5","control":"G0-control",
          "completion-control":"G0-control-G5","function-control":"G0-control-G3"}
+REFERENCE = Path(__file__).resolve().parent / "reference"
+
 GLOSSARY = "https://docs.openyuanrong.org/zh-cn/latest/reference/glossary.html"
 STATELESS = "https://docs.openyuanrong.org/zh-cn/latest/multi_language_function_programming_interface/development_guide/stateless_function/index.html"
 S = "function-system"
@@ -289,14 +291,10 @@ def html_table(headers,rows):
 
 def inventory(root,summary,data,preflight):
     symbols=json.loads((root/"environment/native-symbols.json").read_text())
-    baseline=Path(__file__).resolve().parents[3]/"artifacts/v2.1/20261201-v21-r1"
-    historical=Counter()
-    historical_python=Counter()
-    for f in baseline.glob("round-*/raw-events.jsonl"):
-        for line in f.open():
-            e=json.loads(line)
-            (historical if e["probe_name"] in symbols else historical_python)[e["probe_name"]]+=1
-    old_count=sum(1 for line in (baseline/"round-1/perf-attributes.log").read_text().splitlines() if line.startswith("yr21_"))
+    reference = json.loads((REFERENCE / "probe-counts.json").read_text())
+    historical = Counter({name: count for name, count in reference["event_counts"].items() if name in symbols})
+    historical_python = Counter({name: count for name, count in reference["event_counts"].items() if name not in symbols})
+    old_count = reference["native_physical"]
     probe_table=[]
     profile_mounts = defaultdict(set)
     paths = {"path":(preflight or root)/"path-verification",**{profile:root/"diagnostic"/profile for profile in (B,S,D,C)}}
@@ -417,15 +415,9 @@ def build(root,summary,data,preflight):
         rows=[x for x in pre if x["state"]==state]
         verification["path_counts"][state]=dict(samples=len(rows),**Counter(key for r in rows for key,v in r["verdict"].items() if v is True))
     (summary/"verification.json").write_text(json.dumps(verification,ensure_ascii=False,indent=2)+"\n")
-    comparison = loop_comparison(root, summary, data)
-    baseline = Path(__file__).resolve().parents[3] / manifest["baseline_run"]
-    with (baseline/"summary/measurement-remediation.csv").open(newline="") as stream:
-        remediation = []
-        for row in csv.DictReader(stream):
-            row["v23_action"] = row.pop("v22_action")
-            row["v23_metric"] = row.pop("v22_metric")
-            remediation.append(row)
-    output_csv(summary/"measurement-remediation.csv", remediation)
+    comparison = loop_comparison(summary, data)
+    with (REFERENCE / "measurement-remediation.csv").open(newline="") as stream:
+        output_csv(summary/"measurement-remediation.csv", list(csv.DictReader(stream)))
     all_edges=[]
     svgs={}
     for state in ("cold","hot"):
@@ -437,17 +429,10 @@ def build(root,summary,data,preflight):
     write_reports(root,summary,data,all_metrics,overhead,paths,probecounts,verification,comparison,svgs,recheck)
 
 
-def loop_comparison(root, summary, data):
-    manifest = json.loads((root/"manifest.json").read_text())
-    repo = Path(__file__).resolve().parents[3]
-    baseline = repo / manifest["baseline_run"] / "summary"
-    inputs = ("summary.csv", "five-breakdown.csv", "m04-breakdown.csv")
-    old = {}
-    for name in inputs:
-        with (baseline/name).open(newline="") as stream:
-            for row in csv.DictReader(stream):
-                if row["round_id"] == "all" and row["probe_group"] in ("G0", "G2"):
-                    old[row["probe_group"], row["cold_or_hot"], row["metric"]] = row
+def loop_comparison(summary, data):
+    with (REFERENCE / "loop-baseline.csv").open(newline="") as stream:
+        old = {(row["probe_group"], row["cold_or_hot"], row["metric"]): row
+               for row in csv.DictReader(stream)}
 
     headers = ["指标", "V2.2（1000次）", "V2.3（20000次）", "增量", "增幅"]
     labels = {"cold": "冷态", "hot": "热态"}

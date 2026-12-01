@@ -378,8 +378,8 @@ def main():
     args = parser.parse_args()
     allowed = Path(__file__).resolve().parents[3] / "artifacts/v2.3"
     root = args.root.resolve()
-    if root.parent != allowed or not re.fullmatch(r"\d{8}-v23-r1", root.name):
-        parser.error("请选择 artifacts/v2.3/<YYYYMMDD>-v23-r1/")
+    if root.parent != allowed or not re.fullmatch(r"\d{8}-v23-r[1-9][0-9]*", root.name):
+        parser.error("请选择 artifacts/v2.3/<YYYYMMDD>-v23-r<N>/")
     if args.preflight is None and (root/"preflight/manifest.json").is_file():
         args.preflight = root/"preflight"
     if args.preflight is not None:

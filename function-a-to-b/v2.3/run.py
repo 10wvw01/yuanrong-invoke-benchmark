@@ -16,13 +16,14 @@ import sys
 import time
 import traceback
 
+import cloudpickle
+
+import capture_support as support
 from buffer_marks import B_FIELDS, RECORD
 import workload as w
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("v2_runner", HERE.parent / "v2/run.py")
-legacy = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(legacy)
+cloudpickle.register_pickle_by_value(w)
 UNINSTRUMENTED = {"benchmark", "control", "function-control", "completion-control"}
 
 
@@ -124,7 +125,7 @@ def children(parent):
 
 
 def identify(pid, role):
-    env = {key: legacy.process_env(pid, key) for key in ("INSTANCE_ID", "YR_RUNTIME_ID", "YR_V2_ROLE")}
+    env = {key: support.process_env(pid, key) for key in ("INSTANCE_ID", "YR_RUNTIME_ID", "YR_V2_ROLE")}
     w.require(env["YR_V2_ROLE"] == role and all(env.values()), "Runtime 角色或 ID 不符")
     binary = os.environ["YR_V2_NATIVE_RUNTIME"]
     mappings = [line for line in Path(f"/proc/{pid}/maps").read_text().splitlines() if line.endswith(binary)]
@@ -133,7 +134,7 @@ def identify(pid, role):
     w.require(all(value == os.readlink(f"/proc/self/ns/{key}") for key,value in namespaces.items()),
               "Runtime 命名空间不一致")
     return dict(pid=pid, instance_id=env["INSTANCE_ID"], runtime_id=env["YR_RUNTIME_ID"],
-                process_start_ticks=legacy.start_ticks(pid), namespace=namespaces, mappings=mappings)
+                process_start_ticks=support.start_ticks(pid), namespace=namespaces, mappings=mappings)
 
 
 def job(args, folder, profile, round_id, index, hot_count, seen):
@@ -211,9 +212,9 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
                     warm = []
                     for i in range(1, 51):
                         warm.append(call("warmup", i))
-                        if i >= 20 and legacy.stable(warm):
+                        if i >= 20 and support.stable(warm):
                             break
-                    info.update(warmup_count=len(warm), warmup_stable=legacy.stable(warm))
+                    info.update(warmup_count=len(warm), warmup_stable=support.stable(warm))
                     for i in range(1, hot_count+1):
                         call("hot", i)
                 w.require(children(args.agent_pid)-old == {a_pid,b_pid}, "实例集合改变")
@@ -234,7 +235,7 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
                 info["remaining"] = sorted(children(args.agent_pid)-old)
             info["counts"] = {state: sum(row["state"] == state for row in rows) for state in ("cold","warmup","hot")}
         finally:
-            legacy.dump(job_dir / "identity.json", info)
+            support.dump(job_dir / "identity.json", info)
 
     w.require(not info["remaining"], "作业结束后 Runtime 未退出")
     calls = defaultdict(list)
@@ -267,7 +268,7 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
                             continue
                         print(line.rstrip(), file=output)
     info["status"] = "verified"
-    legacy.dump(job_dir / "identity.json", info)
+    support.dump(job_dir / "identity.json", info)
     for row in rows:
         row.update(A=info["A"]["pid"], B=info["B"]["pid"])
         append(folder / "verified-samples.jsonl", row)
@@ -300,7 +301,7 @@ def main():
     w.require(args.resume == (root/"manifest.json").is_file(),
               "已有采集记录请用 --resume，首次采集请使用新路径")
     root.mkdir(parents=True,exist_ok=True)
-    metadata = legacy.environment()
+    metadata = support.environment()
     metadata["native_binaries"] = {}
     for name, path in {"fnruntime": os.environ["YR_V2_NATIVE_RUNTIME"],
                        "agent": f"/proc/{args.agent_pid}/exe",
@@ -320,7 +321,7 @@ def main():
                       baseline_run="artifacts/v2.2/20261201-v22-r1/",
                       code_commit=metadata["git_commit"])
     manifest = dict(**experiment, run_id=root.name, environment=metadata, clock_domain="CLOCK_MONOTONIC_RAW",
-                    status="incomplete", completed=[], started=legacy.now(), argv=sys.argv)
+                    status="incomplete", completed=[], started=support.now(), argv=sys.argv)
     seen = set()
     if args.resume:
         previous = json.loads((root/"manifest.json").read_text())
@@ -347,7 +348,7 @@ def main():
         symbols_spec = importlib.util.spec_from_file_location("probe_symbols", HERE/"probes/symbols.py")
         symbols = importlib.util.module_from_spec(symbols_spec)
         symbols_spec.loader.exec_module(symbols)
-        legacy.dump(environment/"native-symbols.json", symbols.catalog(os.environ["YR_V2_NATIVE_RUNTIME"]))
+        support.dump(environment/"native-symbols.json", symbols.catalog(os.environ["YR_V2_NATIVE_RUNTIME"]))
         for number in range(1,args.rounds+1):
             order = args.profiles if number % 2 else list(reversed(args.profiles))
             for profile in order:
@@ -364,23 +365,23 @@ def main():
                 folder.mkdir(parents=True)
                 hot = {"path":10,"benchmark":1000}.get(profile,100)
                 cold = 1 if args.smoke else 10
-                print(f"{legacy.now()} {profile} round={number}", flush=True)
+                print(f"{support.now()} {profile} round={number}", flush=True)
                 with capture(folder, profile):
                     for index in range(1,cold+1):
                         job(args,folder,profile,number,index,
                             (2 if args.smoke else hot) if index==cold else 0,seen)
                 if profile not in UNINSTRUMENTED:
                     _, count = decode(folder)
-                    legacy.dump(folder/"capture.json",dict(physical_probes=count, lost_events=0))
+                    support.dump(folder/"capture.json",dict(physical_probes=count, lost_events=0))
                 manifest["completed"].append(dict(profile=profile,round_id=number,cold=cold,hot=2 if args.smoke else hot))
-                legacy.dump(root/"manifest.json",manifest)
+                support.dump(root/"manifest.json",manifest)
         manifest["status"]="capture-complete"
     except Exception:
         manifest["error"]=traceback.format_exc()
         raise
     finally:
-        manifest["ended"]=legacy.now()
-        legacy.dump(root/"manifest.json",manifest)
+        manifest["ended"]=support.now()
+        support.dump(root/"manifest.json",manifest)
 
 
 if __name__ == "__main__":
