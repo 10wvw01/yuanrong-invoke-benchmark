@@ -6,7 +6,14 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
 async function main() {
-  const [reports, output] = process.argv.slice(2);
+  const [reports, output, requestedVersion] = process.argv.slice(2);
+  const versions = fs.readdirSync(reports).flatMap((name) => {
+    const match = /^openYuanrong_V2\.5_(?:冷态|热态)实验报告_v(\d+)\.(\d)\.html$/.exec(name);
+    return match ? [Number(match[1]) * 10 + Number(match[2])] : [];
+  });
+  assert.ok(requestedVersion || versions.length);
+  const latest = Math.max(...versions);
+  const version = requestedVersion || `v${Math.floor(latest / 10)}.${latest % 10}`;
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_BIN,
     headless: true,
@@ -14,7 +21,7 @@ async function main() {
   try {
     const result = { chromium: browser.version(), reports: {} };
     for (const state of ["冷态", "热态"]) {
-      const name = `openYuanrong_V2.5_${state}实验报告_v0.6.html`;
+      const name = `openYuanrong_V2.5_${state}实验报告_${version}.html`;
       const views = [];
       for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
         const page = await browser.newPage({ viewport, offline: true });
@@ -33,7 +40,7 @@ async function main() {
         assert.equal(layout.sections, 6);
         assert.ok(layout.documentWidth <= layout.viewportWidth + 1);
         assert.ok(layout.diagramScrollWidth >= layout.diagramWidth);
-        assert.ok(layout.title.includes("v0.6"));
+        assert.ok(layout.title.includes(version));
         assert.deepEqual(errors, []);
         const screenshot = path.join(output, `${state}-${viewport.width}.png`);
         await page.screenshot({ path: screenshot, fullPage: true });

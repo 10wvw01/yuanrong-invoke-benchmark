@@ -263,7 +263,17 @@ def prep(run):
     return all_stats
 
 
-def render(run, state, stats, code, result, reports):
+def report_version(reports, *, next_version=False):
+    numbers = []
+    for path in reports.glob("openYuanrong_V2.5_*实验报告_v*.html"):
+        match = re.fullmatch(r"openYuanrong_V2\.5_(?:冷态|热态)实验报告_v(\d+)\.(\d)\.html", path.name)
+        if match:
+            numbers.append(int(match[1]) * 10 + int(match[2]))
+    number = max(numbers, default=5) + int(next_version)
+    return f"v{number // 10}.{number % 10}"
+
+
+def render(run, state, stats, code, result, reports, version):
     label = STATE[state]
     template_name = f"summary/openYuanrong_V2.3_{label}实验报告_v0.4.html"
     original = git_file(TEMPLATE_COMMIT, template_name)
@@ -387,18 +397,21 @@ def render(run, state, stats, code, result, reports):
         + f"<h3>关键代码</h3><pre>{escape(loop.group())}</pre>"
         + "<h3>固定代码及结果索引</h3>" + table(["文件", "Commit"], source_index + results_index)
     )
-    title = f"openYuanrong V2.5 {label}实验报告 v0.6"
+    title = f"openYuanrong V2.5 {label}实验报告 {version}"
     nav = "<nav>" + "".join(f'<a href="#{key}">{heading}</a>' for key, heading in SECTIONS) + "</nav>"
     sections = "".join(f'<section id="{key}"><h2>{heading}</h2>{body[key]}</section>' for key, heading in SECTIONS)
     page = ('<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>{title}</title>{''.join(styles)}</head><body><main>"
-            f'<header><div class="eyebrow">openYuanrong · Go POSIX 修复版 · v0.6</div>'
+            f'<header><div class="eyebrow">openYuanrong · Go POSIX 修复版 · {version}</div>'
             f"<h1>{title}</h1><p>Golang A → Golang B 跨进程函数调用</p>{nav}</header>"
             + sections + f"<footer>采集代码 {code[:12]} · 结果 {result[:12]} · V2.3 v0.4 版式</footer>"
             "</main></body></html>\n")
     assert re.findall(r"<style\b[^>]*>.*?</style>", page, flags=re.S) == styles
-    (reports / f"openYuanrong_V2.5_{label}实验报告_v0.6.html").write_text(page)
+    path = reports / f"openYuanrong_V2.5_{label}实验报告_{version}.html"
+    with path.open("x", encoding="utf-8") as output:
+        output.write(page)
+    print(path)
 
 
 if __name__ == "__main__":
@@ -410,7 +423,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     stats = prep(args.run)
     if args.code and args.result:
+        version = report_version(args.reports, next_version=True)
         for state in STATE:
-            render(args.run, state, stats, args.code, args.result, args.reports)
+            render(args.run, state, stats, args.code, args.result, args.reports, version)
     elif args.code or args.result:
         parser.error("provide both --code and --result to render HTML")

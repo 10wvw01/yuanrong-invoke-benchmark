@@ -1,4 +1,4 @@
-"""Check the v0.6 reports against committed templates, statistics and edge data."""
+"""Check versioned reports against committed templates, statistics and edge data."""
 
 import argparse
 import csv
@@ -10,7 +10,7 @@ import re
 import subprocess
 from xml.etree import ElementTree
 
-from report import STATE, TEMPLATE_COMMIT, edge_label, git_file
+from report import STATE, TEMPLATE_COMMIT, edge_label, git_file, report_version
 
 
 class Structure(HTMLParser):
@@ -30,10 +30,10 @@ class Structure(HTMLParser):
             self.bars.append(float(re.fullmatch(r"width:([0-9.]+)%", data["style"]).group(1)))
 
 
-def verify(run, reports):
+def verify(run, reports, version):
     result = {}
     for state, name in STATE.items():
-        path = reports / f"openYuanrong_V2.5_{name}实验报告_v0.6.html"
+        path = reports / f"openYuanrong_V2.5_{name}实验报告_{version}.html"
         old = git_file(TEMPLATE_COMMIT, f"summary/openYuanrong_V2.3_{name}实验报告_v0.4.html")
         new = path.read_text()
         css = r"<style\b[^>]*>.*?</style>"
@@ -86,5 +86,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("reports", type=Path)
+    parser.add_argument("--version", help="Report version to check (defaults to the latest)")
     args = parser.parse_args()
-    print(json.dumps(verify(args.run, args.reports), indent=2))
+    print(json.dumps(verify(args.run, args.reports, args.version or report_version(args.reports)), indent=2))
