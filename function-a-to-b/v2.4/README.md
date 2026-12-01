@@ -6,3 +6,5 @@
 - [实机 Smoke 及证据](../../artifacts/v2.4/20261201-v24-cpp-poc/README.md)
 
 原生 Go Runtime 的调查归档在早期提交。 [原生 Go 可行性记录](https://github.com/10wvw01/yuanrong-invoke-benchmark/tree/60159536778bf5876b8cc949ed725440504e8bbd/artifacts/v2.4/20261201-v24-poc)
+
+- [正式 G0 结果、统计口径与限制](../../artifacts/v2.4/20261201-v24-r1/summary/README.md)

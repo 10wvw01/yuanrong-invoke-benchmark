@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 222, in <module>
+    main()
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 206, in main
+    results[round_id].extend(run_job(args, folder / f"job-{index:02d}", round_id, index, hot, seen))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 146, in run_job
+    calls = verify_calls(args.proxy_log, offset, rows, b, folder / "proxy-calls.txt")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 85, in verify_calls
+    require(calls.keys() == rows.keys(), f"missing Proxy calls: {set(rows) - set(calls)}")
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 33, in require
+    raise RuntimeError(message)
+RuntimeError: missing Proxy calls: {'job-d283038f-v24-cold-0001-b'}

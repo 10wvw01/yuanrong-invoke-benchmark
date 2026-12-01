@@ -1,0 +1,1 @@
+C++ → Go SO passed: 10240 → 20480 bytes, sum=200010000

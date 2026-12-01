@@ -1,0 +1,10 @@
+[values]
+faas_root = "/tmp/yr-v24-formal-1796131350/cluster"
+
+[function_proxy.args]
+runtime_dir = "/tmp/yr-v24-formal-1796131350/cluster/yr/runtime/service"
+runtime_config_dir = "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/config"
+
+[function_agent.args]
+runtime_dir = "/tmp/yr-v24-formal-1796131350/cluster/yr/runtime/service"
+runtime_config_dir = "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/config"

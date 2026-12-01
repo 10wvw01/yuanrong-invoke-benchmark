@@ -1,0 +1,13 @@
+/tmp/yr-v24-formal-1796131350/bridge/dependencies/libv24_go.so: go1.24.1
+	path	yuanrong-v24-cpp-fallback
+	mod	yuanrong-v24-cpp-fallback	(devel)
+	build	-buildmode=c-shared
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

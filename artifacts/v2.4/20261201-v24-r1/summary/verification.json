@@ -1,0 +1,23 @@
+{
+  "round-01": {
+    "cold": 10,
+    "warmup": 38,
+    "hot": 1000,
+    "warmup_stable": true,
+    "identities_verified": true
+  },
+  "round-02": {
+    "cold": 10,
+    "warmup": 22,
+    "hot": 1000,
+    "warmup_stable": true,
+    "identities_verified": true
+  },
+  "round-03": {
+    "cold": 10,
+    "warmup": 36,
+    "hot": 1000,
+    "warmup_stable": true,
+    "identities_verified": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "round": 1,
+  "job": 4,
+  "status": "failed",
+  "A": {
+    "pid": 4037518,
+    "instance_id": "5ccc03a1-cb00-4000-8000-0000943e8be1",
+    "runtime_id": "runtime-5ccc03a1-cb00-4000-8000-0000943e8be1-7ecbfb4521b6"
+  },
+  "remaining": []
+}

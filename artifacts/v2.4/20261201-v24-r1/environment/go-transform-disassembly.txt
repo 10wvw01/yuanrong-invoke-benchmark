@@ -1,0 +1,84 @@
+TEXT main.V24Transform(SB) /home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/function_b.go
+  function_b.go:18	0x82380			493b6610		CMPQ SP, 0x10(R14)
+  function_b.go:18	0x82384			0f86e2000000		JBE 0x8246c
+  function_b.go:18	0x8238a			55			PUSHQ BP
+  function_b.go:18	0x8238b			4889e5			MOVQ SP, BP
+  function_b.go:18	0x8238e			4883ec20		SUBQ $0x20, SP
+  function_b.go:19	0x82392			4885c0			TESTQ AX, AX
+  function_b.go:19	0x82395			7439			JE 0x823d0
+  function_b.go:19	0x82397			4885c9			TESTQ CX, CX
+  function_b.go:19	0x8239a			7434			JE 0x823d0
+  function_b.go:19	0x8239c			0f1f4000		NOPL 0(AX)
+  function_b.go:19	0x823a0			4885f6			TESTQ SI, SI
+  function_b.go:19	0x823a3			742b			JE 0x823d0
+  function_b.go:19	0x823a5			81fb00280000		CMPL BX, $0x2800
+  function_b.go:19	0x823ab			7523			JNE 0x823d0
+  function_b.go:19	0x823ad			81ff00500000		CMPL DI, $0x5000
+  function_b.go:19	0x823b3			751b			JNE 0x823d0
+  function_b.go:22	0x823b5			4889c3			MOVQ AX, BX
+  function_b.go:22	0x823b8			48f7d8			NEGQ AX
+  function_b.go:22	0x823bb			0f1f440000		NOPL 0(AX)(AX*1)
+  function_b.go:22	0x823c0			483d00280000		CMPQ AX, $0x2800
+  function_b.go:22	0x823c6			0f829a000000		JB 0x82466
+  function_b.go:22	0x823cc			31c0			XORL AX, AX
+  function_b.go:23	0x823ce			eb10			JMP 0x823e0
+  function_b.go:20	0x823d0			b801000000		MOVL $0x1, AX
+  function_b.go:20	0x823d5			4883c420		ADDQ $0x20, SP
+  function_b.go:20	0x823d9			5d			POPQ BP
+  function_b.go:20	0x823da			c3			RET
+  function_b.go:23	0x823db			48ffc0			INCQ AX
+  function_b.go:23	0x823de			6690			NOPW
+  function_b.go:23	0x823e0			483d00280000		CMPQ AX, $0x2800
+  function_b.go:23	0x823e6			7d14			JGE 0x823fc
+  function_b.go:23	0x823e8			0fb61403		MOVZX 0(BX)(AX*1), DX
+  function_b.go:23	0x823ec			80fa7f			CMPL DL, $0x7f
+  function_b.go:24	0x823ef			76ea			JBE 0x823db
+  function_b.go:25	0x823f1			b802000000		MOVL $0x2, AX
+  function_b.go:25	0x823f6			4883c420		ADDQ $0x20, SP
+  function_b.go:25	0x823fa			5d			POPQ BP
+  function_b.go:25	0x823fb			c3			RET
+  function_b.go:25	0x823fc			b801000000		MOVL $0x1, AX
+  function_b.go:25	0x82401			31d2			XORL DX, DX
+  function_b.go:23	0x82403			eb0a			JMP 0x8240f
+  function_b.go:30	0x82405			488d7801		LEAQ 0x1(AX), DI
+  function_b.go:31	0x82409			4801c2			ADDQ AX, DX
+  function_b.go:30	0x8240c			4889f8			MOVQ DI, AX
+  function_b.go:30	0x8240f			483d204e0000		CMPQ AX, $0x4e20
+  function_b.go:30	0x82415			7eee			JLE 0x82405
+  function_b.go:33	0x82417			488916			MOVQ DX, 0(SI)
+  function_b.go:35	0x8241a			4889c8			MOVQ CX, AX
+  function_b.go:35	0x8241d			48f7d9			NEGQ CX
+  function_b.go:35	0x82420			4881f900500000		CMPQ CX, $0x5000
+  function_b.go:35	0x82427			7238			JB 0x82461
+  function_b.go:36	0x82429			4839d8			CMPQ AX, BX
+  function_b.go:36	0x8242c			7414			JE 0x82442
+  function_b.go:19	0x8242e			4889442418		MOVQ AX, 0x18(SP)
+  function_b.go:36	0x82433			b900280000		MOVL $0x2800, CX
+  function_b.go:36	0x82438			e823cbffff		CALL runtime.memmove(SB)
+  function_b.go:38	0x8243d			488b442418		MOVQ 0x18(SP), AX
+  function_b.go:38	0x82442			b900280000		MOVL $0x2800, CX
+  function_b.go:36	0x82447			eb07			JMP 0x82450
+  function_b.go:38	0x82449			c6040842		MOVB $0x42, 0(AX)(CX*1)
+  function_b.go:37	0x8244d			48ffc1			INCQ CX
+  function_b.go:37	0x82450			4881f900500000		CMPQ CX, $0x5000
+  function_b.go:37	0x82457			7cf0			JL 0x82449
+  function_b.go:40	0x82459			31c0			XORL AX, AX
+  function_b.go:40	0x8245b			4883c420		ADDQ $0x20, SP
+  function_b.go:40	0x8245f			5d			POPQ BP
+  function_b.go:40	0x82460			c3			RET
+  function_b.go:35	0x82461			e85a30ffff		CALL runtime.panicunsafeslicelen(SB)
+  function_b.go:22	0x82466			e85530ffff		CALL runtime.panicunsafeslicelen(SB)
+  function_b.go:22	0x8246b			90			NOPL
+  function_b.go:18	0x8246c			4889442408		MOVQ AX, 0x8(SP)
+  function_b.go:18	0x82471			895c2410		MOVL BX, 0x10(SP)
+  function_b.go:18	0x82475			48894c2418		MOVQ CX, 0x18(SP)
+  function_b.go:18	0x8247a			897c2420		MOVL DI, 0x20(SP)
+  function_b.go:18	0x8247e			4889742428		MOVQ SI, 0x28(SP)
+  function_b.go:18	0x82483			e8f89effff		CALL runtime.morestack_noctxt.abi0(SB)
+  function_b.go:18	0x82488			488b442408		MOVQ 0x8(SP), AX
+  function_b.go:18	0x8248d			8b5c2410		MOVL 0x10(SP), BX
+  function_b.go:18	0x82491			488b4c2418		MOVQ 0x18(SP), CX
+  function_b.go:18	0x82496			8b7c2420		MOVL 0x20(SP), DI
+  function_b.go:18	0x8249a			488b742428		MOVQ 0x28(SP), SI
+  function_b.go:18	0x8249f			90			NOPL
+  function_b.go:18	0x824a0			e9dbfeffff		JMP main.V24Transform(SB)
