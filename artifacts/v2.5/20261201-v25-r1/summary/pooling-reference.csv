@@ -1,0 +1,5 @@
+state,diagnostic_group,metric,mean_ms,sample_count
+cold,G2,Total,128.94751376666667,30
+cold,G2,M02,57.10684766666667,30
+hot,G2,Total,9.93862568,300
+hot,G2,M02,0.09847194333333333,300

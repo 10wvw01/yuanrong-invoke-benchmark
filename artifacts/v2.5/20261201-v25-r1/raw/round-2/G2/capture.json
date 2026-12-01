@@ -1,0 +1,11 @@
+{
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "hits": {
+    "p1": 274,
+    "p2": 274
+  },
+  "linked": 264,
+  "lost_events": 0,
+  "physical_probes": 2,
+  "probes_clean": true
+}

@@ -1,0 +1,170 @@
+{
+  "patched_runtime": true,
+  "five_stage_closure": true,
+  "formal_samples": 5340,
+  "benchmark": {
+    "cold": 30,
+    "hot": 3000
+  },
+  "warmup": [
+    {
+      "round_id": 1,
+      "probe_group": "G0",
+      "count": 21,
+      "stable": true
+    },
+    {
+      "round_id": 1,
+      "probe_group": "G2",
+      "count": 21,
+      "stable": true
+    },
+    {
+      "round_id": 1,
+      "probe_group": "Control",
+      "count": 27,
+      "stable": true
+    },
+    {
+      "round_id": 1,
+      "probe_group": "G3",
+      "count": 21,
+      "stable": true
+    },
+    {
+      "round_id": 1,
+      "probe_group": "Control-G3",
+      "count": 20,
+      "stable": true
+    },
+    {
+      "round_id": 1,
+      "probe_group": "G4",
+      "count": 22,
+      "stable": true
+    },
+    {
+      "round_id": 1,
+      "probe_group": "G5",
+      "count": 20,
+      "stable": true
+    },
+    {
+      "round_id": 1,
+      "probe_group": "Control-G5",
+      "count": 24,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "Control-G5",
+      "count": 22,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "G5",
+      "count": 25,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "G4",
+      "count": 20,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "Control-G3",
+      "count": 22,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "G3",
+      "count": 25,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "Control",
+      "count": 20,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "G2",
+      "count": 22,
+      "stable": true
+    },
+    {
+      "round_id": 2,
+      "probe_group": "G0",
+      "count": 20,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "G0",
+      "count": 23,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "G2",
+      "count": 25,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "Control",
+      "count": 23,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "G3",
+      "count": 23,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "Control-G3",
+      "count": 20,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "G4",
+      "count": 29,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "G5",
+      "count": 20,
+      "stable": true
+    },
+    {
+      "round_id": 3,
+      "probe_group": "Control-G5",
+      "count": 36,
+      "stable": true
+    }
+  ],
+  "perf_no_lost_events": true,
+  "probe_cleanup": true,
+  "overhead_recheck_required": [
+    {
+      "probe_group": "G3",
+      "cold_or_hot": "hot",
+      "round_id": "all",
+      "control_group": "Control-G3",
+      "control_n": 300,
+      "diag_n": 300,
+      "control_mean_ms": 7.910168063333334,
+      "diag_mean_ms": 9.377920156666667,
+      "overhead_percent": 18.555258011987476
+    }
+  ]
+}

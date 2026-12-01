@@ -1,0 +1,16 @@
+{
+  "formal_b_requests": 5340,
+  "proxy_call_matched": 5340,
+  "proxy_call_result_matched": 5340,
+  "cold_b_deploy_matched": 240,
+  "cold_b_object_client_init": {
+    "G0": 30,
+    "G2": 30,
+    "Control": 30,
+    "G3": 30,
+    "Control-G3": 30,
+    "G4": 30,
+    "G5": 30,
+    "Control-G5": 30
+  }
+}

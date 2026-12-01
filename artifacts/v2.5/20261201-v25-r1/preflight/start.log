@@ -1,0 +1,53 @@
+2026-12-01 20:55:07.278 | INFO    | yr.cli.main:start:233 - Starting yr in master mode
+2026-12-01 20:55:07.291 | INFO    | yr.cli.utils:port_or_free:86 - port 32380 is occupied, use 57357 instead
+2026-12-01 20:55:07.292 | INFO    | yr.cli.utils:port_or_free:86 - port 12123 is occupied, use 53627 instead
+2026-12-01 20:55:07.292 | INFO    | yr.cli.utils:port_or_free:86 - port 31501 is occupied, use 58785 instead
+2026-12-01 20:55:07.292 | INFO    | yr.cli.utils:port_or_free:86 - port 22770 is occupied, use 54231 instead
+2026-12-01 20:55:07.292 | INFO    | yr.cli.utils:port_or_free:86 - port 22772 is occupied, use 44653 instead
+2026-12-01 20:55:07.292 | INFO    | yr.cli.utils:port_or_free:86 - port 22773 is occupied, use 34417 instead
+2026-12-01 20:55:07.292 | INFO    | yr.cli.utils:port_or_free:86 - port 22774 is occupied, use 52169 instead
+2026-12-01 20:55:07.292 | INFO    | yr.cli.utils:port_or_free:86 - port 58866 is occupied, use 33385 instead
+2026-12-01 20:55:07.380 | INFO    | yr.cli.system_launcher:start_all:449 - Starting system components...
+2026-12-01 20:55:07.380 | INFO    | yr.cli.system_launcher:_prepare_environment:693 - Created symlink /tmp/yr25.0O9eyG6U/latest -> /tmp/yr25.0O9eyG6U/20261201_205507
+2026-12-01 20:55:07.445 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:855 - Waiting for cluster to be ready...
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:865 - ✅ All components are healthy!
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:904 - Component Status:
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:905 - ------------------------------------------------------------
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:906 - Component            PID      Status
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:907 - ------------------------------------------------------------
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - etcd                 3866303  healthy
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_master            3866329  healthy
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_worker            3866820  healthy
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_master      3866774  healthy
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_proxy       3867181  healthy
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_agent       3867278  healthy
+2026-12-01 20:55:20.450 | INFO    | yr.cli.system_launcher:_print_status_from_session:913 - ------------------------------------------------------------
+To join an existing cluster, execute the following commands in your shell on worker nodes:
+
+yr start -s 'values.etcd.address=[ { ip = "10.3.0.8", peer_port = "57357", port = "32379" }, ]' -s 'values.ds_master.ip="10.3.0.8"' -s 'values.ds_master.port="53627"' -s 'values.function_master.ip="10.3.0.8"' -s 'values.function_master.global_scheduler_port="54231"'
+
+OR
+
+mkdir -p /etc/yuanrong/ && cat << EOF > /etc/yuanrong/config.toml && yr start
+[values.etcd]
+address = [
+    { ip = "10.3.0.8", peer_port = "57357", port = "32379" },
+]
+
+[values.ds_master]
+ip = "10.3.0.8"
+port = "53627"
+
+[values.function_master]
+ip = "10.3.0.8"
+global_scheduler_port = "54231"
+
+EOF
+
+OR
+
+yr start --master_address http://10.3.0.8:54231
+
+NOTE: If you have your own config file or additional -s overrides, merge them with the generated config and include the merged --config/-s options in the yr start command.
+
+❕Check logs in /tmp/yr25.0O9eyG6U/20261201_205507/logs for details.

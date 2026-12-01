@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ $# < 1 || $# > 3 ]]; then
-    echo "Usage: $0 BUILD_DIRECTORY [PATH_PRECHECK_OUTPUT | --smoke OUTPUT | --formal OUTPUT]" >&2
+    echo "Usage: $0 BUILD_DIRECTORY [PATH_PRECHECK_OUTPUT | --smoke OUTPUT | --formal OUTPUT | --recheck OUTPUT]" >&2
     exit 2
 fi
 yr_command=${YR:-yr}
@@ -44,6 +44,28 @@ export YR_LOG_PATH="$session/driver-logs"
 if [[ $# == 3 ]]; then
     [[ ${YR_V25_PATCHED:-0} == 1 ]]
     here=$(cd "$(dirname "$0")" && pwd)
+    if [[ $2 == --recheck ]]; then
+        root=$(realpath -m "$3")
+        mkdir "$root"
+        read -r -a diagnostics <<<"${YR_V25_RECHECK_GROUPS:?Set YR_V25_RECHECK_GROUPS}"
+        for profile in "${diagnostics[@]}"; do
+            case $profile in
+                G2|G4) control=Control ;;
+                G3) control=Control-G3 ;;
+                G5) control=Control-G5 ;;
+                *) exit 2 ;;
+            esac
+            mkdir -p "$root/$profile/$control" "$root/$profile/$profile"
+            common=(--server "$ip:$bus" --data-system "$ip:$ds" --library "$LD_LIBRARY_PATH")
+            "$out/driver" "${common[@]}" --capture-group "$control" --output "$root/$profile/$control" \
+                > "$root/$profile/$control/capture.log" 2>&1
+            YR_V25_PROBE_GROUP=$profile "$here/probes/record-path.sh" "$LD_LIBRARY_PATH/libcpplibruntime.so" \
+                "$root/$profile/$profile" "$out/driver" "${common[@]}" --capture-group "$profile" \
+                --output "$root/$profile/$profile"
+            printf 'GO_RECHECK_COMPLETE %s %s\n' "$profile" "$control"
+        done
+        exit
+    fi
     mode=()
     case $2 in
         --smoke) mode+=(--smoke) ;;

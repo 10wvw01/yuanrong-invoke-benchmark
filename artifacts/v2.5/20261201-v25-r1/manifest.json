@@ -1,0 +1,225 @@
+{
+  "experiment_version": "V2.5",
+  "parent_version": "V2.3",
+  "experiment_variant": "all-golang-posix-patched",
+  "status": "formal-repaired-platform-capture-complete",
+  "language_driver": "Go",
+  "language_a": "Go",
+  "language_b": "Go",
+  "runtime_a": "Go POSIX",
+  "runtime_b": "Go POSIX",
+  "platform_version": "0.10.0",
+  "go_version": "1.24.1",
+  "runtime_rebuilt": true,
+  "strict_single_variable_comparison": false,
+  "baseline_code_commit": "67886ba253435d50a5a0fd873cf6a6bf9af45f18",
+  "baseline_result_commit": "bcef802cc16c1ba8bd53e04fca8088a7177f356c",
+  "baseline_report_commit": "e737018c29876d4fbdf044ad5c79c954fba4cc13",
+  "baseline_run": "artifacts/v2.3/20261201-v23-r1/",
+  "yuanrong_source": "eb5bd9716f77e8fcf03227255587c5cfef6f1b6c",
+  "function_system_source": "ed739c0ed23fd9135bfa7ea2c0176e523065a965",
+  "loop_iterations": 20000,
+  "expected_loop_total": 200010000,
+  "input_bytes": 10240,
+  "appended_bytes": 10240,
+  "output_bytes": 20480,
+  "cpu_millicores_per_worker": 400,
+  "memory_mb_per_worker": 256,
+  "concurrency": 1,
+  "retry_times": 0,
+  "original_wheel_binaries_overwritten": false,
+  "native_cpp_modified": false,
+  "run_id": "20261201-v25-r1",
+  "experiment_code_commit": "08809b3791c62b0ca8f4fd992b0ae42097b970bb",
+  "platform_patched": true,
+  "deployment": "single-node-process",
+  "patch": "function-a-to-b/v2.5/patches/posix-nested-completion.patch",
+  "goos": "linux",
+  "goarch": "amd64",
+  "goamd64": "v1",
+  "cgo_enabled": true,
+  "binaries": [
+    {
+      "path": "/tmp/yr25-collect/service/go/bin/goruntime",
+      "sha256": "be4fd2b860439ab86fd034fc151c56c601de76adcdc72380ece715ef28d2f139",
+      "elf_build_id": "0b3a3806d3e51fd17a7f95a95fd95d432cb90d2e"
+    },
+    {
+      "path": "/tmp/yr25-collect/service/go/bin/libcpplibruntime.so",
+      "sha256": "2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed",
+      "elf_build_id": "f33b92ccaf063c1529d25025c0b7003735801a27"
+    },
+    {
+      "path": "/tmp/yr25-collect/plugin/hello.so",
+      "sha256": "91950043f93d95a53be6a0c6ba1498cf4a28284b19c584863659d923dc19b202",
+      "elf_build_id": "ed7615dcf2862ec27a84175c7b9ed5658d9ab948"
+    },
+    {
+      "path": "/tmp/yr25-collect/driver",
+      "sha256": "b3974b3cd06702d2d6f0d69afd5ea27eb9b0ff131052d96ad90b61eee2848eba",
+      "elf_build_id": "7dae0d1826b3a83e4723e978691f67acf8f3ce64"
+    }
+  ],
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "record_layout": "little endian u64; current sequence then (sequence,p3,p4,complete)",
+  "invoke": "async SDK InvokeByFunctionName and sync Get with Go reference adapter",
+  "completed_groups": [
+    {
+      "group": "G0",
+      "round": 1,
+      "cold": 10,
+      "hot": 1000
+    },
+    {
+      "group": "G2",
+      "round": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control",
+      "round": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G3",
+      "round": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control-G3",
+      "round": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G4",
+      "round": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G5",
+      "round": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control-G5",
+      "round": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control-G5",
+      "round": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G5",
+      "round": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G4",
+      "round": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control-G3",
+      "round": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G3",
+      "round": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control",
+      "round": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G2",
+      "round": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G0",
+      "round": 2,
+      "cold": 10,
+      "hot": 1000
+    },
+    {
+      "group": "G0",
+      "round": 3,
+      "cold": 10,
+      "hot": 1000
+    },
+    {
+      "group": "G2",
+      "round": 3,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control",
+      "round": 3,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G3",
+      "round": 3,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control-G3",
+      "round": 3,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G4",
+      "round": 3,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "G5",
+      "round": 3,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "group": "Control-G5",
+      "round": 3,
+      "cold": 10,
+      "hot": 100
+    }
+  ],
+  "formal_samples": 5340,
+  "overhead_recheck": "summary/probe-overhead-recheck.csv",
+  "warmup_stable_groups": 24,
+  "warmup_groups": 24,
+  "deployment_settings": {
+    "faas_root": "/tmp/yr25-collect",
+    "runtime_dir": "/tmp/yr25-collect/service",
+    "proxy_address_file": "environment/yr_current_master_info"
+  },
+  "insufficient_source_intervals": [
+    "per-component transit and actor queue intervals",
+    "Data System server internals"
+  ]
+}

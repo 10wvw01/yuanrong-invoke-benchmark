@@ -1,0 +1,102 @@
+be4fd2b860439ab86fd034fc151c56c601de76adcdc72380ece715ef28d2f139  /tmp/yr25-collect/service/go/bin/goruntime
+    Build ID: 0b3a3806d3e51fd17a7f95a95fd95d432cb90d2e
+/tmp/yr25-collect/service/go/bin/goruntime: go1.24.1
+	path	yuanrong.org/kernel/runtime/runtime
+	mod	yuanrong.org/kernel/runtime	(devel)
+	dep	github.com/andybalholm/brotli	v1.1.1	h1:PR2pgnyFznKEugtsUo0xLdDop5SKXd5Qf5ysW+7XdTA=
+	dep	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23
+	=>	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23	h1:y/rqdTlQGOwPjuq46XAlXylTJWbBKHsHxJOfuMhtxX8=
+
+	dep	github.com/fsnotify/fsnotify	v1.7.0	h1:8JEhPFa5W2WU7YfeZzPNqzMP6Lwt7L2715Ggo0nosvA=
+	dep	github.com/klauspost/compress	v1.17.11	h1:In6xLpyWOi1+C7tXUUWv2ot1QvBjxevKAaI6IXrJmUc=
+	dep	github.com/panjf2000/ants/v2	v2.10.0	h1:zhRg1pQUtkyRiOFo2Sbqwjp0GfBNo9cUY2/Grpx1p+8=
+	dep	github.com/valyala/bytebufferpool	v1.0.0	h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
+	dep	github.com/valyala/fasthttp	v1.58.0
+	=>	github.com/valyala/fasthttp	v1.58.0	h1:GGB2dWxSbEprU9j0iMJHgdKYJVDyjrOwF9RE59PbRuE=
+
+	dep	github.com/vmihailenco/msgpack	v4.0.4+incompatible	h1:dSLoQfGFAo3F6OoNhwUmLwVgaUXK79GlxNBwueZn0xI=
+	dep	go.uber.org/multierr	v1.10.0	h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=
+	dep	go.uber.org/zap	v1.27.0
+	=>	go.uber.org/zap	v1.27.0	h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+
+	dep	golang.org/x/crypto	v0.29.0
+	=>	golang.org/x/crypto	v0.24.0	h1:mnl8DM0o513X8fdIkmyFE/5hTYxbwYOjDS/+rK6qpRI=
+
+	dep	golang.org/x/sync	v0.7.0
+	=>	golang.org/x/sync	v0.0.0-20190423024810-112230192c58	h1:8gQV6CLnAEikrhgkHFbMAEhagSSnXWGV915qUMm9mrU=
+
+	dep	golang.org/x/sys	v0.27.0
+	=>	golang.org/x/sys	v0.21.0	h1:rF+pYz3DAGSQAxAu1CbC7catZg4ebC4UIeIhKxBZvws=
+
+	build	-buildmode=pie
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=-L/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed  /tmp/yr25-collect/service/go/bin/libcpplibruntime.so
+    Build ID: f33b92ccaf063c1529d25025c0b7003735801a27
+91950043f93d95a53be6a0c6ba1498cf4a28284b19c584863659d923dc19b202  /tmp/yr25-collect/plugin/hello.so
+    Build ID: ed7615dcf2862ec27a84175c7b9ed5658d9ab948
+/tmp/yr25-collect/plugin/hello.so: go1.24.1
+	path	yuanrong.org/kernel/runtime/worker
+	mod	yuanrong.org/kernel/runtime	(devel)
+	dep	go.uber.org/multierr	v1.10.0	h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=
+	dep	go.uber.org/zap	v1.27.0
+	=>	go.uber.org/zap	v1.27.0	h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+
+	dep	golang.org/x/sys	v0.27.0
+	=>	golang.org/x/sys	v0.21.0	h1:rF+pYz3DAGSQAxAu1CbC7catZg4ebC4UIeIhKxBZvws=
+
+	build	-buildmode=plugin
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=-L/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+b3974b3cd06702d2d6f0d69afd5ea27eb9b0ff131052d96ad90b61eee2848eba  /tmp/yr25-collect/driver
+    Build ID: 7dae0d1826b3a83e4723e978691f67acf8f3ce64
+/tmp/yr25-collect/driver: go1.24.1
+	path	yuanrong.org/kernel/runtime/driver
+	mod	yuanrong.org/kernel/runtime	(devel)
+	dep	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23
+	=>	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23	h1:y/rqdTlQGOwPjuq46XAlXylTJWbBKHsHxJOfuMhtxX8=
+
+	dep	github.com/vmihailenco/msgpack	v4.0.4+incompatible	h1:dSLoQfGFAo3F6OoNhwUmLwVgaUXK79GlxNBwueZn0xI=
+	dep	go.uber.org/multierr	v1.10.0	h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=
+	dep	go.uber.org/zap	v1.27.0
+	=>	go.uber.org/zap	v1.27.0	h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+
+	dep	golang.org/x/sys	v0.27.0
+	=>	golang.org/x/sys	v0.21.0	h1:rF+pYz3DAGSQAxAu1CbC7catZg4ebC4UIeIhKxBZvws=
+
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=-L/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	linux-vdso.so.1 (0x00007ffdc2f99000)
+	libcpplibruntime.so => /tmp/yr25-collect/service/go/bin/libcpplibruntime.so (0x00007da150000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007da14fc00000)
+	libcurl.so.4 => /tmp/yr25-collect/service/go/bin/libcurl.so.4 (0x00007da15440a000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007da154321000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007da14f800000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007da1542f1000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007da1544ba000)
+	libssl.so.1.1 => /tmp/yr25-collect/service/go/bin/libssl.so.1.1 (0x00007da15316d000)
+	libcrypto.so.1.1 => /tmp/yr25-collect/service/go/bin/libcrypto.so.1.1 (0x00007da14f400000)
+	libz.so.1 => /tmp/yr25-collect/service/go/bin/libz.so.1 (0x00007da1542d8000)
+Shared: 185, mismatched: 0

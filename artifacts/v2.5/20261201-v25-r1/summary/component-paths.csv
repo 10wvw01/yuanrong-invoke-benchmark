@@ -1,0 +1,9 @@
+component,module,source,operation,evidence
+Driver,Go SDK Driver,driver/main.go,SDK 初始化及调用,Go Driver 日志
+Worker A,Go POSIX Runtime,worker/business.go,BusinessA,A PID、实例、请求和 completion
+Function Proxy,Invoke / CallResult,invocation_handler.cpp,转发 A/B 调用与结果,目标 Request ID 的服务日志
+Local Scheduler,本地调度,local_sched_actor.cpp,资源选择,冷态创建及部署日志
+Function Agent,部署,function_agent_mgr_actor.cpp,DeployInstance,实例和 PID
+Runtime Manager,Go Runtime 启动,go_strategy.cpp,BuildArgs,Worker exe 及启动时序
+Worker B,Go POSIX Runtime,worker/business.go,BusinessBCompat,B PID、实例和四个 Go 边界
+Data System,对象存储,api/go/libruntime/clibruntime/clibruntime.go,Put / Get,ref1、ref2、completion 及原生探针

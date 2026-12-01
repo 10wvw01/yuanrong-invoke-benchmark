@@ -1,0 +1,17 @@
+{
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "hits": {
+    "decref": 820,
+    "get": 685,
+    "get_end": 685,
+    "incref": 810,
+    "p1": 280,
+    "p2": 280,
+    "put": 540,
+    "put_end": 540
+  },
+  "linked": 945,
+  "lost_events": 0,
+  "physical_probes": 8,
+  "probes_clean": true
+}
