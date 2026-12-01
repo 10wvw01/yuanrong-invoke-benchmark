@@ -31,7 +31,7 @@ def intervals(profile, row):
         ]
         if row["state"] == "cold":
             init = find(points, "cpp_init", t0, p2)
-            boundaries.extend((("T0_to_cpp_init_entry", t0, init), ("cpp_init_entry_to_P2", init, p2)))
+            boundaries.extend((("P1_to_cpp_init_entry", p1, init), ("cpp_init_entry_to_P2", init, p2)))
         return boundaries
     if profile == "G4":
         return [(label, find(points, f"{label}_start", p3, p4), find(points, f"{label}_end", p3, p4))
@@ -46,7 +46,7 @@ def intervals(profile, row):
             ("P4_to_B_return_call", p4, return_call),
             ("B_return_call_to_B_result", return_call, result),
             ("B_result_to_A_result_handler", result, response),
-            ("P4_to_A_wait_end", p4, wait_end),
+            ("A_result_handler_to_A_wait_end", response, wait_end),
             ("A_wait_end_to_A_get_end", wait_end, get_end),
             ("A_get_end_to_T1", get_end, t1),
             ("P4_to_T1", p4, t1),

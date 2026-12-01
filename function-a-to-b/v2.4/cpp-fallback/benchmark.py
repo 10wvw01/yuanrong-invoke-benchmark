@@ -198,7 +198,9 @@ def main():
         parser.add_argument(f"--{key}", type=Path, required=True)
     parser.add_argument("--agent-pid", type=int, required=True)
     parser.add_argument("--python-protocol-control", action="store_true")
-    parser.add_argument("--preflight", action="store_true")
+    group_mode = parser.add_mutually_exclusive_group()
+    group_mode.add_argument("--preflight", action="store_true")
+    group_mode.add_argument("--overhead-recheck", action="store_true")
     parser.add_argument("--profile", choices=("benchmark", "basic", "function-system", "data-system", "completion", "control"), default="benchmark")
     args = parser.parse_args()
     args.cpp_runtime = args.cpp_runtime.resolve(strict=True)
@@ -207,8 +209,9 @@ def main():
     hot_samples = 10 if args.preflight else (1000 if args.profile == "benchmark" else 100)
     group = {"benchmark": "G0", "basic": "G2", "function-system": "G3",
              "data-system": "G4", "completion": "G5", "control": "Control"}[args.profile]
+    mode = "path-preflight" if args.preflight else ("overhead-recheck" if args.overhead_recheck else "formal")
     manifest = dict(experiment_version="V2.4", experiment_variant="python-a-cpp-runtime-go-b",
-                    run_kind=f"path-preflight-{group}" if args.preflight else f"formal-{group}",
+                    run_kind=f"{mode}-{group}",
                     status="capturing", runtime_b="openYuanrong C++ Runtime 0.10.0 / Go 1.24.1 c-shared",
                     code_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                     runtime_sha256=hashlib.file_digest(args.cpp_runtime.open("rb"), "sha256").hexdigest(),
@@ -225,7 +228,7 @@ def main():
     seen = set()
     results = {}
     try:
-        for round_id in range(1, (1 if args.preflight else 3) + 1):
+        for round_id in range(1, (1 if args.preflight or args.overhead_recheck else 3) + 1):
             folder = args.output / f"round-{round_id:02d}"
             folder.mkdir()
             results[round_id] = []
