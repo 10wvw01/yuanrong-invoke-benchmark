@@ -28,26 +28,42 @@ def worker_a(urn, trace):
 
 
 @yr.invoke
-def business_a(urn, trace):
+def python_protocol_b(ids):
+    (object_id,) = ids
+    source = yr.get(ObjectRef(object_id), timeout=60)
+    if not isinstance(source, str) or len(source) != 10240 or not source.isascii():
+        raise RuntimeError("Python B requires 10240 ASCII input bytes")
+    total = 0
+    for i in range(1, 20001):
+        total += i
+    return [yr.put(source + "B" * 10240)]
+
+
+@yr.invoke
+def business_a(urn, trace, python_control=False):
     identity = dict(pid=os.getpid(), instance_id=os.environ["INSTANCE_ID"],
                     runtime_id=os.environ["YR_RUNTIME_ID"])
     if urn is None:
         return identity
     original = b64encode(os.urandom(7680)).decode("ascii")
     ref1 = yr.put(original)
-    worker_b = yr.cpp_function("FunctionB", urn).options(
-        yr.InvokeOptions(**RESOURCES, trace_id=trace)
-    )
+    target = python_protocol_b if python_control else yr.cpp_function("FunctionB", urn)
+    worker_b = target.options(yr.InvokeOptions(**RESOURCES, trace_id=trace))
     before_boot_ns = time.clock_gettime_ns(time.CLOCK_BOOTTIME)
     t0 = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
     completion = worker_b.invoke([ref1.id])
     result = yr.get(completion, timeout=20)
     t1 = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
-    if not (isinstance(result, list) and len(result) == 1
-            and isinstance(result[0], list) and len(result[0]) == 1
-            and isinstance(result[0][0], str)):
-        raise RuntimeError(f"Unexpected C++ reference return shape: {result!r}")
-    ref2 = ObjectRef(result[0][0])
+    if python_control:
+        (ref2,) = result
+        if not isinstance(ref2, ObjectRef):
+            raise RuntimeError("Python B did not return a nested ObjectRef")
+    else:
+        if not (isinstance(result, list) and len(result) == 1
+                and isinstance(result[0], list) and len(result[0]) == 1
+                and isinstance(result[0][0], str)):
+            raise RuntimeError(f"Unexpected C++ reference return shape: {result!r}")
+        ref2 = ObjectRef(result[0][0])
     if len({ref1.id, ref2.id, completion.id}) != 3:
         raise RuntimeError("Expected three distinct object identities")
     source = yr.get(ref1, timeout=15)

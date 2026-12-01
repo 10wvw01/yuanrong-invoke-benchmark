@@ -13,8 +13,10 @@ import statistics
 import subprocess
 import sys
 
+import specialty
 
-EVENT = re.compile(r"\s*(\d+)/(\d+)\s+(\d+)\.(\d+):\s*yr24_\d+:(p[1-4]):(?:\s*(.*))?")
+
+EVENT = re.compile(r"\s*(\d+)/(\d+)\s+(\d+)\.(\d+):\s*yr24_\d+:([a-z0-9_]+):(?:\s*(.*))?")
 
 
 def ensure(condition, message):
@@ -32,13 +34,13 @@ def capture(args, offset, digest, raw):
     try:
         with (raw / "record.log").open("w") as stream:
             recorder = subprocess.Popen(["sudo", "-n", str(script), str(args.sdk), str(args.worker),
-                                         digest, hex(offset), str(raw), group],
+                                         digest, hex(offset), str(raw), group, str(raw / "extras.tsv")],
                                         stdout=stream, stderr=subprocess.STDOUT)
             try:
                 os.write(control, b"enable\n")
                 ensure(select.select([ack], [], [], 12)[0] and b"ack" in os.read(ack, 128),
                        "perf enable failed; see record.log")
-                command = [sys.executable, str(script.with_name("benchmark.py")), "--profile", "basic",
+                command = [sys.executable, str(script.with_name("benchmark.py")), "--profile", args.profile,
                            "--output", str(args.output / "samples"), *args.benchmark_args]
                 if args.preflight:
                     command.append("--preflight")
@@ -69,13 +71,13 @@ def symbol_offset(worker):
     return hits[0] - base + offset
 
 
-def decode(raw):
+def decode(raw, count):
     binary = raw / "perf.data"
     base = ["sudo", "-n", "perf"]
     attrs = subprocess.check_output([*base, "evlist", "-v", "-i", str(binary)], text=True)
     (raw / "attributes.txt").write_text(attrs)
     fields = [line for line in attrs.splitlines() if line.startswith("yr24_")]
-    ensure(len(fields) == 4 and all("use_clockid: 1, clockid: 4" in line for line in fields),
+    ensure(len(fields) == count and all("use_clockid: 1, clockid: 4" in line for line in fields),
            "perf clock or event configuration mismatch")
     decoded = subprocess.check_output([*base, "script", "--ns", "--show-lost-events", "-i", str(binary),
                                        "-F", "trace:pid,tid,time,event,trace"], text=True, errors="replace")
@@ -92,7 +94,7 @@ def decode(raw):
     return by_pid
 
 
-def reconcile(output, events):
+def reconcile(output, events, marks):
     collected = defaultdict(list)
     with (output / "verified.jsonl").open("w") as audited:
         for file in sorted((output / "samples").glob("round-*/verified-samples.jsonl")):
@@ -110,6 +112,14 @@ def reconcile(output, events):
                 points = [t0, find("p1", "a"), find("p2", "a"), find("p3", "b"), find("p4", "b"), t1]
                 spans = [right - left for left, right in zip(points, points[1:])]
                 ensure(min(spans) > 0 and sum(spans) == row["duration_ns"], f"{req} invalid closure")
+                if marks:
+                    details = defaultdict(list)
+                    for role in ("a", "b"):
+                        for stamp, name, request, tid in events[row[role]["pid"]]:
+                            if name in marks and t0 <= stamp <= t1 and (request is None or request == req):
+                                if marks[name] == role:
+                                    details[name].append(dict(ns=stamp, tid=tid))
+                    row["specialty"] = details
                 row["points_ns"] = points
                 row["stages_ns"] = spans
                 print(json.dumps(row), file=audited)
@@ -132,6 +142,10 @@ def main():
     for field in ("sdk", "worker", "output"):
         parser.add_argument(f"--{field}", type=Path, required=True)
     parser.add_argument("--preflight", action="store_true")
+    parser.add_argument("--profile", choices=("basic", "function-system", "data-system", "completion"),
+                        default="basic")
+    parser.add_argument("--cpp-library", type=Path)
+    parser.add_argument("--go-library", type=Path)
     args = parser.parse_args(argv[:divider])
     args.benchmark_args = argv[divider + 1:]
     args.output = args.output.resolve()
@@ -141,13 +155,21 @@ def main():
     offset = symbol_offset(args.worker)
     with args.worker.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    args.sdk_spec = json.loads((Path(__file__).resolve().parents[2] / "v2.1/probes/spec.json").read_text())
+    extra = specialty.probes(args)
+    with (raw / "extras.tsv").open("w") as stream:
+        for probe in extra:
+            print(*(probe[key] for key in ("kind", "name", "path", "sha256", "offset", "fields")),
+                  sep="\t", file=stream)
     (args.output / "probe-inventory.json").write_text(json.dumps({
         "sdk": str(args.sdk), "worker": str(args.worker), "worker_sha256": digest,
         "p1": "A Python native SubmitTask", "p2": "A Python native InvokeAsync boundary",
-        "p3": "C++ FunctionB entry", "p4": "C++ FunctionB return", "cpp_file_offset": hex(offset),
+        "p3": "C++ FunctionB entry", "p4": "C++ FunctionB return", "cpp_file_offset": hex(offset), "specialty": extra,
     }, indent=2) + "\n")
     capture(args, offset, digest, raw)
-    reconcile(args.output, decode(raw))
+    marks = {probe["name"]: "a" if Path(probe["path"]) == args.sdk.resolve() else "b"
+             for probe in extra}
+    reconcile(args.output, decode(raw, 4 + len(extra)), marks)
 
 
 if __name__ == "__main__":

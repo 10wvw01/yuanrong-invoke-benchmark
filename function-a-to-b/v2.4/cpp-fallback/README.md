@@ -55,3 +55,7 @@ python "$v/diagnostics.py" --sdk "$sdk" --worker "$poc/bridge/plugin/libv24_work
   --output "$poc/diagnostic-basic" -- "${common[@]}"
 python "$v/benchmark.py" "${common[@]}" --profile control --output "$poc/basic-control"
 ```
+
+专项采集在相同入口补充 `--profile function-system`、`--profile data-system` 或 `--profile completion`，并传入 `--cpp-library` 和 `--go-library` 指向本轮 Worker 加载的两个运行时库。专项首轮先用 `--preflight` 核验事件，再以独立输出目录运行正式组。用 `summarize_diagnostics.py G3|G4|G5 VERIFIED_JSONL OUTPUT_CSV` 汇总，缺失与重复事件不计入相应子区间均值。采集器保留每个区间的匹配数与总数。
+
+`benchmark.py --profile control --python-protocol-control` 使用 Python B，匹配 10KB/20KB 的 MessagePack ASCII 数据对象和入参引用 ID。Python B 的 completion 由 Python Runtime 返回嵌套 ObjectRef，C++ 使用其自身的嵌套引用编码，因此这一控制组只匹配数据对象与入参协议。

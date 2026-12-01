@@ -25,7 +25,7 @@ try:
     LEGACY_SPEC.loader.exec_module(legacy)
 finally:
     sys.path.pop(0)
-CALL = re.compile(r"function_proxy\]([^| ]+)\|([^| ]+)\|send Call instance\(([^)]+)\) request to local\(([^)]+)\)")
+CALL = re.compile(r"function_proxy\]([^| ]+)\|([^| ]+)\|send Call instance\(([^)]+)\) request to local\(([^)]*)\)")
 
 
 def require(condition, message):
@@ -84,8 +84,15 @@ def verify_calls(proxy, offset, rows, b, output):
             trace, request, instance, runtime = match.groups()
             if trace not in rows:
                 continue
-            require(trace not in calls and instance == b["instance_id"] and runtime == b["runtime_id"],
+            require(trace not in calls and instance == b["instance_id"] and runtime in ("", b["runtime_id"]),
                     f"unexpected B identity or duplicate request for {trace}")
+            if not runtime:
+                sdk_logs = proxy.parent.parent.glob(f"*-{b['runtime_id']}.log")
+                sdk_match = [entry for path in sdk_logs for entry in path.read_text().splitlines()
+                             if f"request id: {request}, trace id: {trace}" in entry
+                             and f" {b['pid']} " in entry]
+                require(len(sdk_match) == 1, f"expected SDK proof for empty Proxy runtime ID on {trace}")
+                print(sdk_match[0].rstrip(), file=evidence)
             require(rows[trace]["completion"] == request + "00", f"completion mismatch for {trace}")
             print(line.rstrip(), file=evidence)
             calls[trace] = request
@@ -108,7 +115,7 @@ def run_job(args, folder, round_id, index, hot_count, seen):
 
         def call(state, sample):
             trace = f"{client.job_id}-v24-{state}-{sample:04d}-b"
-            row = yr.get(worker.invoke(URN, trace), timeout=85)
+            row = yr.get(worker.invoke(URN, trace, args.python_protocol_control), timeout=85)
             row.update(state=state, round=round_id, job=index, sample=sample, trace_b=trace,
                        duration_ns=row["t1_ns"] - row["t0_ns"])
             require(row["a"] == a and row["validated"] and row["duration_ns"] > 0, f"failed sample {trace}")
@@ -126,10 +133,14 @@ def run_job(args, folder, round_id, index, hot_count, seen):
         require(len(new) == 1, "cold sample did not create exactly one B")
         pid = new.pop()
         b = identify(pid)
-        require(all(b.values()) and Path(b["exe"]) == args.cpp_runtime, "unexpected B executable or identity")
+        require(all(b.values()), "unexpected or missing B identity")
         maps = Path(f"/proc/{pid}/maps").read_text()
-        require(all(name in maps for name in ("libv24_go.so", "libv24_worker.so", "libyr-api.so")),
-                "C++ and Go libraries missing from B")
+        if args.python_protocol_control:
+            require("fnruntime" in maps and "libv24_go.so" not in maps, "unexpected Python B mappings")
+        else:
+            require(Path(b["exe"]) == args.cpp_runtime, "unexpected C++ B executable")
+            require(all(name in maps for name in ("libv24_go.so", "libv24_worker.so", "libyr-api.so")),
+                    "C++ and Go libraries missing from B")
         require(processes[pid] >= cold["before_boot_ns"] * os.sysconf("SC_CLK_TCK") // 10**9,
                 "B predates cold invocation")
         identities = {a["instance_id"], a["runtime_id"], b["instance_id"], b["runtime_id"]}
@@ -138,7 +149,7 @@ def run_job(args, folder, round_id, index, hot_count, seen):
         metadata["B"] = b
         metadata["B_start_ticks"] = processes[pid]
         (folder / "worker-maps.txt").write_text("\n".join(
-            sorted({line.split()[-1] for line in maps.splitlines() if "libv24_" in line or "libyr-api.so" in line})
+            sorted({line.split()[-1] for line in maps.splitlines() if "libv24_" in line or "libyr-api.so" in line or "fnruntime" in line})
         ) + "\n")
         if hot_count:
             warm = []
@@ -186,14 +197,16 @@ def main():
     for key in ("output", "master-info", "proxy-log", "cpp-runtime"):
         parser.add_argument(f"--{key}", type=Path, required=True)
     parser.add_argument("--agent-pid", type=int, required=True)
+    parser.add_argument("--python-protocol-control", action="store_true")
     parser.add_argument("--preflight", action="store_true")
-    parser.add_argument("--profile", choices=("benchmark", "basic", "control"), default="benchmark")
+    parser.add_argument("--profile", choices=("benchmark", "basic", "function-system", "data-system", "completion", "control"), default="benchmark")
     args = parser.parse_args()
     args.cpp_runtime = args.cpp_runtime.resolve(strict=True)
     args.output.mkdir(parents=True)
     file = args.output / "manifest.json"
     hot_samples = 10 if args.preflight else (1000 if args.profile == "benchmark" else 100)
-    group = {"benchmark": "G0", "basic": "G2", "control": "Control"}[args.profile]
+    group = {"benchmark": "G0", "basic": "G2", "function-system": "G3",
+             "data-system": "G4", "completion": "G5", "control": "Control"}[args.profile]
     manifest = dict(experiment_version="V2.4", experiment_variant="python-a-cpp-runtime-go-b",
                     run_kind=f"path-preflight-{group}" if args.preflight else f"formal-{group}",
                     status="capturing", runtime_b="openYuanrong C++ Runtime 0.10.0 / Go 1.24.1 c-shared",
@@ -203,6 +216,11 @@ def main():
                     baseline_run="artifacts/v2.3/20261201-v23-r1/", protocol="MessagePack ASCII and reference IDs",
                     loop_iterations=20000, expected_loop_total=200010000, clock_domain="CLOCK_MONOTONIC_RAW",
                     rounds=[], resources=RESOURCES)
+    if args.python_protocol_control:
+        manifest.update(experiment_variant="python-a-python-b-ascii-reference-control",
+                        runtime_b="openYuanrong Python Runtime 0.10.0",
+                        protocol="MessagePack ASCII and input reference IDs; Python nested ObjectRef completion")
+        manifest.pop("runtime_sha256")
     save(file, manifest)
     seen = set()
     results = {}
