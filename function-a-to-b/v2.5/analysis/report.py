@@ -286,10 +286,8 @@ def render(run, state, stats, code, result, reports):
     body = {}
     body["environment"] = (
         '<div class="grid">'
-        + kpi("无探针 Mean", f'{float(bench["mean_ms"]):.6f} ms', f'{bench["sample_count"]} 个有效样本')
-        + kpi("无探针 P95", f'{float(bench["p95_ms"]):.6f} ms', "Type 7 线性插值")
-        + kpi("无探针 P99", f'{float(bench["p99_ms"]):.6f} ms', "Type 7 线性插值")
-        + kpi("有探针 Mean", f'{float(basic["mean_ms"]):.6f} ms', f'G2 · {basic["sample_count"]} 个有效样本')
+        + kpi("T0–T1 无探针 Mean", f'{float(bench["mean_ms"]):.6f} ms', f'{bench["sample_count"]} 个有效样本')
+        + kpi("T0–T1 有探针 Mean", f'{float(basic["mean_ms"]):.6f} ms', f'G2 · {basic["sample_count"]} 个有效样本')
         + "</div>"
         "<p>AMD EPYC 9754 · 2 vCPU · Ubuntu 24.04.4 LTS · Linux x86_64 · 元戎 0.10.0 单节点进程部署。"
         "Go 1.24.1、GCC、CGO。P1/P2 perf 与 Go 使用 CLOCK_MONOTONIC_RAW。"
