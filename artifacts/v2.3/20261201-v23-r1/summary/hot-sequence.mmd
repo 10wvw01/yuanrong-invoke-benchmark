@@ -1,0 +1,49 @@
+---
+title: openYuanrong V2.3 热态调用链
+---
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#e5f1ef","actorBkg":"#e5f1ef","actorBorder":"#1b625b","signalColor":"#1b625b","noteBkgColor":"#e6edf6"}}}%%
+sequenceDiagram
+    participant DR as Driver
+    participant A as Worker A
+    participant PX as Function Proxy
+    participant BW as Worker B
+    participant DS as Data System
+    Note over A,BW: 计时外
+    DR->>A: H01  Driver 发起 A，至函数体入口  4.626751 ms（n=300）
+    A->>A: H02  生成 10 KB 随机 ASCII  0.041039 ms（n=300）
+    A->>DS: H03  PUT 10 KB，返回 ref1（API 往返）  2.535586 ms（n=300）
+    Note over A,BW: T0：Worker A 即将调用 target.invoke()　·　M01
+    A->>A: H04  构建异步 Invoke 请求  1.274749 ms（n=300）
+    Note over A,BW: M02　阶段 Mean 0.091561 ms（G2，n=300）
+    A->>A: H05  选择当前可复用的 B 实例  0.091561 ms（n=300）
+    Note over A,BW: M03　阶段 Mean 2.400418 ms（G2，n=300）
+    Note over A: A 从 invoke 返回后进入同步 GET。阻塞区间与 B 的调用、执行和结果发布重叠。
+    A->>A: H06  发送准备至 gRPC 消息序列化入口  0.066347 ms（n=300）
+    A->>PX: H07  gRPC 消息序列化入口至 Proxy Invoke 处理  0.352334 ms（n=300）
+    PX->>PX: H08  接收后路由、Actor 交接和转发  0.103558 ms（n=300）
+    PX->>BW: H09  Proxy 转发至 B 收到业务 Call  0.295319 ms（n=300）
+    BW->>PX: H10  Call 接收确认（异步回执）  未测，缺少 B 发回执的唯一边界
+    BW->>BW: H11  接收后调度至执行 Handler  0.033770 ms（n=300）
+    BW->>BW: H12  Runtime 执行准备  1.658196 ms（n=300）
+    Note over A,BW: M04　阶段 Mean 3.826910 ms（G2，n=300）
+    BW->>DS: H13  GET 10 KB（API 往返）  0.684643 ms（n=300）
+    BW->>BW: H14  循环累加 1～20000  0.727790 ms（n=300）
+    BW->>BW: H15  追加 10 KB 字符 B  0.004661 ms（n=300）
+    BW->>DS: H16  PUT 20 KB（API 往返）  2.382923 ms（n=300）
+    BW->>BW: H17  输入校验及其他业务开销（同样本余量）  0.026893 ms（n=300）
+    Note over A,BW: M05　阶段 Mean 4.830767 ms（G2，n=300）
+    BW->>BW: H18  返回准备、序列化与引用处理  0.304124 ms（n=300）
+    BW->>DS: H19  completion PUT（分配、填充及发布）  1.464429 ms（n=300）
+    BW->>BW: H20  completion 发布后构建完成通知  0.130056 ms（n=300）
+    BW->>PX: H21  提交完成通知至 Proxy CallResult 处理  0.494436 ms（n=300）
+    PX->>PX: H22  完成通知处理及路由  0.123168 ms（n=300）
+    PX->>A: H23  Proxy 转发至 A 通知处理  0.401728 ms（n=300）
+    A->>A: H24  通知处理、引用管理与标记就绪  0.506263 ms（n=300）
+    A->>A: H25  结果就绪至等待解除  0.151544 ms（n=300）
+    A->>A: H26  等待解除后准备获取 completion  0.017074 ms（n=300）
+    A->>DS: H27  completion GET（Data System 客户端往返）  0.567228 ms（n=300）
+    A->>A: H28  客户端取回之后的原生结果收尾  0.015194 ms（n=300）
+    A->>A: H29  原生 GET 返回至反序列化入口  0.031356 ms（n=300）
+    A->>A: H30  反序列化及恢复 ObjectRef  1.188306 ms（n=300）
+    A->>A: H31  反序列化返回至同步 GET 返回  0.046544 ms（n=300）
+    Note over A: T1：yr.get(completion) 返回，结束计时

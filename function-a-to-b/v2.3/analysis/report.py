@@ -7,7 +7,7 @@ from pathlib import Path
 import statistics
 from xml.etree import ElementTree as ET
 
-from analyze import STAGES, output_csv, stats
+from analyze import STAGES, output_csv as write_csv, read_jsonl, stats
 
 TITLE = "openYuanrong V2.3 无状态函数嵌套调用及函数实例复用时延实验报告"
 GROUP = {"benchmark":"G0","path":"G1","basic":"G2","function-system":"G3",
@@ -140,6 +140,10 @@ OLD_REMEDIATION = {
 }
 
 
+def output_csv(path, rows):
+    write_csv(path, [dict(row, experiment_version="V2.3") for row in rows])
+
+
 def table_rows(data, profile, metrics, state=None):
     for st in (("cold","hot") if state is None else (state,)):
         for rid in (1,2,3,"all"):
@@ -195,7 +199,8 @@ WAIT = "A 从 invoke 返回后进入同步 GET。阻塞区间与 B 的调用、�
 def diagram(data,state,rows,folder):
     participants = {k:v for k,v in LABELS.items() if any(v in (r["sender"],r["receiver"]) for r in rows)}
     codes = {v:k for k,v in participants.items()}
-    mmd = ['%%{init: {"theme":"base","themeVariables":{"primaryColor":"#e5f1ef","actorBkg":"#e5f1ef","actorBorder":"#1b625b","signalColor":"#1b625b","noteBkgColor":"#e6edf6"}}}%%',
+    title = "openYuanrong V2.3 " + ("冷态调用链" if state=="cold" else "热态调用链")
+    mmd = ["---", f"title: {title}", "---",'%%{init: {"theme":"base","themeVariables":{"primaryColor":"#e5f1ef","actorBkg":"#e5f1ef","actorBorder":"#1b625b","signalColor":"#1b625b","noteBkgColor":"#e6edf6"}}}%%',
            "sequenceDiagram",*(f"    participant {k} as {v}" for k,v in participants.items())]
     visible = []
     stage = None
@@ -214,10 +219,10 @@ def diagram(data,state,rows,folder):
     visible.append(("note",END))
     (folder/f"{state}-sequence.mmd").write_text("\n".join(mmd)+"\n")
     width = 1680 if state=="cold" else 1320
-    height = 115+len(visible)*42
+    height = 144+len(visible)*42
     svg = ET.Element("svg",xmlns="http://www.w3.org/2000/svg",viewBox=f"0 0 {width} {height}",
                      width=str(width),height=str(height),role="img")
-    ET.SubElement(svg,"title").text = "冷态调用链" if state=="cold" else "热态调用链"
+    ET.SubElement(svg,"title").text = title
 
     def element(tag, **attrs):
         return ET.SubElement(svg,tag,{k.replace("_","-"):str(v) for k,v in attrs.items()})
@@ -226,14 +231,15 @@ def diagram(data,state,rows,folder):
         element("text",x=x,y=y,font_family="sans-serif",**attrs).text=message
 
     element("rect",width=width,height=height,fill="#fff")
+    text(17,24,title,font_size=18,fill="#153d41")
     x = {key:round(110+i*(width-220)/(len(participants)-1)) for i,key in enumerate(participants)}
     for key,value in participants.items():
         xpos=x[key]
-        element("line",x1=xpos,y1=56,x2=xpos,y2=height-23,stroke="#cadee0",stroke_dasharray="5 6")
-        element("rect",x=xpos-94,y=15,width=188,height=40,rx=8,fill="#e5f1ef",stroke="#1b625b")
-        text(xpos,41,value,text_anchor="middle",font_size=17,fill="#153d41")
+        element("line",x1=xpos,y1=85,x2=xpos,y2=height-23,stroke="#cadee0",stroke_dasharray="5 6")
+        element("rect",x=xpos-94,y=44,width=188,height=40,rx=8,fill="#e5f1ef",stroke="#1b625b")
+        text(xpos,70,value,text_anchor="middle",font_size=17,fill="#153d41")
     for i,(kind,value) in enumerate(visible):
-        top=74+i*42
+        top=103+i*42
         if kind=="note":
             element("rect",x=17,y=top,width=width-34,height=31,rx=5,fill="#e6edf6")
             text(31,top+21,value,font_size=15,fill="#233d65")
@@ -259,7 +265,6 @@ def diagram(data,state,rows,folder):
         text(mid,top+17,msg,font_size=14,text_anchor="middle",fill="#183237")
     markup=ET.tostring(svg,encoding="unicode")
     (folder/f"{state}-sequence.svg").write_text(markup+"\n")
-    title = "冷态调用链" if state=="cold" else "热态调用链"
     (folder/f"{state}-sequence.html").write_text(
         f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>{title}</title>'
         f'<body><h1>{title}</h1>{markup}</body></html>\n')
@@ -282,7 +287,7 @@ def html_table(headers,rows):
            "<tr>"+cells(row,"td")+"</tr>" for row in rows)+"</tbody></table>"
 
 
-def inventory(root,summary,data):
+def inventory(root,summary,data,preflight):
     symbols=json.loads((root/"environment/native-symbols.json").read_text())
     baseline=Path(__file__).resolve().parents[3]/"artifacts/v2.1/20261201-v21-r1"
     historical=Counter()
@@ -294,7 +299,7 @@ def inventory(root,summary,data):
     old_count=sum(1 for line in (baseline/"round-1/perf-attributes.log").read_text().splitlines() if line.startswith("yr21_"))
     probe_table=[]
     profile_mounts = defaultdict(set)
-    paths = {"path":root/"path-verification",**{profile:root/"diagnostic"/profile for profile in (B,S,D,C)}}
+    paths = {"path":(preflight or root)/"path-verification",**{profile:root/"diagnostic"/profile for profile in (B,S,D,C)}}
     for profile, folder in paths.items():
         for attrs in folder.glob("round-*/perf-attributes.log"):
             for line in attrs.read_text().splitlines():
@@ -329,7 +334,7 @@ def inventory(root,summary,data):
             if not sample:
                 continue
             name={"path":"path-verification","benchmark":"benchmark","control":"probe-overhead/control"}.get(profile,f"diagnostic/{profile}")
-            folder=root/name
+            folder=(preflight if profile == "path" and preflight else root)/name
             setups=[json.loads(f.read_text())["physical_probes"] for f in folder.glob("round-*/capture.json")]
             rows.append(dict(group=GROUP[profile],state=state,native_physical="/".join(map(str,sorted(set(setups)))) or 0,
                         native_events_per_call=statistics.mean(r["native_count"] for r in sample),
@@ -363,7 +368,7 @@ def components(summary,data):
     return rows
 
 
-def build(root,summary,data):
+def build(root,summary,data,preflight):
     all_metrics={}
     output_csv(summary/"summary.csv",[r for profile in GROUP if profile!="path" for r in table_rows(data,profile,("Total",))])
     for name,(profile,metrics) in METRIC_GROUPS.items():
@@ -386,11 +391,13 @@ def build(root,summary,data):
                                      control_mean_ms=base,diag_mean_ms=val,
                                      overhead_percent=((val-base)/base*100 if val is not None and base else None)))
     output_csv(summary/"probe-overhead.csv",overhead)
-    probecounts=inventory(root,summary,data)
+    probecounts=inventory(root,summary,data,preflight)
     paths=components(summary,data)
     pre=[r for r in data if r["profile"]=="path"]
+    manifest = json.loads((root/"manifest.json").read_text())
     verification={
-        "manifest_status":json.loads((root/"manifest.json").read_text())["status"],
+        "experiment_version":manifest["experiment_version"],
+        "manifest_status":manifest["status"],
         "benchmark_counts":{state:sum(r["profile"]=="benchmark" and r["state"]==state for r in data) for state in ("cold","hot")},
         "diagnostic_counts":{},
         "path_counts":{},
@@ -410,14 +417,15 @@ def build(root,summary,data):
         rows=[x for x in pre if x["state"]==state]
         verification["path_counts"][state]=dict(samples=len(rows),**Counter(key for r in rows for key,v in r["verdict"].items() if v is True))
     (summary/"verification.json").write_text(json.dumps(verification,ensure_ascii=False,indent=2)+"\n")
-    comparisons=[]
-    for state,old,old_source in (("cold",281.3122239333333,"V2 冷态无探针 30 次"),
-                                 ("hot",9.296193313333333,"V2.1 热态无探针 300 次")):
-        new=stats(r["durations"]["Total"] for r in data if r["profile"]=="benchmark" and r["state"]==state)
-        value=new["mean_ms"]
-        comparisons.append(dict(state=state,baseline=old_source,baseline_ms=old,v23_mean_ms=value,
-                                difference_percent=(value/old-1)*100 if value is not None else None))
-    output_csv(summary/"comparison.csv",comparisons)
+    comparison = loop_comparison(root, summary, data)
+    baseline = Path(__file__).resolve().parents[3] / manifest["baseline_run"]
+    with (baseline/"summary/measurement-remediation.csv").open(newline="") as stream:
+        remediation = []
+        for row in csv.DictReader(stream):
+            row["v23_action"] = row.pop("v22_action")
+            row["v23_metric"] = row.pop("v22_metric")
+            remediation.append(row)
+    output_csv(summary/"measurement-remediation.csv", remediation)
     all_edges=[]
     svgs={}
     for state in ("cold","hot"):
@@ -425,13 +433,103 @@ def build(root,summary,data):
         svgs[state]=diagram(data,state,selected,summary)
         all_edges.extend(selected)
     output_csv(summary/"sequence-edges.csv",all_edges)
-    write_reports(root,summary,data,all_metrics,overhead,paths,probecounts,verification,comparisons,svgs)
+    recheck = overhead_recheck(root, summary, manifest)
+    write_reports(root,summary,data,all_metrics,overhead,paths,probecounts,verification,comparison,svgs,recheck)
 
 
-def write_reports(root,summary,data,metrics,overhead,paths,probes,audit,comparison,svgs):
+def loop_comparison(root, summary, data):
+    manifest = json.loads((root/"manifest.json").read_text())
+    repo = Path(__file__).resolve().parents[3]
+    baseline = repo / manifest["baseline_run"] / "summary"
+    inputs = ("summary.csv", "five-breakdown.csv", "m04-breakdown.csv")
+    old = {}
+    for name in inputs:
+        with (baseline/name).open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                if row["round_id"] == "all" and row["probe_group"] in ("G0", "G2"):
+                    old[row["probe_group"], row["cold_or_hot"], row["metric"]] = row
+
+    headers = ["指标", "V2.2（1000次）", "V2.3（20000次）", "增量", "增幅"]
+    labels = {"cold": "冷态", "hot": "热态"}
+    columns = {"mean_ms": "Mean", "p50_ms": "P50", "p95_ms": "P95", "p99_ms": "P99"}
+    groups = (("benchmark", "Total", "G0 端到端", columns),
+              *((B, metric, f"G2 {metric}", ("mean_ms",)) for metric in (*STAGES, "B02")))
+    records = []
+    for profile, metric, name, keys in groups:
+        for state in labels:
+            historical = old[GROUP[profile], state, metric]
+            current = stats(row["durations"].get(metric) for row in data
+                            if row["profile"] == profile and row["state"] == state)
+            for key in keys:
+                before = float(historical[key])
+                after = current[key]
+                change = None if after is None else after - before
+                pct = "—" if change is None or before == 0 else f"{change/before:+.2%}"
+                records.append((f"{labels[state]} {name} {columns[key]} (ms)",
+                                fmt(before), fmt(after), fmt(change), pct))
+
+    by_label = {row[0]: row for row in records}
+    conclusion_parts = []
+    for subject in ("G2 B02", "G0 端到端"):
+        cold, hot = (by_label[f"{labels[state]} {subject} Mean (ms)"] for state in labels)
+        label = "B02 循环区间" if subject.endswith("B02") else "无探针端到端"
+        conclusion_parts.append(f"{label}均值相对 V2.2 的变化为冷态 {cold[-1]}、热态 {hot[-1]}")
+    conclusion = "。".join(conclusion_parts) + "。"
+    write_csv(summary/"loop-comparison.csv", [dict(zip(headers, row)) for row in records])
+    (summary/"comparison.csv").write_bytes((summary/"loop-comparison.csv").read_bytes())
+    (summary/"loop-comparison.md").write_text(
+        "# openYuanrong V2.3 与 V2.2 循环对照\n\n"
+        "G0 使用无探针端到端统计（每版 30 冷、3000 热）。"
+        "G2 指标使用基础诊断（每版 30 冷、300 热）。增幅以 V2.2 为分母。\n\n"
+        + markdown_table(headers, records) + "\n\n" + conclusion
+        + "\n\n端到端指标同时包含调度、对象操作、结果等待及运行波动。"
+        "B02 为 Worker B 的循环区间，可直接观察累加负载的变化。\n")
+    return headers, records, conclusion
+
+
+def overhead_recheck(root, summary, formal):
+    folder = root/"raw/overhead-recheck"
+    if not (folder/"manifest.json").is_file():
+        return []
+    manifest = json.loads((folder/"manifest.json").read_text())
+    if manifest["status"] != "capture-complete" or manifest["code_commit"] != formal["code_commit"]:
+        raise ValueError("专项开销补采不完整或采集代码不同")
+    if manifest["environment"]["native_binaries"] != formal["environment"]["native_binaries"]:
+        raise ValueError("专项开销补采使用了不同的原生二进制")
+
+    comparisons = ((D, "control"), (C, "completion-control"))
+    rows = []
+    for diagnosis, control in comparisons:
+        measurements = {}
+        for profile, location in ((diagnosis, "diagnostic"), (control, "probe-overhead")):
+            for round_id in (1, 2, 3):
+                records = read_jsonl(folder/location/profile/f"round-{round_id}"/"verified-samples.jsonl")
+                for state, count in (("cold", 10), ("hot", 100)):
+                    elapsed = [r["duration_ns"] for r in records if r["state"] == state]
+                    if len(elapsed) != count:
+                        raise ValueError(f"专项开销补采样本数不符 {profile} {round_id} {state}")
+                    measurements[profile, round_id, state] = elapsed
+                if not all(r["validated"] for r in records):
+                    raise ValueError(f"专项开销补采业务校验失败 {profile} {round_id}")
+
+        for state in ("cold", "hot"):
+            for round_id in (1, 2, 3, "all"):
+                rounds = (1, 2, 3) if round_id == "all" else (round_id,)
+                base, diag = (stats(value for rid in rounds for value in measurements[profile, rid, state])
+                              for profile in (control, diagnosis))
+                base_ms, diag_ms = base["mean_ms"], diag["mean_ms"]
+                rows.append(dict(probe_group=GROUP[diagnosis], cold_or_hot=state, round_id=round_id,
+                                 control_group=GROUP[control], control_n=base["sample_count"],
+                                 diag_n=diag["sample_count"], control_mean_ms=base_ms, diag_mean_ms=diag_ms,
+                                 overhead_percent=(diag_ms/base_ms-1)*100))
+    output_csv(summary/"probe-overhead-recheck.csv", rows)
+    return rows
+
+
+def write_reports(root,summary,data,metrics,overhead,paths,probes,audit,comparison,svgs,recheck):
     sections=[]
     sections.append(("1. 实验目标及配置",[
-        "沿用 V2.1 的 0.10.0 单节点进程部署与 KVM 主机。A/B 各 400m CPU、256 MB，实例并发度 1，重试 0。串行嵌套调用，A PUT 随机 ASCII 10 KB，B GET、循环累加 1～20000、追加 10 KB 并 PUT 20 KB。B 返回 [ref2]。校验在 T1 后读取原对象和结果对象。",
+        "沿用 V2.2 的 0.10.0 单节点进程部署与 KVM 主机。A/B 各 400m CPU、256 MB，实例并发度 1，重试 0。串行嵌套调用，A PUT 随机 ASCII 10 KB，B GET、循环累加 1～20000、追加 10 KB 并 PUT 20 KB。B 返回 [ref2]。校验在 T1 后读取原对象和结果对象。",
         "T0 位于 Worker A 调用 target.invoke() 前。T1：yr.get(completion) 返回，结束计时。Driver 调用 A、A 生成数据及首次 PUT 分列 PRE01～03，均在计时外。",
     ],None))
     sections.append(("2. 官方组件术语及真实调用路径",[
@@ -473,25 +571,36 @@ def write_reports(root,summary,data,metrics,overhead,paths,probes,audit,comparis
     sections.append(("8. M02、M03、M04、M05 关键耗时",[
         f'冷态的主要观测区间是部署响应至原生初始化入口，Mean {fmt(pool_cold["S07_BOOTSTRAP"])} ms；Runtime 原生初始化 Mean {fmt(pool_cold["S07"])} ms。冷、热的 B Runtime 执行准备 Mean 分别为 {fmt(dispatch["cold","D08"])}、{fmt(dispatch["hot","D08"])} ms。',
         "S06 从 Runtime Executor 启动入口记录到启动成功，覆盖创建准备到进程可识别的外层区间。S07 是原生 LibruntimeManager 初始化；Python 导入、连接与注册落在相邻的混合区间。S08 是一次 Init Call 到返回的闭环。",
-        "D04／D06 和 R03／R05 跨用户态观测边界，包含协议处理或排队。初版 G3 在冷态遇到多次 writer 提交。复采从 gRPC StreamingMessage 捕获消息类型与 Message ID，使用业务 Invoke 的 Request ID 加重试序号关联实际提交；其他消息仍予以保留。D05 的 Proxy 内部跨度含路由和 Actor 交接，独立的消息排队时长未测。ACK 缺少 B 侧唯一发送边界。",
+        "D04／D06 和 R03／R05 跨用户态观测边界，包含协议处理或排队。G3 从 gRPC StreamingMessage 捕获消息类型与 Message ID，使用业务 Invoke 的 Request ID 加重试序号关联实际提交；其他消息仍予以保留。D05 的 Proxy 内部跨度含路由和 Actor 交接，独立的消息排队时长未测。ACK 缺少 B 侧唯一发送边界。",
         "B01 与 B04 是 API 端到端时间。DS_GET 是 B 侧 Data System 客户端子区间。业务 PUT 三段连续，内部 WLatch、填充、Seal 等共用边界未独立统计。",
         "R02 对同一 completion ID 验证了创建并测到写入与发布完成。R08 为 Data System 客户端 GET。R09 是 A 在 completion GET 内调用 Python Serialization.deserialize 的实测，R09_INCLUSIVE 覆盖原生 GET 返回到 T1。R10 用同样本 M05 扣除互不重叠的子区间。A 的阻塞等待包含 M03、M04 与 M05 的部分时间，仅单列观察。",
     ],(["指标","状态","n","Mean ms","P50 ms","测量状态"],
        [(r["metric"],r["cold_or_hot"],r["sample_count"],fmt(r["mean_ms"]),fmt(r["p50_ms"]),r["status"]) for _,r in detail])))
     merged_over=[r for r in overhead if r["round_id"]=="all"]
     sections.append(("9. 探针开销对照",[
-        "每个诊断组的独立控制均为三轮 10 冷＋100 热。G3、G5 复采时同时重采各自的控制组。轮次以正序、逆序、正序运行，热态比较不同的新作业保留实例。冷态控制与诊断分别创建独立作业。百分比以同轮或合并控制均值为分母，超过 5% 的时延仍作诊断值。",
-        f'合并均值的开销范围为 {min(r["overhead_percent"] for r in merged_over if r["overhead_percent"] is not None):.2f}% 至 {max(r["overhead_percent"] for r in merged_over if r["overhead_percent"] is not None):.2f}%。各组冷热态合并值均低于 5%。部分单轮超过 5%，见 probe-overhead.csv。负差反映两组运行波动。',
+        "控制组均为三轮 10 冷＋100 热。G2 与 G4 使用同轮 G0-control，G3 与 G5 分别使用同轮专项控制组。轮次以正序、逆序、正序运行，热态比较不同的新作业保留实例。冷态控制与诊断分别创建独立作业。百分比以同轮或合并控制均值为分母，超过 5% 的时延仍作诊断值。",
+        f'合并均值的开销范围为 {min(r["overhead_percent"] for r in merged_over if r["overhead_percent"] is not None):.2f}% 至 {max(r["overhead_percent"] for r in merged_over if r["overhead_percent"] is not None):.2f}%。单轮数据见 probe-overhead.csv。控制与诊断来自不同作业，正负差均可能包含运行波动。',
         "G1 只用于路径证实，由独立预检样本提供。该组无专门开销对照，且预检时延不进入性能表。",
         "无探针和诊断均沿用现有 SDK 与服务日志级别。探针新增 Python 时间戳写入 mmap，perf 使用环形缓冲并由进程外消费者输出。统计未扣减整体探针开销。",
     ],(["组","状态","控制 n","诊断 n","控制 Mean ms","诊断 Mean ms","相对开销"],
        [(r["probe_group"],r["cold_or_hot"],r["control_n"],r["diag_n"],fmt(r["control_mean_ms"]),
          fmt(r["diag_mean_ms"]),"—" if r["overhead_percent"] is None else f'{r["overhead_percent"]:.2f}%') for r in merged_over])))
-    sections.append(("10. V2.1 与 V2.3 对比",[
-        "V2.1 的可比历史基线是 300 次热态无探针，历史全量探针开销 24.06%，精简 M05 为 13.70%。V2.1 未提供独立冷态性能基线，冷态对照来自 V2。V2.3 增加循环和额外对象身份校验，采样密度、预热和诊断配置均有变化。时延差异包含这些混杂因素。",
-    ],(["状态","历史口径","历史 Mean ms","V2.3 Mean ms","变化"],
-       [(r["state"],r["baseline"],fmt(r["baseline_ms"]),fmt(r["v23_mean_ms"]),
-         "—" if r["difference_percent"] is None else f'{r["difference_percent"]:.2f}%') for r in comparison])))
+    if recheck:
+        formal = {(r["probe_group"], r["cold_or_hot"]): r["overhead_percent"] for r in merged_over}
+        sections.append(("9.1 G4 与 G5 开销补采", [
+            "正式批次中 G4 冷态与 G5 冷热态的合并开销超过 5%，较高差值集中在第二轮。"
+            "补采为同配置的独立三轮，分别配套 Control，正式数据与报告各阶段的统计口径继续使用原三轮。",
+            "开销由不同作业的分组均值计算，表中差异反映组间时延波动，"
+            "也可能含采集扰动。逐轮补采数据见 probe-overhead-recheck.csv。",
+        ], (["探针组", "状态", "正式合并开销", "补采合并开销"],
+            [(r["probe_group"], r["cold_or_hot"],
+              f'{formal[r["probe_group"], r["cold_or_hot"]]:+.2f}%', f'{r["overhead_percent"]:+.2f}%')
+             for r in recheck if r["round_id"] == "all"])))
+    headers, rows, conclusion = comparison
+    sections.append(("10. V2.2 与 V2.3 对照", [
+        "端到端使用 G0 无探针基准，M01～M05 与 B02 使用 G2 基础诊断。两版各自统计全部正式轮次。增幅以 V2.2 为分母。",
+        conclusion,
+    ], (headers, rows)))
     names={"DISPATCH":"调度及任务分发","COMPUTE":"循环累加＋追加","DATA":"业务对象 GET＋PUT",
            "PRODUCTION":"T0 至 B PUT 完成","B_COMPLETE":"T0 至 B 业务完成","M05":"结果发布与同步获取","Total":"完整调用闭环"}
     sections.append(("11. 面向自研池化调度的参考指标",[
@@ -502,7 +611,7 @@ def write_reports(root,summary,data,metrics,overhead,paths,probes,audit,comparis
     sections.append(("12. 实验局限、未测指标及结论",[
         f'服务日志以 UTC 墙钟记录。每个调用用前后 RAW–REALTIME 五次夹取的最窄读数做内插，记录时间戳量化、夹取宽度和本次换算界限。最大估计界限 {audit["clock_conversion_max_observed_bound_ns"]/1000:.3f} μs。小于换算界限、顺序矛盾或无法唯一关联的混合边界不计。发布版服务 ELF 缺少符号，线程队列和真实套接字收发没有亚组件原生时间戳。',
         "Data Worker 服务端未建立逐对象控制 RPC 的成对收发关联，图中仅绘制完整客户端 API 或已验证的 Data System 客户端操作。ACK 的 B 侧发送边界缺失。Data Worker 引用计数日志按真实 Trace ID/Object ID 独立附录。",
-        "预检数据独立保存。第三轮 Benchmark 首次尝试的进程树检查失败，独立 SDK 日志确认 A/B 进程分离。原记录保留，第三轮整体复采。G5 首次补采的第三轮 perf 退出状态异常，该轮整体复采。G3/G5 初版样本保存在 raw/superseded，只有具备新增边界的复采批次进入最终专项统计。",
+        f'预检数据独立保存。失败批次记录 {len(audit["failed_attempts"])} 个，见 verification.json。',
         "在独立 Driver 中用实机数据对象执行同一个 B 业务函数，逐行核验 20000 次迭代。循环结果只在 Python 局部变量内用于校验。预热异常在 verification.json 列出。总体时序连线来自不同专项，不相加。",
         "请求与对象原始记录可由 sequence-edges.csv 回溯。现场原始 perf 二进制和 DataSystem 客户端日志留在采样主机，提交包含筛选后的原始时间戳、服务日志证据、统计与图。",
     ],None))

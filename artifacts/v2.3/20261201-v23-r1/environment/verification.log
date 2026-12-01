@@ -1,0 +1,7 @@
+true
+PASS live and archive-only analyses produced identical reports and matched event files
+PASS: 5360 样本，79 条时序横线，两个离线 SVG/HTML
+PASS: 5360 样本，79 条时序横线，两个离线 SVG/HTML
+PASS V2.3 runner and analysis reject V2.2 output targets
+PASS historical file lists and SHA-256 values are identical
+PASS V2.3 README and evidence links resolve; the V2.2 README section is intact

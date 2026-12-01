@@ -1,0 +1,20 @@
+group,state,native_physical,native_events_per_call,python_exported_events_per_call,python_distinct_clock_reads_per_call,samples,experiment_version
+V2.1 全量,hot,46,71.01333333333334,21.0,,300,V2.3
+G0,cold,0,0,2,2,30,V2.3
+G0,hot,0,0,2,2,3000,V2.3
+G1,cold,54,110,20,19,10,V2.3
+G1,hot,54,79,20,19,10,V2.3
+G2,cold,2,2,20,19,30,V2.3
+G2,hot,2,2,20,19,300,V2.3
+G3,cold,17,45,20,19,30,V2.3
+G3,hot,17,16.01,20,19,300,V2.3
+G4,cold,7,11,20,19,30,V2.3
+G4,hot,7,11,20,19,300,V2.3
+G5,cold,18,29,22,21,30,V2.3
+G5,hot,18,28,22,21,300,V2.3
+G0-control,cold,0,0,2,2,30,V2.3
+G0-control,hot,0,0,2,2,300,V2.3
+G0-control-G5,cold,0,0,2,2,30,V2.3
+G0-control-G5,hot,0,0,2,2,300,V2.3
+G0-control-G3,cold,0,0,2,2,30,V2.3
+G0-control-G3,hot,0,0,2,2,300,V2.3

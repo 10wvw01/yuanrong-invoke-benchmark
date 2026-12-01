@@ -1,0 +1,69 @@
+---
+title: openYuanrong V2.3 冷态调用链
+---
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#e5f1ef","actorBkg":"#e5f1ef","actorBorder":"#1b625b","signalColor":"#1b625b","noteBkgColor":"#e6edf6"}}}%%
+sequenceDiagram
+    participant DR as Driver
+    participant A as Worker A
+    participant PX as Function Proxy
+    participant LS as Local Scheduler
+    participant AG as Function Agent
+    participant RM as Runtime Manager
+    participant BW as Worker B
+    participant DS as Data System
+    Note over A,BW: 计时外
+    DR->>A: C01  Driver 发起 A，至函数体入口  4.181295 ms（n=30）
+    A->>A: C02  生成 10 KB 随机 ASCII  0.051329 ms（n=30）
+    A->>DS: C03  PUT 10 KB，返回 ref1（API 往返）  62.781562 ms（n=30）
+    Note over A,BW: T0：Worker A 即将调用 target.invoke()　·　M01
+    A->>A: C04  构建异步 Invoke 请求  2.354925 ms（n=30）
+    Note over A,BW: M02　阶段 Mean 175.951444 ms（G2，n=30）
+    A->>A: C05  查找实例并提交 Create  0.318840 ms（n=30）
+    A->>PX: C06  Create 提交至 Proxy 本地分配实例 ID  1.010799 ms（n=30）
+    PX->>LS: C07  实例 ID 分配至本地调度入口  3.563978 ms（n=30）
+    LS->>LS: C08  资源选择、状态推进至部署决策  3.470477 ms（n=30）
+    LS->>LS: C09  部署决策交给 Agent 管理 Actor  0.190569 ms（n=30）
+    LS->>AG: C10  部署请求（日志观测边界）  0.757910 ms（n=30）
+    AG->>AG: C11  准备代码与运行环境  0.449539 ms（n=30）
+    AG->>RM: C12  StartInstance 请求（同一进程）  0.473739 ms（n=30）
+    RM->>RM: C13  Runtime 创建准备  1.340984 ms（n=30）
+    RM->>BW: C14  创建 Worker B，至启动成功日志  3.966250 ms（n=30）
+    RM->>AG: C15  Runtime 启动结果返回（同一进程）  1.994392 ms（n=30）
+    AG->>LS: C16  部署结果返回（日志观测边界）  1.005479 ms（n=30）
+    BW->>BW: C17  部署响应至原生初始化入口（含进程引导）  149.100118 ms（n=30）
+    BW->>BW: C18  初始化 Runtime 及客户端  4.538853 ms（n=30）
+    BW->>PX: C19  Runtime 初始化之后至 Proxy 发 Init（含连接注册）  1.714495 ms（n=30）
+    PX->>BW: C20  Init Call 与结果回执（闭环）  1.757556 ms（n=30）
+    PX->>A: C21  Init 回执至 A 确认实例就绪  3.843742 ms（n=30）
+    A->>A: C22  确认就绪后选择实例并准备 Invoke  0.447968 ms（n=30）
+    Note over A,BW: M03　阶段 Mean 61.439209 ms（G2，n=30）
+    Note over A: A 从 invoke 返回后进入同步 GET。阻塞区间与 B 的调用、执行和结果发布重叠。
+    A->>A: C23  发送准备至 gRPC 消息序列化入口  0.277257 ms（n=30）
+    A->>PX: C24  gRPC 消息序列化入口至 Proxy Invoke 处理  0.410396 ms（n=30）
+    PX->>PX: C25  接收后路由、Actor 交接和转发  0.171402 ms（n=30）
+    PX->>BW: C26  Proxy 转发至 B 收到业务 Call  0.916336 ms（n=30）
+    BW->>PX: C27  Call 接收确认（异步回执）  未测，缺少 B 发回执的唯一边界
+    BW->>BW: C28  接收后调度至执行 Handler  0.023832 ms（n=30）
+    BW->>BW: C29  Runtime 执行准备  62.008527 ms（n=30）
+    Note over A,BW: M04　阶段 Mean 5.752744 ms（G2，n=30）
+    BW->>DS: C30  GET 10 KB（API 往返）  1.522032 ms（n=30）
+    BW->>BW: C31  循环累加 1～20000  0.730853 ms（n=30）
+    BW->>BW: C32  追加 10 KB 字符 B  0.004722 ms（n=30）
+    BW->>DS: C33  PUT 20 KB（API 往返）  2.799665 ms（n=30）
+    BW->>BW: C34  输入校验及其他业务开销（同样本余量）  0.695473 ms（n=30）
+    Note over A,BW: M05　阶段 Mean 6.042034 ms（G2，n=30）
+    BW->>BW: C35  返回准备、序列化与引用处理  0.390567 ms（n=30）
+    BW->>DS: C36  completion PUT（分配、填充及发布）  2.159602 ms（n=30）
+    BW->>BW: C37  completion 发布后构建完成通知  0.110519 ms（n=30）
+    BW->>PX: C38  提交完成通知至 Proxy CallResult 处理  0.419570 ms（n=30）
+    PX->>PX: C39  完成通知处理及路由  0.100301 ms（n=30）
+    PX->>A: C40  Proxy 转发至 A 通知处理  0.754336 ms（n=30）
+    A->>A: C41  通知处理、引用管理与标记就绪  0.902871 ms（n=30）
+    A->>A: C42  结果就绪至等待解除  0.110694 ms（n=30）
+    A->>A: C43  等待解除后准备获取 completion  0.014515 ms（n=30）
+    A->>DS: C44  completion GET（Data System 客户端往返）  1.300267 ms（n=30）
+    A->>A: C45  客户端取回之后的原生结果收尾  0.019391 ms（n=30）
+    A->>A: C46  原生 GET 返回至反序列化入口  0.029602 ms（n=30）
+    A->>A: C47  反序列化及恢复 ObjectRef  1.159937 ms（n=30）
+    A->>A: C48  反序列化返回至同步 GET 返回  0.245212 ms（n=30）
+    Note over A: T1：yr.get(completion) 返回，结束计时

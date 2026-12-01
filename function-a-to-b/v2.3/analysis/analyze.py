@@ -7,7 +7,10 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 from statistics import mean, stdev
+
+sys.dont_write_bytecode = True
 
 EVENT = re.compile(r"\s*(\d+)/(\d+)\s+(\d+)\.(\d+):\s*yr23_\d+:point_(\w+):\s*(.*)")
 GLOG = re.compile(r"^[IWEF](\d{4}) (\d\d:\d\d:\d\d\.\d{6}) (\d+) ([^]]+)\] (\d+),([^]]+)\]")
@@ -281,7 +284,7 @@ def record(row, meta, native, logs, run_id, year, driver_pid):
                  completion_put="completion_dsput" in p, completion_get="completion_dsget" in p,
                  data_put="business_dsput" in p, data_get="business_dsget" in p, small="small" in p,
                  blocked="a_block" in p, already_ready=("ready" in p and p["ready"]<=p["get_enter"]))
-    context = dict(run_id=run_id,round_id=row["round_id"],sample_id=row["sample_id"],
+    context = dict(experiment_version="V2.3",run_id=run_id,round_id=row["round_id"],sample_id=row["sample_id"],
                    experiment_mode="diagnostic",cold_or_hot=row["state"],probe_group=row["profile"],
                    trace_id=row["trace_b"],request_id=req,clock_domain="CLOCK_MONOTONIC_RAW")
     log_events = [dict(context,**e,event_name=name,timestamp_ns=p.get(name),
@@ -312,7 +315,7 @@ def record(row, meta, native, logs, run_id, year, driver_pid):
                                object_id=e.get("id"),instance_id=meta[role]["instance_id"],
                                runtime_id=meta[role]["runtime_id"]))
     matched_ids = {id(value):label for label,value in matched.items()}
-    window = [dict(run_id=run_id,round_id=row["round_id"],sample_id=row["sample_id"],
+    window = [dict(experiment_version="V2.3",run_id=run_id,round_id=row["round_id"],sample_id=row["sample_id"],
                    job_id=row["job_id"],probe_group=row["profile"],cold_or_hot=row["state"],
                    clock_domain="CLOCK_MONOTONIC_RAW",association_label=matched_ids.get(id(e)),
                    **e) for e in selected]
@@ -331,7 +334,7 @@ def scan(root, preflight, summary, published_only=False):
         for table in sorted(base.rglob("verified-samples.jsonl")):
             if base == root and preflight is not None and table.is_relative_to(preflight):
                 continue
-            if any(name in table.parts for name in ("failed-attempts","superseded")):
+            if "raw" in table.relative_to(base).parts:
                 continue
             folder = table.parent
             rows = read_jsonl(table)
@@ -352,17 +355,14 @@ def scan(root, preflight, summary, published_only=False):
                     if row["state"]=="warmup":
                         continue
                     job,meta,logs = jobs[row["job_id"]]
-                    result = record(row,meta,native,logs,base.name,year,driver_pid)
+                    result = record(row,meta,native,logs,root.name,year,driver_pid)
                     for e in result.pop("window"):
                         print(json.dumps(e,ensure_ascii=False),file=raw)
                     for e in result.pop("events"):
                         print(json.dumps(e,ensure_ascii=False),file=output)
-                    control_alias = next((name for name in ("completion-control","function-control")
-                                          if name in table.parts), None)
-                    profile = control_alias or row["profile"]
-                    data.append(dict(result,profile=profile,state=row["state"],
+                    data.append(dict(result,experiment_version="V2.3",profile=row["profile"],state=row["state"],
                                      job_id=row["job_id"],sample_id=row["sample_id"],round_id=row["round_id"],
-                                     trace_b=row["trace_b"],source=str(job.relative_to(base)),
+                                     trace_b=row["trace_b"],source=str(job.relative_to(root)),
                                      warmup_stable=meta.get("warmup_stable"),A=row["A"],B=row["B"]))
     with (summary/"audited-samples.jsonl").open("w") as output:
         for value in data:
@@ -380,15 +380,25 @@ def main():
     root = args.root.resolve()
     if root.parent != allowed or not re.fullmatch(r"\d{8}-v23-r1", root.name):
         parser.error("请选择 artifacts/v2.3/<YYYYMMDD>-v23-r1/")
+    if args.preflight is None and (root/"preflight/manifest.json").is_file():
+        args.preflight = root/"preflight"
     if args.preflight is not None:
         args.preflight = args.preflight.resolve()
         if not args.preflight.is_relative_to(root) or args.preflight == root:
             parser.error("预检须位于同一个 V2.3 运行目录中")
+    for run in (root, args.preflight):
+        if run is None:
+            continue
+        manifest = json.loads((run/"manifest.json").read_text())
+        if manifest.get("experiment_version") != "V2.3" or manifest["status"] != "capture-complete":
+            parser.error(f"V2.3 采集尚未完整结束 {run}")
     summary = root/"summary"
+    if summary.is_symlink():
+        parser.error("summary 须为 V2.3 运行目录内的实际子目录")
     summary.mkdir(exist_ok=True)
     data = scan(root,args.preflight,summary,args.published_only)
     from report import build
-    build(root,summary,data)
+    build(root,summary,data,args.preflight)
 
 
 if __name__=="__main__":

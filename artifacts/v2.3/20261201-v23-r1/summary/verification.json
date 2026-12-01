@@ -1,0 +1,144 @@
+{
+  "experiment_version": "V2.3",
+  "manifest_status": "capture-complete",
+  "benchmark_counts": {
+    "cold": 30,
+    "hot": 3000
+  },
+  "diagnostic_counts": {
+    "G2": {
+      "cold": {
+        "attempted": 30,
+        "closed": 30,
+        "verdict_true_counts": {
+          "five_closed": 30
+        }
+      },
+      "hot": {
+        "attempted": 300,
+        "closed": 300,
+        "verdict_true_counts": {
+          "five_closed": 300
+        }
+      }
+    },
+    "G3": {
+      "cold": {
+        "attempted": 30,
+        "closed": 30,
+        "verdict_true_counts": {
+          "five_closed": 30,
+          "proxy": 30,
+          "result_proxy": 30,
+          "local_creation": 30,
+          "inline": 30,
+          "native_same_tid": 30,
+          "executor_concurrency_1": 30,
+          "executor_builtin": 30
+        }
+      },
+      "hot": {
+        "attempted": 300,
+        "closed": 300,
+        "verdict_true_counts": {
+          "five_closed": 300,
+          "proxy": 300,
+          "result_proxy": 300,
+          "inline": 300,
+          "native_same_tid": 300,
+          "executor_concurrency_1": 300,
+          "executor_builtin": 300
+        }
+      }
+    },
+    "G4": {
+      "cold": {
+        "attempted": 30,
+        "closed": 30,
+        "verdict_true_counts": {
+          "five_closed": 30,
+          "completion_put": 30,
+          "data_put": 30,
+          "data_get": 30
+        }
+      },
+      "hot": {
+        "attempted": 300,
+        "closed": 300,
+        "verdict_true_counts": {
+          "five_closed": 300,
+          "completion_put": 300,
+          "data_put": 300,
+          "data_get": 300
+        }
+      }
+    },
+    "G5": {
+      "cold": {
+        "attempted": 30,
+        "closed": 30,
+        "verdict_true_counts": {
+          "five_closed": 30,
+          "proxy": 30,
+          "result_proxy": 30,
+          "local_creation": 30,
+          "completion_put": 30,
+          "completion_get": 30,
+          "data_put": 30,
+          "data_get": 30,
+          "blocked": 30
+        }
+      },
+      "hot": {
+        "attempted": 300,
+        "closed": 300,
+        "verdict_true_counts": {
+          "five_closed": 300,
+          "proxy": 300,
+          "result_proxy": 300,
+          "completion_put": 300,
+          "completion_get": 300,
+          "data_put": 300,
+          "data_get": 300,
+          "blocked": 300
+        }
+      }
+    }
+  },
+  "path_counts": {
+    "cold": {
+      "samples": 10,
+      "five_closed": 10,
+      "proxy": 10,
+      "result_proxy": 10,
+      "local_creation": 10,
+      "inline": 10,
+      "native_same_tid": 10,
+      "executor_concurrency_1": 10,
+      "executor_builtin": 10,
+      "completion_put": 10,
+      "completion_get": 10,
+      "data_put": 10,
+      "data_get": 10,
+      "blocked": 10
+    },
+    "hot": {
+      "samples": 10,
+      "five_closed": 10,
+      "proxy": 10,
+      "result_proxy": 10,
+      "inline": 10,
+      "native_same_tid": 10,
+      "executor_concurrency_1": 10,
+      "executor_builtin": 10,
+      "completion_put": 10,
+      "completion_get": 10,
+      "data_put": 10,
+      "data_get": 10,
+      "blocked": 10
+    }
+  },
+  "failed_attempts": [],
+  "unstable_warmup": [],
+  "clock_conversion_max_observed_bound_ns": 209640
+}

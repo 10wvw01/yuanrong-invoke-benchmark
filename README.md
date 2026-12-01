@@ -1,5 +1,38 @@
 # openYuanrong V2.2 单节点嵌套调用性能实验
 
+## openYuanrong V2.3 — B函数累加20000次对照实验
+
+V2.2 是 B 函数累加 1000 次的正式基线。V2.3 将循环增加到 20000 次，实机校验累加和为 200010000。对象大小、资源配置、采样数量、预热规则、探针位置与统计方法沿用 V2.2。两版入口及结果各自归档。
+
+| V2.3 路径 | 职责 |
+|---|---|
+| [`function-a-to-b/v2.3/`](function-a-to-b/v2.3/) | 独立的 V2.3 实验入口，继续复用 V2 日志兼容层及 V2.1 原生探针配置 |
+| [`run.sh`](function-a-to-b/v2.3/run.sh) 与 [`run.py`](function-a-to-b/v2.3/run.py) | 核验 Runtime、隔离输出、运行预检和三轮正式采样 |
+| [`workload.py`](function-a-to-b/v2.3/workload.py) | A/B 函数和业务阶段打点 |
+| [`probes/`](function-a-to-b/v2.3/probes/) 与 [`analysis/`](function-a-to-b/v2.3/analysis/) | 原生探针分组、请求关联、统计、时序图与报告 |
+| [`tests/`](function-a-to-b/v2.3/tests/) | 实机循环验证和归档验收 |
+
+```bash
+v=function-a-to-b/v2.3
+r="artifacts/v2.3/$(date +%Y%m%d)-v23-r1"
+"$v/run.sh" --verify-loop "$r/environment/loop-verification.json"
+"$v/run.sh" --profiles path --rounds 1 --output "$r/preflight"
+"$v/run.sh" --profiles benchmark basic control function-system function-control \
+  data-system completion completion-control --output "$r"
+python3 "$v/analysis/analyze.py" "$r" --preflight "$r/preflight"
+```
+
+[执行说明](function-a-to-b/v2.3/README.md) · [V2.3 正式结果](artifacts/v2.3/20261201-v23-r1/) · [完整报告 HTML](artifacts/v2.3/20261201-v23-r1/summary/report.html) · [完整报告 Markdown](artifacts/v2.3/20261201-v23-r1/summary/report.md) · [V2.2/V2.3 完整对照](artifacts/v2.3/20261201-v23-r1/summary/loop-comparison.md) · [FDR01–FDR07 验收](artifacts/v2.3/20261201-v23-r1/source-analysis/fdr.md)
+
+| 指标 | V2.2（1000次） | V2.3（20000次） | 增量 | 增幅 |
+| --- | --- | --- | --- | --- |
+| 冷态 G0 端到端 Mean (ms) | 248.288028 | 258.694101 | 10.406073 | +4.19% |
+| 热态 G0 端到端 Mean (ms) | 11.095817 | 12.569566 | 1.473749 | +13.28% |
+| 冷态 G2 B02 Mean (ms) | 0.057654 | 0.730853 | 0.673198 | +1167.64% |
+| 热态 G2 B02 Mean (ms) | 0.053015 | 0.727790 | 0.674775 | +1272.80% |
+
+G0 为三轮无探针 Benchmark，每版 30 冷、3000 热。G2 B02 为 Worker B 的循环区间，每版 30 冷、300 热。循环区间均值的增量为冷态 0.673198 ms、热态 0.674775 ms。端到端均值分别变化 +4.19% 和 +13.28%。端到端结果包含调度、对象操作、结果等待和两批采样的运行波动。
+
 ## 第1章 项目背景及研究目标
 
 本仓库面向自研池化调度预研，研究 openYuanrong 在单节点进程隔离下的无状态函数嵌套调用。研究范围包括冷态创建与调度、热态实例复用与任务分发、跨进程调用和 Object 传递、端到端五阶段时延、低开销插桩，以及自研池化调度的对标口径。仓库包含实验驱动、证据与源码分析。被测系统由上游 openYuanrong 项目维护。

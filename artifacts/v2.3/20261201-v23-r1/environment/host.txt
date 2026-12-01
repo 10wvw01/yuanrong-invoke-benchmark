@@ -1,0 +1,14 @@
+Linux 6.8.0-117-generic x86_64
+kvm
+    PID    PPID COMMAND
+2990377       1 yr
+2990379 2990377 etcd
+2990401 2990377 function_master
+2990443 2990377 datasystem_work
+2990894 2990377 datasystem_work
+2991254 2990377 function_proxy
+2991349 2990377 function_agent
+Python 3.11.18
+dscli 0.10.0 (commit: 18bbb2051f2ef7390d0b6c8086d644a53b09284d)
+04e5ae4970ac55d4a5282531cbd48f83b1e1e6ab
+1a2aff6f965e86b36d7a69efa37084deb4d327a6

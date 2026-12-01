@@ -28,3 +28,5 @@ python3 "$v/tests/verify_artifacts.py" "$r"
 正式采集运行三轮。每轮只保留第 10 个冷态作业用于预热和热态采样。采集失败后用原参数加 `--resume`，已完成轮次从 manifest 恢复，未完成轮次迁入 `raw/failed-attempts` 后复采。循环验证追踪实际 B 业务函数，并通过实机 Data System 校验输入和输出。
 
 采集和验证只接受 V2.3 运行目录内的输出，客户端日志与临时兼容库也位于该目录。分析可用 `--published-only` 从归档的原生事件窗口复算。历史基线读取自 V2.2 的正式归档。
+
+本次正式实验及独立开销补采的执行记录见 [FDR01–FDR07](../../artifacts/v2.3/20261201-v23-r1/source-analysis/fdr.md)。实测结果见 [完整报告](../../artifacts/v2.3/20261201-v23-r1/summary/report.html) 与 [V2.2/V2.3 对照](../../artifacts/v2.3/20261201-v23-r1/summary/loop-comparison.md)。

@@ -1,0 +1,350 @@
+{
+  "p1": {
+    "offset": "0x8335e0",
+    "symbol": "YR::Libruntime::TaskSubmitter::SubmitFunction(std::shared_ptr<YR::Libruntime::InvokeSpec>)",
+    "fetch_args": [
+      "req=+0(+0x250(+0(%si))):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "p2": {
+    "offset": "0x834216",
+    "symbol": "YR::Libruntime::TaskSubmitter::SendInvokeReq(YR::Libruntime::RequestResource const&, std::shared_ptr<YR::Libruntime::InvokeSpec>)",
+    "fetch_args": [
+      "req=+0(+0x250(+0(%bx))):ustring"
+    ],
+    "position": "+0x256"
+  },
+  "d1": {
+    "offset": "0x5a9060",
+    "symbol": "YR::Libruntime::FSIntfImpl::Write(std::shared_ptr<runtime_rpc::StreamingMessage> const&, std::function<void (YR::Libruntime::ErrorInfo)>)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "grpcwrite": {
+    "offset": "0x5e1fa0",
+    "symbol": "YR::Libruntime::FSIntfGrpcClientReaderWriter::GrpcWrite(std::shared_ptr<runtime_rpc::StreamingMessage> const&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "grpcbatch": {
+    "offset": "0x5e1c20",
+    "symbol": "YR::Libruntime::FSIntfGrpcClientReaderWriter::GrpcBatchWrite(std::shared_ptr<runtime_rpc::BatchStreamingMessage> const&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "d2": {
+    "offset": "0x7fb2f0",
+    "symbol": "YR::Libruntime::InvokeAdaptor::CallHandler(std::shared_ptr<YR::Libruntime::CallMessageSpec> const&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "d3": {
+    "offset": "0x7f9440",
+    "symbol": "YR::Libruntime::InvokeAdaptor::CallHandler(std::shared_ptr<YR::Libruntime::CallMessageSpec> const&)::{lambda()#2}::operator()() const::{lambda()#1}::operator()() const",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "d4": {
+    "offset": "0x4b7f60",
+    "symbol": "__pyx_f_2yr_9fnruntime_function_execute_callback(YR::Libruntime::FunctionMeta const&, libruntime::InvokeType, std::vector<std::shared_ptr<YR::Libruntime::DataObject>, std::allocator<std::shared_ptr<YR::Libruntime::DataObject> > > const&, std::vector<std::shared_ptr<YR::Libruntime::DataObject>, std::allocator<std::shared_ptr<YR::Libruntime::DataObject> > >&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "gil": {
+    "offset": "0x4b80e1",
+    "symbol": "__pyx_f_2yr_9fnruntime_function_execute_callback(YR::Libruntime::FunctionMeta const&, libruntime::InvokeType, std::vector<std::shared_ptr<YR::Libruntime::DataObject>, std::allocator<std::shared_ptr<YR::Libruntime::DataObject> > > const&, std::vector<std::shared_ptr<YR::Libruntime::DataObject>, std::allocator<std::shared_ptr<YR::Libruntime::DataObject> > >&)",
+    "fetch_args": [],
+    "position": "+0x181"
+  },
+  "general": {
+    "offset": "0x7ad100",
+    "symbol": "YR::Libruntime::GeneralExecutionManager::Handle(libruntime::InvocationMeta const&, std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "executor": {
+    "offset": "0x788fe0",
+    "symbol": "YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "fetch_args": [
+      "custom=+0x18(%di):u8 concurrency=+0x20(%di):u64"
+    ],
+    "position": "+0x0"
+  },
+  "inline": {
+    "offset": "0x78921f",
+    "symbol": "YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "fetch_args": [],
+    "position": "+0x23f"
+  },
+  "queued": {
+    "offset": "0x789024",
+    "symbol": "YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "fetch_args": [],
+    "position": "+0x44"
+  },
+  "custom": {
+    "offset": "0x78925d",
+    "symbol": "YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "fetch_args": [],
+    "position": "+0x27d"
+  },
+  "r2": {
+    "offset": "0x590540",
+    "symbol": "YR::Libruntime::FSClient::ReturnCallResult(std::shared_ptr<YR::Libruntime::CallResultMessageSpec>, bool, std::function<void (core_service::CallResultAck const&)>)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "r3": {
+    "offset": "0x839850",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [
+      "req=+0(+0x250(+0(%dx))):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "small": {
+    "offset": "0x839d17",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [
+      "id=+0(+0(%cx)):ustring"
+    ],
+    "position": "+0x4c7"
+  },
+  "scale": {
+    "offset": "0x83999a",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [],
+    "position": "+0x14a"
+  },
+  "scale_end": {
+    "offset": "0x83999c",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [],
+    "position": "+0x14c"
+  },
+  "remove": {
+    "offset": "0x8399d2",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [],
+    "position": "+0x182"
+  },
+  "remove_end": {
+    "offset": "0x8399d7",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [],
+    "position": "+0x187"
+  },
+  "ds_incre": {
+    "offset": "0x83a5bc",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [],
+    "position": "+0xd6c"
+  },
+  "ready": {
+    "offset": "0x917760",
+    "symbol": "YR::Libruntime::WaitingObjectManager::SetReady(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "fetch_args": [
+      "id=+0(+0(%si)):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "notify": {
+    "offset": "0x915ff0",
+    "symbol": "YR::Libruntime::WaitingEntity::Notify(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "fetch_args": [
+      "id=+0(+0(%si)):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "r4": {
+    "offset": "0x916220",
+    "symbol": "YR::Libruntime::WaitingEntity::Notify(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "fetch_args": [],
+    "position": "+0x230"
+  },
+  "wait": {
+    "offset": "0x919270",
+    "symbol": "YR::Libruntime::WaitingObjectManager::WaitUntilReady(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, unsigned long, long)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "block": {
+    "offset": "0x915c50",
+    "symbol": "YR::Libruntime::WaitingEntity::Wait(long)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "wait_end": {
+    "offset": "0x919270",
+    "symbol": "YR::Libruntime::WaitingObjectManager::WaitUntilReady(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, unsigned long, long)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "wait_before_end": {
+    "offset": "0x85d020",
+    "symbol": "YR::Libruntime::Libruntime::WaitBeforeGet(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, bool)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "get": {
+    "offset": "0x862170",
+    "symbol": "YR::Libruntime::Libruntime::GetDataObjects(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, bool)",
+    "fetch_args": [
+      "id=+0(+0(+0(%dx))):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "dsget": {
+    "offset": "0xa7a990",
+    "symbol": "datasystem::ObjectClient::Get(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, std::vector<datasystem::Optional<datasystem::Buffer>, std::allocator<datasystem::Optional<datasystem::Buffer> > >&)",
+    "fetch_args": [
+      "id=+0(+0(+0(%dx))):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "dsput": {
+    "offset": "0xa7a3a0",
+    "symbol": "datasystem::ObjectClient::Create(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, datasystem::CreateParam const&, std::shared_ptr<datasystem::Buffer>&)",
+    "fetch_args": [
+      "id=+0(+0(%dx)):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "latch": {
+    "offset": "0xa71340",
+    "symbol": "datasystem::Buffer::WLatch(unsigned long)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "copy": {
+    "offset": "0x4b4504",
+    "symbol": "__pyx_f_2yr_9fnruntime_write2buffer(std::shared_ptr<YR::Libruntime::Buffer>, __pyx_obj_2yr_9fnruntime_SerializedObject*, std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >)",
+    "fetch_args": [],
+    "position": "+0x414"
+  },
+  "u3": {
+    "offset": "0x4b4506",
+    "symbol": "__pyx_f_2yr_9fnruntime_write2buffer(std::shared_ptr<YR::Libruntime::Buffer>, __pyx_obj_2yr_9fnruntime_SerializedObject*, std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >)",
+    "fetch_args": [],
+    "position": "+0x416"
+  },
+  "seal": {
+    "offset": "0xa70c90",
+    "symbol": "datasystem::Buffer::Seal(std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "unlatch": {
+    "offset": "0xa72740",
+    "symbol": "datasystem::Buffer::UnWLatch()",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "ds_incre_end": {
+    "offset": "0x83a5c1",
+    "symbol": "YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)",
+    "fetch_args": [],
+    "position": "+0xd71"
+  },
+  "gref": {
+    "offset": "0xa7a510",
+    "symbol": "datasystem::ObjectClient::GIncreaseRef(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "fetch_args": [
+      "id=+0(+0(+0(%dx))):ustring"
+    ],
+    "position": "+0x0"
+  },
+  "get_end": {
+    "offset": "0x862170",
+    "symbol": "YR::Libruntime::Libruntime::GetDataObjects(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, bool)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "dsget_end": {
+    "offset": "0xa7a990",
+    "symbol": "datasystem::ObjectClient::Get(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, std::vector<datasystem::Optional<datasystem::Buffer>, std::allocator<datasystem::Optional<datasystem::Buffer> > >&)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "u2": {
+    "offset": "0xa7a3a0",
+    "symbol": "datasystem::ObjectClient::Create(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, datasystem::CreateParam const&, std::shared_ptr<datasystem::Buffer>&)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "latch_end": {
+    "offset": "0xa71340",
+    "symbol": "datasystem::Buffer::WLatch(unsigned long)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "seal_end": {
+    "offset": "0xa70c90",
+    "symbol": "datasystem::Buffer::Seal(std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "u4": {
+    "offset": "0xa72740",
+    "symbol": "datasystem::Buffer::UnWLatch()",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "gref_end": {
+    "offset": "0xa7a510",
+    "symbol": "datasystem::ObjectClient::GIncreaseRef(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "create_async": {
+    "offset": "0x58fd70",
+    "symbol": "YR::Libruntime::FSClient::CreateAsync(core_service::CreateRequest const&, std::function<void (core_service::CreateResponse const&)>, std::function<void (runtime_service::NotifyRequest const&)>, int)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "create_ready": {
+    "offset": "0x81abf0",
+    "symbol": "YR::Libruntime::NormalInsManager::HandleSuccessCreateNotify(std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&, runtime_service::NotifyRequest const&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "runtime_init": {
+    "offset": "0x87fa90",
+    "symbol": "YR::Libruntime::LibruntimeManager::Init(YR::Libruntime::LibruntimeConfig const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "runtime_init_end": {
+    "offset": "0x87fa90",
+    "symbol": "YR::Libruntime::LibruntimeManager::Init(YR::Libruntime::LibruntimeConfig const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "completion_alloc": {
+    "offset": "0x83efc0",
+    "symbol": "YR::Libruntime::Libruntime::AllocReturnObject(std::shared_ptr<YR::Libruntime::DataObject>&, unsigned long, unsigned long, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, unsigned long&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "write_buffer_end": {
+    "offset": "0x4b40f0",
+    "symbol": "__pyx_f_2yr_9fnruntime_write2buffer(std::shared_ptr<YR::Libruntime::Buffer>, __pyx_obj_2yr_9fnruntime_SerializedObject*, std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >)",
+    "fetch_args": [],
+    "position": "return"
+  },
+  "business_create": {
+    "offset": "0x850aa0",
+    "symbol": "YR::Libruntime::Libruntime::CreateDataObject(unsigned long, unsigned long, std::shared_ptr<YR::Libruntime::DataObject>&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, YR::Libruntime::CreateParam const&)",
+    "fetch_args": [],
+    "position": "+0x0"
+  },
+  "stream_serialize": {
+    "offset": "0x942ee2",
+    "symbol": "runtime_rpc::StreamingMessage::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const",
+    "fetch_args": [
+      "msg=+0(+0(%r14)):ustring body=+0x54(%bx):u32"
+    ],
+    "position": "+0x22"
+  }
+}

@@ -1,0 +1,37 @@
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x20eadb8 0x20eadb8 R E 0x1000
+  LOAD           0x20eb5e0 0x00000000020ec5e0 0x00000000020ec5e0 0x0d5570 0x10a5468 RW  0x1000
+  DYNAMIC        0x21832a8 0x00000000021842a8 0x00000000021842a8 0x000270 0x000270 RW  0x8
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000008335e0 <YR::Libruntime::TaskSubmitter::SubmitFunction(std::shared_ptr<YR::Libruntime::InvokeSpec>)>:
+  8335e0:	55                   	push   %rbp
+  8335e1:	48 89 e5             	mov    %rsp,%rbp
+  8335e4:	41 57                	push   %r15
+  8335e6:	41 56                	push   %r14
+  8335e8:	41 55                	push   %r13
+  8335ea:	49 89 fd             	mov    %rdi,%r13
+  8335ed:	41 54                	push   %r12
+  8335ef:	53                   	push   %rbx
+  8335f0:	48 89 f3             	mov    %rsi,%rbx
+  8335f3:	48                   	rex.W
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000083420e <YR::Libruntime::TaskSubmitter::SendInvokeReq(YR::Libruntime::RequestResource const&, std::shared_ptr<YR::Libruntime::InvokeSpec>)+0x24e>:
+  83420e:	c6 45 b0 00          	movb   $0x0,-0x50(%rbp)
+  834212:	48 89 45 80          	mov    %rax,-0x80(%rbp)
+  834216:	e8 85 bc d5 ff       	call   58fea0 <YR::Libruntime::FSClient::InvokeAsync(std::shared_ptr<YR::Libruntime::InvokeMessageSpec> const&, std::function<void (runtime_service::NotifyRequest const&, YR::Libruntime::ErrorInfo const&)>, int)>
+  83421b:	48 8b 45 80          	mov    -0x80(%rbp),%rax
+
+/proc/2991254/exe:
+nm: /proc/2991254/exe: no symbols
+
+/proc/2991349/exe:
+nm: /proc/2991349/exe: no symbols
