@@ -1016,18 +1016,7 @@ artifacts/v2.2/20261201-v22-r1/
 [report]: artifacts/v2.2/20261201-v22-r1/summary/report.md
 [html]: artifacts/v2.2/20261201-v22-r1/summary/report.html
 
-## openYuanrong V2.4 — Python A → Go B 跨进程函数调用实验
-
-V2.4 计划沿用 V2.3 的 Python Driver、Python A、20000 次循环与 Data System 引用路径，使用元戎原生 Go Worker 执行 B。实机 0.10.0 的 Function Proxy 能按 A 的请求创建独立 Go 进程。Go Actor 初始化使用端口 0，Go POSIX 插件则遇到发布版 `runtime/cgo` 包指纹不匹配。Hello 尚未通过，跨语言 ObjectRef 协议、六个计时边界及冷热态性能有待验证。
-
-- [构建、部署和复现命令](function-a-to-b/v2.4/README.md)
-- [可行性记录与源码证据](artifacts/v2.4/20261201-v24-poc/source-analysis/fdr.md)
-- [环境、PoC 日志及状态](artifacts/v2.4/20261201-v24-poc/)
-- [V2.3 正式基线 CSV](artifacts/v2.3/20261201-v23-r1/summary/summary.csv)
-
-正式采样和两份 v0.5 报告等待原生 Go 门禁通过。
-
-### V2.4 备用方案 · C++ Runtime 调用 Go B
+## openYuanrong V2.4 — C++ Runtime 调用 Go B
 
 已在 openYuanrong 0.10.0 单节点进程部署验证 Python A → Function Proxy → C++ Worker → Go SO。Hello 验证了实例隔离和复用，两次业务 Smoke 均通过 10KB→20KB、输入保留和三对象身份检查。C++ SDK 负责 Data System 引用操作，Go SO 执行业务循环和追加。跨语言协议改为 MessagePack ASCII 字符串及引用 ID。当前结果为 Smoke，正式冷热态采样和性能报告尚未生成。
 
