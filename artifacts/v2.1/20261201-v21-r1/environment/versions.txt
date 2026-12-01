@@ -1,0 +1,36 @@
+Linux 6.8.0-117-generic x86_64
+kvm
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Model name:                              AMD EPYC 9754 128-Core Processor
+Hypervisor vendor:                       KVM
+NUMA node0 CPU(s):                       0,1
+               total        used        free      shared  buff/cache   available
+Mem:           3.6Gi       1.4Gi       306Mi       1.7Mi       2.1Gi       2.1Gi
+Swap:          1.9Gi       455Mi       1.5Gi
+Python 3.11.18
+System Status: RUNNING
+Started at: Mon Nov 30 11:27:24 2026
+Session ID: 20261130_112712
+Components:
+  etcd                 RUNNING (PID: 2990379) (Restart Count: 0)
+  ds_master            RUNNING (PID: 2990443) (Restart Count: 0)
+  ds_worker            RUNNING (PID: 2990894) (Restart Count: 0)
+  function_master      RUNNING (PID: 2990401) (Restart Count: 0)
+  function_proxy       RUNNING (PID: 2991254) (Restart Count: 0)
+  function_agent       RUNNING (PID: 2991349) (Restart Count: 0)
+dscli 0.10.0 (commit: 18bbb2051f2ef7390d0b6c8086d644a53b09284d)
+DataSystem log directory permissions: 700
+dbc5b1b1a6588490ad703263fdff383f47f4b45bc13a6907982be6fe83d673ae  /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy
+    Build ID: 43d0a17d214bb0dd5174bfb40f12b5c858c95933
+01851860b08bd9fe54e1c3a90f787314ee5badb5560dc1e4f9107307803bd8e5  /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_agent
+    Build ID: a3cab732601a044fcea4d3df1699a0f9d3949f9d
+fa4a7d5d377e61ae3a10b3ec3f0e03505918066718d6274f3bfc5cb5bce37d7c  /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/datasystem/datasystem_worker
+520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a  ../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so
+    Build ID: 136ebd8bcfab1951fb44700c50d67df6e035bde7
+  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x00000000020eadb8 0x00000000020eadb8  R E    0x1000
+  LOAD           0x00000000020eb5e0 0x00000000020ec5e0 0x00000000020ec5e0
+                 0x00000000000d5570 0x00000000010a5468  RW     0x1000
+eb5bd9716f77e8fcf03227255587c5cfef6f1b6c
+ed739c0ed23fd9135bfa7ea2c0176e523065a965

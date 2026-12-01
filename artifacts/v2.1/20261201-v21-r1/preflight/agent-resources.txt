@@ -1,0 +1,6 @@
+I1201 02:52:17.037067 2991360 agent_service_actor.cpp:940] 2991349,StartInstanceResponse]<host>,function_agent]dc15b983d013928e00|received start instance response. instance(17e771a1-0000-4000-8000-7d740cac0649) runtime(runtime-17e771a1-0000-4000-8000-7d740cac0649-066e34b0e63f) address(<ip>:22773) pid(3436884) containerID()
+I1201 02:52:17.036465 2991360 metrics_client.cpp:66] 2991349,CreateInstanceMetrics]<host>,function_agent]dc15b983d013928e00|Read memory limit: 256.000000
+I1201 02:52:17.036470 2991360 metrics_client.cpp:63] 2991349,CreateInstanceMetrics]<host>,function_agent]dc15b983d013928e00|Read cpu limit: 400.000000
+I1201 02:52:17.277753 2991361 agent_service_actor.cpp:940] 2991349,StartInstanceResponse]<host>,function_agent]72e09f4be13ad01f00|received start instance response. instance(e67e7da1-0000-4000-8000-277fa8ee481c) runtime(runtime-e67e7da1-0000-4000-8000-277fa8ee481c-0000000000f6) address(<ip>:22773) pid(3436968) containerID()
+I1201 02:52:17.277500 2991361 metrics_client.cpp:66] 2991349,CreateInstanceMetrics]<host>,function_agent]72e09f4be13ad01f00|Read memory limit: 256.000000
+I1201 02:52:17.277513 2991361 metrics_client.cpp:63] 2991349,CreateInstanceMetrics]<host>,function_agent]72e09f4be13ad01f00|Read cpu limit: 400.000000

@@ -1,0 +1,191 @@
+00000000005e1fa0 t YR::Libruntime::FSIntfGrpcClientReaderWriter::GrpcWrite(std::shared_ptr<runtime_rpc::StreamingMessage> const&)
+0000000000788fe0 t YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+0000000000862170 t YR::Libruntime::Libruntime::GetDataObjects(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, bool)
+0000000000915ff0 t YR::Libruntime::WaitingEntity::Notify(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+0000000000a7a3a0 t datasystem::ObjectClient::Create(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, datasystem::CreateParam const&, std::shared_ptr<datasystem::Buffer>&)
+0000000000a7a510 t datasystem::ObjectClient::GIncreaseRef(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+0000000000a7a990 t datasystem::ObjectClient::Get(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, std::vector<datasystem::Optional<datasystem::Buffer>, std::allocator<datasystem::Optional<datasystem::Buffer> > >&)
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000788fe0 <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>:
+  788fe0:	55                   	push   %rbp
+  788fe1:	48 89 e5             	mov    %rsp,%rbp
+  788fe4:	41 56                	push   %r14
+  788fe6:	41 55                	push   %r13
+  788fe8:	41 54                	push   %r12
+  788fea:	53                   	push   %rbx
+  788feb:	48 83 ec 70          	sub    $0x70,%rsp
+  788fef:	64 48 8b 0c 25 28 00 	mov    %fs:0x28,%rcx
+  788ff6:	00 00
+  788ff8:	48 89 4d d8          	mov    %rcx,-0x28(%rbp)
+  788ffc:	31 c9                	xor    %ecx,%ecx
+  788ffe:	80 7f 18 00          	cmpb   $0x0,0x18(%rdi)
+  789002:	0f 85 20 02 00 00    	jne    789228 <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x248>
+  789008:	48 83 7f 20 01       	cmpq   $0x1,0x20(%rdi)
+  78900d:	48 8b 56 10          	mov    0x10(%rsi),%rdx
+  789011:	0f 86 d9 01 00 00    	jbe    7891f0 <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x210>
+  789017:	48 8b 47 08          	mov    0x8(%rdi),%rax
+  78901b:	48 85 c0             	test   %rax,%rax
+  78901e:	0f 84 cc 01 00 00    	je     7891f0 <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x210>
+  789024:	f3 0f 6f 06          	movdqu (%rsi),%xmm0
+  789028:	f3 0f 6f 4d b0       	movdqu -0x50(%rbp),%xmm1
+  78902d:	48                   	rex.W
+  78902e:	89                   	.byte 0x89
+  78902f:	55                   	push   %rbp
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000007891f0 <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x210>:
+  7891f0:	48 85 d2             	test   %rdx,%rdx
+  7891f3:	0f 84 fc 01 00 00    	je     7893f5 <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x415>
+  7891f9:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  7891fd:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+  789204:	00 00
+  789206:	0f 85 ee 01 00 00    	jne    7893fa <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x41a>
+  78920c:	48 8b 46 18          	mov    0x18(%rsi),%rax
+  789210:	48 83 c4 70          	add    $0x70,%rsp
+  789214:	48 89 f7             	mov    %rsi,%rdi
+  789217:	5b                   	pop    %rbx
+  789218:	41 5c                	pop    %r12
+  78921a:	41 5d                	pop    %r13
+  78921c:	41 5e                	pop    %r14
+  78921e:	5d                   	pop    %rbp
+  78921f:	ff e0                	jmp    *%rax
+  789221:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  789228:	48 83 7f 38 00       	cmpq   $0x0,0x38(%rdi)
+  78922d:	0f 84 c2 01 00 00    	je     7893f5 <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x415>
+  789233:	48 8b 4d d8          	mov    -0x28(%rbp),%rcx
+  789237:	64 48 2b 0c 25 28 00 	sub    %fs:0x28,%rcx
+  78923e:	00 00
+  789240:	0f 85 b4 01 00 00    	jne    7893fa <YR::Libruntime::ExecutionManager::DoHandle(std::function<void ()>&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x41a>
+  789246:	48 8b 47 40          	mov    0x40(%rdi),%rax
+  78924a:	4c 8d 47 28          	lea    0x28(%rdi),%r8
+  78924e:	48 83 c4 70          	add    $0x70,%rsp
+  789252:	5b                   	pop    %rbx
+  789253:	4c 89 c7             	mov    %r8,%rdi
+  789256:	41 5c                	pop    %r12
+  789258:	41 5d                	pop    %r13
+  78925a:	41 5e                	pop    %r14
+  78925c:	5d                   	pop    %rbp
+  78925d:	ff e0                	jmp    *%rax
+  78925f:	90                   	nop
+  789260:	f0                   	lock
+  789261:	49                   	rex.WB
+  789262:	83                   	.byte 0x83
+  789263:	84                   	.byte 0x84
+  789264:	24                   	.byte 0x24
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004b4504 <__pyx_f_2yr_9fnruntime_write2buffer(std::shared_ptr<YR::Libruntime::Buffer>, __pyx_obj_2yr_9fnruntime_SerializedObject*, std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >)+0x414>:
+  4b4504:	ff 10                	call   *(%rax)
+  4b4506:	48 81 c4 d0 00 00 00 	add    $0xd0,%rsp
+  4b450d:	e8 de a2 d0 ff       	call   1be7f0 <PyErr_Occurred@plt>
+  4b4512:	48                   	rex.W
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000916205 <YR::Libruntime::WaitingEntity::Notify(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0x215>:
+  916205:	c0 0f 84             	rorb   $0x84,(%rdi)
+  916208:	6a fe                	push   $0xfffffffffffffffe
+  91620a:	ff                   	(bad)
+  91620b:	ff                   	(bad)
+  91620c:	ba 03 00 00 00       	mov    $0x3,%edx
+  916211:	4c 89 e6             	mov    %r12,%rsi
+  916214:	4c 89 e7             	mov    %r12,%rdi
+  916217:	ff d0                	call   *%rax
+  916219:	e9 58 fe ff ff       	jmp    916076 <YR::Libruntime::WaitingEntity::Notify(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0x86>
+  91621e:	66 90                	xchg   %ax,%ax
+  916220:	e8 0b 9c 8a ff       	call   1bfe30 <std::__atomic_futex_unsigned_base::_M_futex_notify_all(unsigned int*)@plt>
+  916225:	eb d8                	jmp    9161ff <YR::Libruntime::WaitingEntity::Notify(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0x20f>
+  916227:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  91622c:	89 c7                	mov    %eax,%edi
+  91622e:	e8                   	.byte 0xe8
+  91622f:	ad                   	lods   %ds:(%rsi),%eax
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000839d10 <YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)+0x4c0>:
+  839d10:	fd                   	std
+  839d11:	ff                   	(bad)
+  839d12:	ff 50 45             	call   *0x45(%rax)
+  839d15:	31 c9                	xor    %ecx,%ecx
+  839d17:	e8 84 5a 08 00       	call   8bf7a0 <YR::Libruntime::MemoryStore::Put(std::shared_ptr<YR::Libruntime::Buffer>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, YR::Libruntime::CreateParam const&, YR::Libruntime::ErrorInfo const&)>
+  839d1c:	5a                   	pop    %rdx
+  839d1d:	48                   	rex.W
+  839d1e:	8d                   	.byte 0x8d
+  839d1f:	bd                   	.byte 0xbd
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000083a5bc <YR::Libruntime::TaskSubmitter::HandleSuccessInvokeNotify(runtime_service::NotifyRequest const&, std::shared_ptr<YR::Libruntime::InvokeSpec>, YR::Libruntime::RequestResource const&)+0xd6c>:
+  83a5bc:	e8 4f 02 08 00       	call   8ba810 <YR::Libruntime::MemoryStore::IncreDSGlobalReference(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)>
+  83a5c1:	4c 8d 75 a0          	lea    -0x60(%rbp),%r14
+  83a5c5:	4c 89 f7             	mov    %r14,%rdi
+  83a5c8:	e8                   	.byte 0xe8
+  83a5c9:	b3 f6                	mov    $0xf6,%bl
+
+../.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000862170 <YR::Libruntime::Libruntime::GetDataObjects(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int, bool)>:
+  862170:	55                   	push   %rbp
+  862171:	48 89 e5             	mov    %rsp,%rbp
+  862174:	41 57                	push   %r15
+  862176:	41 56                	push   %r14
+  862178:	4c 8d bd 30 ff ff ff 	lea    -0xd0(%rbp),%r15
+  86217f:	41 89 ce             	mov    %ecx,%r14d
+  862182:	41 55                	push   %r13
+  862184:	49 89 f5             	mov    %rsi,%r13
+  862187:	41 54                	push   %r12
+  862189:	49 89 fc             	mov    %rdi,%r12
+  86218c:	4c 89 ff             	mov    %r15,%rdi
+  86218f:	53                   	push   %rbx
+  862190:	48 89 d3             	mov    %rdx,%rbx
+  862193:	48 81 ec f8 01 00 00 	sub    $0x1f8,%rsp
+  86219a:	44 89 85 10 fe ff ff 	mov    %r8d,-0x1f0(%rbp)
+  8621a1:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  8621a8:	00 00
+  8621aa:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  8621ae:	48 8b 06             	mov    (%rsi),%rax
+  8621b1:	48 8d 35 e7 8f 00 01 	lea    0x1008fe7(%rip),%rsi        # 186b19f <_fini+0x65b>
+  8621b8:	48 8b 80 b0 02 00 00 	mov    0x2b0(%rax),%rax
+  8621bf:	48 89 85 08 fe ff ff 	mov    %rax,-0x1f8(%rbp)
+  8621c6:	e8 65 eb fd ff       	call   840d30 <std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [clone .constprop.0]>
+  8621cb:	48 8d 85 60 ff ff ff 	lea    -0xa0(%rbp),%rax
+  8621d2:	4c 89 fa             	mov    %r15,%rdx
+  8621d5:	4c 89 ee             	mov    %r13,%rsi
+  8621d8:	48 89 85 18 fe ff ff 	mov    %rax,-0x1e8(%rbp)
+  8621df:	48 89 c7             	mov    %rax,%rdi
+  8621e2:	48 8b 85 08 fe ff ff 	mov    -0x1f8(%rbp),%rax
+  8621e9:	ff d0                	call   *%rax
+  8621eb:	48 8d 45 90          	lea    -0x70(%rbp),%rax
+  8621ef:	48 89 c7             	mov    %rax,%rdi
+  8621f2:	48 89 85 00 fe ff ff 	mov    %rax,-0x200(%rbp)
+  8621f9:	e8 82 7a c2 ff       	call   489c80 <std::vector<YR::Libruntime::StackTraceInfo, std::allocator<YR::Libruntime::StackTraceInfo> >::~vector()>
+  8621fe:	48 8b bd 68 ff ff ff 	mov    -0x98(%rbp),%rdi
+  862205:	48 8d 85 78 ff ff ff 	lea    -0x88(%rbp),%rax
+  86220c:	48                   	rex.W
+  86220d:	89                   	.byte 0x89
+  86220e:	85 08                	test   %ecx,(%rax)

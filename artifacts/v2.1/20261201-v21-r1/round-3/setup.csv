@@ -1,0 +1,2 @@
+round_id,sample_id,mode,trace_b,input_id,output_id,completion_id,a0_ns,a1_ns,a_tid,input_bytes,output_bytes,t0_ns,t1_ns,duration_ns,validated,before_boot_ns,trace_a
+3,0,setup,job-ca92b443-v21-0000-setup-b,a9af0adbc0da5ff7c8ee,65cc4e38fade78d31c71,cce2bc1090f94a370000,0,0,0,10240,20480,15994276407094180,15994276662374698,255280518,True,15994164782709034,job-ca92b443-v21-0000-setup-a

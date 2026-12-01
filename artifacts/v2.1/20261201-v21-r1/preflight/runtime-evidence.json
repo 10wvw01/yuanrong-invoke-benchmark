@@ -1,0 +1,51 @@
+{
+  "job_id": "job-6c04a926",
+  "A": {
+    "pid": 3436884,
+    "DATASYSTEM_CLIENT_LOG_DIR": "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2.1/datasystem-client-logs",
+    "INSTANCE_ID": "17e771a1-0000-4000-8000-7d740cac0649",
+    "YR_RUNTIME_ID": "runtime-17e771a1-0000-4000-8000-7d740cac0649-066e34b0e63f",
+    "YR_V2_ROLE": "A",
+    "start_ticks": 1599414104,
+    "pid_ns": "pid:[4026531836]",
+    "time_ns": "time:[4026531834]",
+    "uts_ns": "uts:[4026531838]"
+  },
+  "B": {
+    "pid": 3436968,
+    "DATASYSTEM_CLIENT_LOG_DIR": "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2.1/datasystem-client-logs",
+    "INSTANCE_ID": "e67e7da1-0000-4000-8000-277fa8ee481c",
+    "YR_RUNTIME_ID": "runtime-e67e7da1-0000-4000-8000-277fa8ee481c-0000000000f6",
+    "YR_V2_ROLE": "B",
+    "start_ticks": 1599414128,
+    "pid_ns": "pid:[4026531836]",
+    "time_ns": "time:[4026531834]",
+    "uts_ns": "uts:[4026531838]"
+  },
+  "warmup_count": 23,
+  "order": [
+    "diagnostic"
+  ],
+  "remaining": [],
+  "verification": {
+    "m03": 10,
+    "m04": 10,
+    "get": 10,
+    "put": 10,
+    "m05": 10,
+    "five": 10,
+    "valid": 10,
+    "proxy": 10,
+    "inline": 10,
+    "general": 10,
+    "same_tid": 10,
+    "completion_put": 10,
+    "completion_get": 10,
+    "business_dsput": 10,
+    "business_dsget": 10,
+    "blocked": 10,
+    "native_parsed": 1815,
+    "native_outside_formal_windows": 1105
+  },
+  "datasystem_log_dir": "/home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2.1/datasystem-client-logs"
+}

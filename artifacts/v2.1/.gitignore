@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/20261201-v21-r1/
+/20261201-v21-r1/**/perf.data
+/20261201-v21-r1/**/python-buffer.bin
+/20261201-v21-r1/**/runtime-native.log
+/20261201-v21-r1/**/perf-decoded.log
+/20261201-v21-r1/**/*.local
