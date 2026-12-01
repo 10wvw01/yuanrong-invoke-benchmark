@@ -20,6 +20,8 @@ func run() error {
 	job := flag.String("path-job", "", "Output directory for a single isolated path verification job")
 	hotCount := flag.Int("hot-count", 0, "Path verification hot samples for the final job")
 	matrix := flag.String("matrix", "", "Collect the repaired experimental matrix in this directory")
+	resume := flag.Bool("resume", false, "Resume the validated formal schedule")
+	verifyCapture := flag.String("verify-capture", "", "Verify a captured group directory offline")
 	capture := flag.String("capture-group", "", "Collect one isolated group")
 	probe := flag.String("probe-runner", "", "Absolute path to the native probe runner")
 	output := flag.String("output", "", "Group output path")
@@ -28,12 +30,15 @@ func run() error {
 	fixedWarmup := flag.Bool("fixed-warmup", false, "Require stable warmup after exactly 50 calls")
 	business := flag.Bool("business", false, "Run the patched ObjectRef PoC after Hello")
 	flag.Parse()
+	if *verifyCapture != "" {
+		return verifyPerf(*verifyCapture, *profile)
+	}
 	if *server == "" || *ds == "" || (!*initOnly && *library == "") {
 		return fmt.Errorf("server and data-system are required, and Hello requires library")
 	}
 	switch {
 	case *matrix != "":
-		return runMatrix(*server, *ds, *library, *probe, *matrix, *smoke)
+		return runMatrix(*server, *ds, *library, *probe, *matrix, *smoke, *resume)
 	case *capture != "":
 		return captureGroup(*server, *ds, *library, *capture, *output, *smoke)
 	}

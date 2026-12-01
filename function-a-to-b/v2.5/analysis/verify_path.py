@@ -19,7 +19,7 @@ def audit(root, require_request=True):
         raise ValueError("unexpected number of probes or perf clock")
     events = defaultdict(list)
     for match in re.finditer(
-        r"^(\d+)/(\d+)\s+(\d+)\.(\d{9}):\s+yr25_\w+:(p[12]): (.*)$", text, re.M
+        r"^\s*(\d+)/(\d+)\s+(\d+)\.(\d{9}):\s+yr25_\w+:(p[12]): (.*)$", text, re.M
     ):
         pid, tid, sec, ns, name, args = match.groups()
         request = re.search(r'\brequest="([a-f0-9]{18})"', args)

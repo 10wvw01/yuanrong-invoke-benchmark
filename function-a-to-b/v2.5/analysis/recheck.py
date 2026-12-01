@@ -25,7 +25,7 @@ def group_rows(folder, probe, hot_count):
             raise ValueError("unexpected recheck clock")
         pairs = {}
         for pid, sec, frac, name, request in re.findall(
-            r'^(\d+)/\d+\s+(\d+)\.(\d{9}):\s+yr25_\w+:(p[12]): .*?request="([a-f0-9]{18})"',
+            r'^\s*(\d+)/\d+\s+(\d+)\.(\d{9}):\s+yr25_\w+:(p[12]): .*?request="([a-f0-9]{18})"',
             text, re.M
         ):
             key = (int(pid), request)

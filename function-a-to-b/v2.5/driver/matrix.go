@@ -29,14 +29,43 @@ type groupCapture struct {
 	Warmup int    `json:"warmup,omitempty"`
 }
 
-func runMatrix(server, ds, library, probe, root string, smoke bool) error {
+func runMatrix(server, ds, library, probe, root string, smoke, resume bool) error {
 	if probe == "" {
 		return fmt.Errorf("matrix requires --probe-runner")
 	}
-	if err := os.Mkdir(root, 0700); err != nil {
+	path := filepath.Join(root, "completed.jsonl")
+	var completed []groupCapture
+	flags := os.O_WRONLY | os.O_CREATE | os.O_EXCL
+	if resume {
+		if smoke {
+			return fmt.Errorf("cannot resume a smoke run")
+		}
+		file, err := os.Open(path)
+		if err != nil {
+			return err
+		}
+		decoder := json.NewDecoder(file)
+		for {
+			var group groupCapture
+			if err := decoder.Decode(&group); errors.Is(err, io.EOF) {
+				break
+			} else if err != nil {
+				file.Close()
+				return err
+			}
+			completed = append(completed, group)
+		}
+		if err := file.Close(); err != nil {
+			return err
+		}
+		if len(completed) > 3*len(groups) {
+			return fmt.Errorf("completed manifest exceeds formal schedule")
+		}
+		flags = os.O_WRONLY | os.O_APPEND
+	} else if err := os.Mkdir(root, 0700); err != nil {
 		return err
 	}
-	manifest, err := os.OpenFile(filepath.Join(root, "completed.jsonl"), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	manifest, err := os.OpenFile(path, flags, 0600)
 	if err != nil {
 		return err
 	}
@@ -50,13 +79,38 @@ func runMatrix(server, ds, library, probe, root string, smoke bool) error {
 		rounds = 1
 	}
 	enc := json.NewEncoder(manifest)
+	scheduled := 0
 	for round := 1; round <= rounds; round++ {
 		order := slices.Clone(groups)
 		if round%2 == 0 {
 			slices.Reverse(order)
 		}
 		for _, profile := range order {
+			cold, hot := groupCounts(smoke)
+			warmup := 0
+			if !smoke {
+				warmup = 50
+			}
+			plan := groupCapture{profile, round, cold, hot, warmup}
+			if scheduled < len(completed) {
+				if completed[scheduled] != plan {
+					return fmt.Errorf("completed manifest does not match schedule at group %d", scheduled)
+				}
+				scheduled++
+				continue
+			}
+			scheduled++
 			directory := filepath.Join(root, fmt.Sprintf("round-%d", round), profile)
+			if resume {
+				if _, err := os.Stat(directory); err == nil {
+					retained := directory + ".interrupted-" + strconv.FormatInt(time.Now().UnixNano(), 10) + ".failed"
+					if err := os.Rename(directory, retained); err != nil {
+						return err
+					}
+				} else if !errors.Is(err, os.ErrNotExist) {
+					return err
+				}
+			}
 			if err := os.MkdirAll(directory, 0700); err != nil {
 				return err
 			}
@@ -82,7 +136,7 @@ func runMatrix(server, ds, library, probe, root string, smoke bool) error {
 				if attempt == 12 || smoke {
 					return fmt.Errorf("round %d group %s: %w", round, profile, err)
 				}
-				failed := fmt.Sprintf("%s.attempt-%02d.failed", directory, attempt)
+				failed := fmt.Sprintf("%s.attempt-%02d-%d.failed", directory, attempt, time.Now().UnixNano())
 				if moveErr := os.Rename(directory, failed); moveErr != nil {
 					return errors.Join(err, moveErr)
 				}
@@ -91,12 +145,7 @@ func runMatrix(server, ds, library, probe, root string, smoke bool) error {
 				}
 				fmt.Printf("GO_MATRIX_RETRY round=%d group=%s error=%v\n", round, profile, err)
 			}
-			cold, hot := groupCounts(smoke)
-			warmup := 0
-			if !smoke {
-				warmup = 50
-			}
-			if err := enc.Encode(groupCapture{profile, round, cold, hot, warmup}); err != nil {
+			if err := enc.Encode(plan); err != nil {
 				return err
 			}
 			fmt.Printf("GO_MATRIX_COMPLETE round=%d group=%s cold=%d hot=%d\n", round, profile, cold, hot)

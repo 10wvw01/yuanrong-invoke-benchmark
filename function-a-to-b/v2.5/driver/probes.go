@@ -23,7 +23,7 @@ type nativeKey struct {
 	name string
 }
 
-var eventLine = regexp.MustCompile(`^(\d+)/\d+\s+(\d+)\.(\d{9}):\s+yr25_\w+:(\w+): .*?`)
+var eventLine = regexp.MustCompile(`^\s*(\d+)/\d+\s+(\d+)\.(\d{9}):\s+yr25_\w+:(\w+): .*?`)
 var requestField = regexp.MustCompile(`\brequest="([a-f0-9]{18})"`)
 var objectField = regexp.MustCompile(`\bobject="([^"]+)"`)
 

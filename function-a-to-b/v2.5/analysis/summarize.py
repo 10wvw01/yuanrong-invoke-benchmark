@@ -135,7 +135,7 @@ def a_put_intervals(path):
     starts = {}
     intervals = {}
     for line in path.read_text().splitlines():
-        event = re.match(r'^(\d+)/(\d+)\s+(\d+)\.(\d{9}):\s+yr25_\w+:(put|put_end): (.*)$', line)
+        event = re.match(r'^\s*(\d+)/(\d+)\s+(\d+)\.(\d{9}):\s+yr25_\w+:(put|put_end): (.*)$', line)
         if event is None:
             continue
         pid, tid, seconds, nanos, variant, args = event.groups()
