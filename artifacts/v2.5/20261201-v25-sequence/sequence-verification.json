@@ -1,0 +1,7 @@
+{
+  "cold": 10,
+  "hot": 10,
+  "supplemented_edges": 19,
+  "remaining_unmeasured": 0,
+  "max_clock_anchor_bound_ns": 3914
+}

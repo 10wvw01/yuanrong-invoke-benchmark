@@ -30,7 +30,8 @@ class Structure(HTMLParser):
             self.bars.append(float(re.fullmatch(r"width:([0-9.]+)%", data["style"]).group(1)))
 
 
-def verify(run, reports, version):
+def verify(run, reports, version, sequence=None):
+    sequence = sequence or run / "summary"
     result = {}
     for state, name in STATE.items():
         path = reports / f"openYuanrong_V2.5_{name}实验报告_{version}.html"
@@ -63,11 +64,11 @@ def verify(run, reports, version):
             if re.search(r"<h3>M\d+ · Top", chart):
                 assert values == sorted(values, reverse=True)
         parsed_svg = re.search(r"<svg\b.*?</svg>", new, re.S).group()
-        standalone = (run / "summary" / f"{state}-sequence.svg").read_text().strip()
+        standalone = (sequence / f"{state}-sequence.svg").read_text().strip()
         assert parsed_svg == standalone
         svg_nodes = {el.get("data-edge"): el.text for el in ElementTree.fromstring(parsed_svg).iter()
                      if el.get("data-edge")}
-        with (run / "summary" / "sequence-edges.csv").open() as stream:
+        with (sequence / "sequence-edges.csv").open() as stream:
             selected = [row for row in csv.DictReader(stream) if row["cold_or_hot"] == state]
         assert svg_nodes == {r["edge_id"]: edge_label(r) for r in selected}
         with (run / "summary" / "summary.csv").open() as stream:
@@ -86,6 +87,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("reports", type=Path)
+    parser.add_argument("--sequence", type=Path, help="Supplemental sequence directory")
     parser.add_argument("--version", help="Report version to check (defaults to the latest)")
     args = parser.parse_args()
-    print(json.dumps(verify(args.run, args.reports, args.version or report_version(args.reports)), indent=2))
+    print(json.dumps(verify(args.run, args.reports, args.version or report_version(args.reports), args.sequence), indent=2))

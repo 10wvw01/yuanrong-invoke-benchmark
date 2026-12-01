@@ -1,0 +1,16 @@
+patching file api/go/posixsdk/posixhandler.go
+{
+	"CC": "gcc",
+	"CGO_CFLAGS": "-O2 -g",
+	"CGO_ENABLED": "1",
+	"CGO_LDFLAGS": "-L/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin",
+	"GOAMD64": "v1",
+	"GOARCH": "amd64",
+	"GOFLAGS": "",
+	"GOMODCACHE": "/home/ubuntu/go/pkg/mod",
+	"GOOS": "linux",
+	"GOROOT": "/tmp/yr-v24-toolchain/golang.org/toolchain@v0.0.1-go1.24.1.linux-amd64",
+	"GOVERSION": "go1.24.1"
+}
+# yuanrong.org/kernel/runtime/driver
+driver/path.go:39:11: undefined: time

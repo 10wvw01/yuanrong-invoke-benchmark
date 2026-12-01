@@ -119,7 +119,8 @@ def new_edges(state, stats):
 
 def edge_label(row):
     mean = row["mean_ms"]
-    return row["operation"] + (f" · {float(mean):.6f} ms" if mean != "" else " · 未测")
+    result = row["operation"] + (f" · {float(mean):.6f} ms" if mean != "" else " · 未测")
+    return result + (" · 补采" if row["probe_group"] == "补采" else "")
 
 
 def sequence_svg(rows):
@@ -273,7 +274,7 @@ def report_version(reports, *, next_version=False):
     return f"v{number // 10}.{number % 10}"
 
 
-def render(run, state, stats, code, result, reports, version):
+def render(run, state, stats, code, result, reports, version, sequence=None, sequence_commit=None):
     label = STATE[state]
     template_name = f"summary/openYuanrong_V2.3_{label}实验报告_v0.4.html"
     original = git_file(TEMPLATE_COMMIT, template_name)
@@ -325,9 +326,17 @@ def render(run, state, stats, code, result, reports, version):
         "<p>补丁仅用于隔离 Go POSIX 构建。A 按逐字节核验 ref1 保持原样、ref2 输出正确，"
         "并把 ref2 作为受管理引用移交给 Driver。POSIX 帧由 16 字节头与 JSON 记录构成。</p>"
     )
-    body["sequence"] = ('<p class="caption">已测连线标注本次 Mean。组件日志只证明路径时标记为未测。'
-                        "不同专项间的区间可能重叠。</p>"
-                        f'<div class="diagram">{(root / (state+"-sequence.svg")).read_text().strip()}</div>')
+    sequence_dir = sequence or root
+    sequence_caption = (
+        "标有补采的连线取自独立诊断的 10 冷、10 热样本，各显示对应状态的 Mean。"
+        "其余连线沿用原正式结果。外层总计及跨组件合计与其他区间有重叠，勿相加。"
+        if sequence else
+        "已测连线标注本次 Mean。组件日志只证明路径时标记为未测。不同专项间的区间可能重叠。"
+    )
+    body["sequence"] = (
+        f'<p class="caption">{sequence_caption}</p>'
+        f'<div class="diagram">{(sequence_dir / (state+"-sequence.svg")).read_text().strip()}</div>'
+    )
     stage_rows = [(f"{m} · {METRICS[m]}", [
         ("V2.3", float(comp[m]["v23_mean_ms"])), ("V2.5", float(comp[m]["v25_mean_ms"]))])
         for m in STAGE_ITEMS]
@@ -385,6 +394,11 @@ def render(run, state, stats, code, result, reports, version):
     results_index = [[path, f'<a href="{REPO}/blob/{result}/{run.as_posix()}/summary/{path}">{result[:12]}</a>']
                      for path in ["summary.csv", "five-breakdown.csv", "verification.json", "sequence-edges.csv",
                                   "m04-breakdown.csv", "m05-breakdown.csv", "probe-overhead.csv"]]
+    if sequence:
+        results_index.extend([[f"时序补采 {path}",
+                               f'<a href="{REPO}/blob/{sequence_commit}/{sequence.as_posix()}/{path}">'
+                               f'{sequence_commit[:12]}</a>']
+                              for path in ("sequence-edges.csv", "audited-edges.jsonl", "sequence-verification.json")])
     loop = re.search(r"func loopTotal\(\) int64 \{.*?\n\}", git_file(code, source_prefix+"worker/business.go"), re.S)
     if loop is None:
         raise ValueError("loop source missing")
@@ -419,12 +433,16 @@ if __name__ == "__main__":
     parser.add_argument("run", type=Path)
     parser.add_argument("--code")
     parser.add_argument("--result")
+    parser.add_argument("--sequence", type=Path, help="Supplemental sequence directory")
+    parser.add_argument("--sequence-commit", help="Fixed commit containing the sequence evidence")
     parser.add_argument("--reports", type=Path, default=Path("summary"))
     args = parser.parse_args()
+    if bool(args.sequence) != bool(args.sequence_commit):
+        parser.error("provide both --sequence and --sequence-commit")
     stats = prep(args.run)
     if args.code and args.result:
         version = report_version(args.reports, next_version=True)
         for state in STATE:
-            render(args.run, state, stats, args.code, args.result, args.reports, version)
+            render(args.run, state, stats, args.code, args.result, args.reports, version, args.sequence, args.sequence_commit)
     elif args.code or args.result:
         parser.error("provide both --code and --result to render HTML")
