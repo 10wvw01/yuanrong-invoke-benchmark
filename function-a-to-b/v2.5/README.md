@@ -59,4 +59,4 @@ python3 "$project/analysis/report.py" "$run"
 
 如从新实验生成两份报告，先固定真实采集代码与结果 Commit，再给 `analysis/report.py` 同时传递 `--code` 和 `--result`。生成器读取 `summary/` 中的最高版本号，冷、热报告共用递增 0.1 的新版本，并以独占创建方式保存。V2.3 基线 CSV 和 CSS 由 Git 固定提交提供，浅克隆需先获取基线历史。V2.3 基线 CSV 和 CSS 由 Git 固定提交提供，浅克隆需先获取基线历史。统计使用逐样本闭合及 Type 7 百分位。G3/G4/G5 采用 Go 可核实的专项边界，单组件传输、原生对象服务内部 RPC 等未测区间见时序及 FDR。
 
-[正式结果](../../artifacts/v2.5/20261201-v25-balanced/) · [冷态 v0.7](../../summary/openYuanrong_V2.5_冷态实验报告_v0.7.html) · [热态 v0.7](../../summary/openYuanrong_V2.5_热态实验报告_v0.7.html) · [实机 PoC](../../artifacts/v2.5/20261201-v25-poc/)
+[正式结果](../../artifacts/v2.5/20261201-v25-balanced/) · [冷态 v0.8](../../summary/openYuanrong_V2.5_冷态实验报告_v0.8.html) · [热态 v0.8](../../summary/openYuanrong_V2.5_热态实验报告_v0.8.html) · [实机 PoC](../../artifacts/v2.5/20261201-v25-poc/)
