@@ -323,15 +323,24 @@ def render(run, state, stats, code, result, reports, version, sequence=None, seq
         "并把 ref2 作为受管理引用移交给 Driver。POSIX 帧由 16 字节头与 JSON 记录构成。</p>"
     )
     sequence_dir = sequence or root
+    stage_bounds = dict(zip(STAGE_ITEMS, ("T0 → P1", "P1 → P2", "P2 → P3", "P3 → P4", "P4 → T1")))
+    closure_rows = [[f"{metric} · {bounds}", f'{float(stats_for("G2", metric)["mean_ms"]):.6f}']
+                    for metric, bounds in stage_bounds.items()]
+    closure_rows.append(["T0 → T1", f'{float(basic["mean_ms"]):.6f}'])
     sequence_caption = (
-        "标有补采的连线取自独立诊断的 10 冷、10 热样本，各显示对应状态的 Mean。"
-        "其余连线沿用原正式结果。外层总计及跨组件合计与其他区间有重叠，勿相加。"
+        "下图用于定位组件及诊断区间。连线分别取自 G2、G3、G4、G5 和独立补采，覆盖范围与样本不同。"
+        "Driver 外层总计包含 T0–T1，完整 Get 从 A 发起等待起算，和 B 执行及结果发布区间重叠。"
+        "连线均值之和没有端到端含义。"
         if sequence else
-        "已测连线标注本次 Mean。组件日志只证明路径时标记为未测。不同专项间的区间可能重叠。"
+        "下图展示各专项诊断区间。组件日志只证明路径时标记为未测，各连线均值之和没有端到端含义。"
     )
     body["sequence"] = (
-        f'<p class="caption">{sequence_caption}</p>'
-        f'<div class="diagram">{(sequence_dir / (state+"-sequence.svg")).read_text().strip()}</div>'
+        '<h3>与 01 章节核对的 T0–T1 路径</h3>'
+        f'<p>以下五段来自 01 章节有探针列的同一批 {basic["sample_count"]} 个 G2 样本。'
+        '每个样本按六个连续边界计算，逐样本纳秒级闭合。显示值单独舍入。G0 无探针组单独统计。</p>'
+        + table(["连续区间", "G2 Mean（ms）"], closure_rows)
+        + f'<h3>组件诊断时序图</h3><p class="caption">{sequence_caption}</p>'
+        + f'<div class="diagram">{(sequence_dir / (state+"-sequence.svg")).read_text().strip()}</div>'
     )
     stage_rows = [(f"{metric} · {METRICS[metric]}",
                    [("V2.5", float(stats_for("G2", metric)["mean_ms"]))])
