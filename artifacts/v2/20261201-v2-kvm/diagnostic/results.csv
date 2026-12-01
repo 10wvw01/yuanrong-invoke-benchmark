@@ -1,2 +1,0 @@
-round_id,sample_id,mode,trace_b,input_id,output_id,input_bytes,output_bytes,t0_ns,t1_ns,duration_ns,validated,before_boot_ns,trace_a
-0,1,hot,job-6cfdb122-hot-0001-b,046ebe8733fe7a8e92e1,53a64134cbbb30ebecc6,10240,20480,15957127670945920,15957127685573790,14627870,True,15957016518743787,job-6cfdb122-hot-0001-a

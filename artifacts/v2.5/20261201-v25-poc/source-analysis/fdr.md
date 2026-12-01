@@ -28,7 +28,7 @@
 
 ## FDR04 · 探针和一致性
 
-修复版首次和复用验证均建立 CLOCK_MONOTONIC_RAW 的 T0 ≤ P3 ≤ P4 ≤ T1，按 completion、PID、Instance ID、Runtime ID 和 Request ID 关联。原 P1 为 TaskSubmitter::SubmitFunction 入口，原 P2 为 SendInvokeReq 中调用 FSClient::InvokeAsync 的指令。Go ELF 的 CInvokeByFunctionName 是更早的包装入口。Go CGO ELF 普通符号表已剥离，SendInvokeReq 的执行有请求日志，原生指令偏移未验证。尚未挂载 G0～G5 或 Control 探针，缺少正式 mmap、五阶段闭合、事件丢失率及开销结果。 [ELF 候选](../preflight/candidate-symbols.txt) · [Go 时间戳](../preflight/final-patch/) · [V2.3 原边界](../../../v2.3/20261201-v23-r1/environment/probe-boundaries.txt)
+修复版首次和复用验证均建立 CLOCK_MONOTONIC_RAW 的 T0 ≤ P3 ≤ P4 ≤ T1，按 completion、PID、Instance ID、Runtime ID 和 Request ID 关联。原 P1 为 TaskSubmitter::SubmitFunction 入口，原 P2 为 SendInvokeReq 中调用 FSClient::InvokeAsync 的指令。Go ELF 的 CInvokeByFunctionName 是更早的包装入口。Go CGO ELF 普通符号表已剥离，SendInvokeReq 的执行有请求日志，原生指令偏移未验证。尚未挂载 G0～G5 或 Control 探针，缺少正式 mmap、五阶段闭合、事件丢失率及开销结果。 [ELF 候选](../preflight/candidate-symbols.txt) · [Go 时间戳](../preflight/final-patch/) · [V2.3 原边界](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/bcef802cc16c1ba8bd53e04fca8088a7177f356c/artifacts/v2.3/20261201-v23-r1/environment/probe-boundaries.txt)
 
 ## FDR05 · 正式实验
 

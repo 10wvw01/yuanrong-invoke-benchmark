@@ -1,6 +1,0 @@
-/**/datasystem-client-logs/
-/**/.datasystem-build.*
-/**/__pycache__/
-**/perf.data
-**/perf-decoded.log
-**/marks.bin
