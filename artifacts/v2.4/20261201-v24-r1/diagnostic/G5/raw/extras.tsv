@@ -1,0 +1,5 @@
+p	b_return_call	/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so	6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8	0x1955450
+p	b_result	/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so	6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8	0x1979ba0
+p	a_result	/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so	520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a	0x839850	req=+0(+0x250(+0(%dx))):ustring
+r	wait_end	/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so	520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a	0x919270
+r	get_end	/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so	520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a	0x862170

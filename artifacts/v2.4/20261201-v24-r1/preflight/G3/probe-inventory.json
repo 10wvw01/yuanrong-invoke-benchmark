@@ -1,0 +1,52 @@
+{
+  "sdk": "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+  "worker": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+  "worker_sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+  "p1": "A Python native SubmitTask",
+  "p2": "A Python native InvokeAsync boundary",
+  "p3": "C++ FunctionB entry",
+  "p4": "C++ FunctionB return",
+  "cpp_file_offset": "0x138f0",
+  "specialty": [
+    {
+      "name": "cpp_recv",
+      "path": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so",
+      "sha256": "6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8",
+      "offset": "0x1963e70",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "cpp_dispatch",
+      "path": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so",
+      "sha256": "6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8",
+      "offset": "0x1bbfe60",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "cpp_exec",
+      "path": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so",
+      "sha256": "6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8",
+      "offset": "0x18e2200",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "cpp_lookup",
+      "path": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so",
+      "sha256": "6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8",
+      "offset": "0x18e0b10",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "cpp_init",
+      "path": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so",
+      "sha256": "6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8",
+      "offset": "0x1c49ba0",
+      "kind": "p",
+      "fields": ""
+    }
+  ]
+}

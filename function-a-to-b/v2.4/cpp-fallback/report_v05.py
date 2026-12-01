@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 from html import escape
 from pathlib import Path
 import re
@@ -139,6 +140,11 @@ def render(run, code_commit, result_commit, root, state):
         charts += chart(f"{stage} · Top {len(top)} / 最多 5 项", top, state)
     source = f"{REPO}/{code_commit}/{CODE}"
     result = f"{REPO}/{result_commit}/{run.relative_to(root)}"
+    captures = [("G0", run / "manifest.json")]
+    captures.extend((group, run / "diagnostic" / group / "samples/manifest.json") for group in ("G2", "G3", "G4", "G5"))
+    capture_ids = " · ".join(f'{group} {json.loads(file.read_text())["code_commit"][:7]}' for group, file in captures)
+    python_control = [row for row in read(run / "probe-overhead/Python-Control/summary.csv")
+                      if row["round_id"] == "all" and row["state"] == state][0]
     overhead = table(["组", "对照组", "变化"], [(row["group"], row["control"],
                        f'{float(row["change_percent"]):+.2f}%')
                       for row in read(run / "summary/probe-overhead.csv") if row["state"] == state])
@@ -148,6 +154,11 @@ def render(run, code_commit, result_commit, root, state):
     biggest = max(stages, key=stages.get)
     cold = state == "cold"
     precondition = "A 就绪后在 T0 后创建 C++ B，随后加载 Go SO。" if cold else "第十个冷态作业保留 A/B，预热达到稳定判据后串行采样。"
+    warmups = "、".join(str(row["warmup"]) for row in json.loads((run / "summary/verification.json").read_text()).values())
+    warm_panel = ("<b>计时前已就绪</b><div class=\"warm-items\"><span>Driver / SDK 初始化</span>"
+                  "<span>Function System、Data System</span><span>Python Worker A</span></div>"
+                  if cold else "<b>第十个冷态作业保留 A/B</b><div class=\"warm-items\">"
+                  f"<span>预热 {warmups} 次为 G0 各轮实测</span><span>正式热样本均复用对应实例</span></div>")
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>openYuanrong V2.4 {label}实验报告 v0.5</title>{styles}</head>
@@ -161,13 +172,13 @@ def render(run, code_commit, result_commit, root, state):
 <h3>正式 Benchmark 分布（ms）</h3>{distribution}{comparison}</section>
 <section id="design"><h2>02 · 实验设计与完整调用路径</h2>
 <p>{precondition} A 生成 10KB ASCII 并 PUT。调用仅传递引用 ID。C++ B 通过 Data System GET，Go 循环累加 20000 次并追加 10KB，C++ PUT 输出并返回引用。A 在 T1 后校验两个对象。采集使用 CLOCK_MONOTONIC_RAW。</p>
-<div class="flow">{''.join(f'<div class="flowstage" style="background:{color}"><b>{stage} · {STAGES[stage]}</b></div>' for stage, color in zip(STAGES, ("#ebeef2", "#ffedd5", "#dbeafe", "#dcfce7", "#f3e8ff")))}</div></section>
+<div class="flow"><div class="warm-panel prewarm">{warm_panel}</div>{''.join(f'<div class="flowstage" style="background:{color}"><b>{stage} · {STAGES[stage]}</b></div>' for stage, color in zip(STAGES, ("#ebeef2", "#ffedd5", "#dbeafe", "#dcfce7", "#f3e8ff")))}</div></section>
 <section id="sequence"><h2>03 · 完整时序图</h2>{sequence(cold, stages, template, g4, g5)}</section>
-<section id="charts"><h2>04 · M01～M05 整体与阶段 Top5</h2>{charts}</section>
+<section id="charts"><h2>04 · M01～M05 整体与阶段 Top5</h2><div class="legend"><span><i class="key {state}"></i>{label}</span></div>{charts}</section>
 <section id="summary"><h2>实验总结</h2>
 <p>G2 最大阶段为 {biggest}，均值 {stages[biggest]:.6f} ms。G3 的 P2→P3 均值 {g3["P2_to_P3"]:.6f} ms，其中 C++ 接收至 FunctionB 入口 {g3["P2_to_P3"] - g3["P2_to_cpp_receive"]:.6f} ms。V2.3 的 Python D08 和本次 C++ 路径边界存在差异。</p>
 <p>G4 的 Go 循环均值 {g4["loop"]:.6f} ms，C++ GET {g4["get"]:.6f} ms，C++ PUT {g4["put"]:.6f} ms。G0 的均值下降且 P95、P99 上升。Runtime、协议及实机负载同时变化。</p>
-<p>Python 控制组匹配数据和入参协议，completion 继续采用 Python 嵌套引用编码。</p></section>
+<p>Python 控制组均值 {float(python_control["mean_ms"]):.6f} ms。控制组匹配数据和入参协议，completion 继续采用 Python 嵌套引用编码。</p></section>
 <section id="appendix"><h2>附录 · 代码与打点</h2>
 <h3>A.1 六个关键边界</h3>
 <p>T0、T1 由 A 记录。P1/P2 为 Python SDK 原生入口，P3/P4 为 C++ FunctionB 入口及返回。Go 循环由两个独立指令地址测量，G4 按实际 ELF 解析位置。</p>
@@ -175,7 +186,7 @@ def render(run, code_commit, result_commit, root, state):
 <p><a href="{result}/diagnostic/G2/probe-inventory.json">G2 探针</a> · <a href="{result}/diagnostic/G3/probe-inventory.json">G3 探针</a> · <a href="{result}/diagnostic/G4/probe-inventory.json">G4 探针</a> · <a href="{result}/diagnostic/G5/probe-inventory.json">G5 探针</a></p>
 <h3>A.3 代码及实验结果索引</h3>
 <p><a href="{source}/smoke.py">Python A 和协议控制</a> · <a href="{source}/bridge/worker.cpp">C++ Worker</a> · <a href="{source}/function_b.go">Go B</a> · <a href="{source}/build.sh">编译</a> · <a href="{source}/prepare_cluster.py">部署</a> · <a href="{source}/diagnostics.py">采集及闭合</a> · <a href="{source}/specialty.py">原生探针位置</a> · <a href="{result}/summary/five-breakdown.csv">五阶段数据</a> · <a href="{result}/summary/language-comparison-g0.csv">新旧数据对照</a></p>
-</section><footer>采集代码 {code_commit[:7]} · 实验结果 {result_commit[:7]} · V2.4 C++ Runtime / Go SO</footer></main></body></html>
+</section><footer>采集代码 {capture_ids} · 实验结果 {result_commit[:7]} · V2.4 C++ Runtime / Go SO</footer></main></body></html>
 '''
 
 

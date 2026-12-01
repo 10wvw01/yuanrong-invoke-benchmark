@@ -36,5 +36,50 @@
     "memory": 256,
     "concurrency": 1,
     "retry_times": 0
-  }
+  },
+  "experiment_status": "formal-benchmark-and-diagnostics-verified",
+  "diagnostic_groups": {
+    "G2": {
+      "cold": 30,
+      "hot": 300
+    },
+    "G3": {
+      "cold": 30,
+      "hot": 300
+    },
+    "G4": {
+      "cold": 30,
+      "hot": 300
+    },
+    "G5": {
+      "cold": 30,
+      "hot": 300
+    }
+  },
+  "control_groups": {
+    "Control": {
+      "cold": 30,
+      "hot": 300
+    },
+    "G3-Control": {
+      "cold": 30,
+      "hot": 300
+    },
+    "G5-Control": {
+      "cold": 30,
+      "hot": 300
+    },
+    "Python-Control": {
+      "cold": 30,
+      "hot": 300
+    }
+  },
+  "overhead_recheck": {
+    "group": "G2",
+    "cold": 10,
+    "hot": 100,
+    "replaced_formal_samples": false
+  },
+  "protocol_control_limit": "ASCII object and input reference ID are matched; completion retains native per-runtime encoding.",
+  "diagnostic_events": "Audited sample windows saved as text; full perf files remain on host."
 }

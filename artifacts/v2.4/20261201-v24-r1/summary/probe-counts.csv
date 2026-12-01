@@ -1,0 +1,5 @@
+group,attached,filtered_hits,lost_events,event_counts
+G2,4,1600,0,"{""p1"": 400, ""p2"": 400, ""p3"": 400, ""p4"": 400}"
+G3,9,3282,0,"{""cpp_dispatch"": 399, ""cpp_exec"": 429, ""cpp_init"": 30, ""cpp_lookup"": 399, ""cpp_recv"": 429, ""p1"": 399, ""p2"": 399, ""p3"": 399, ""p4"": 399}"
+G4,12,4920,0,"{""get_end"": 410, ""get_start"": 410, ""go_end"": 410, ""go_start"": 410, ""loop_end"": 410, ""loop_start"": 410, ""p1"": 410, ""p2"": 410, ""p3"": 410, ""p4"": 410, ""put_end"": 410, ""put_start"": 410}"
+G5,9,5296,0,"{""a_result"": 412, ""b_result"": 442, ""b_return_call"": 442, ""get_end"": 1176, ""p1"": 412, ""p2"": 412, ""p3"": 412, ""p4"": 412, ""wait_end"": 1176}"

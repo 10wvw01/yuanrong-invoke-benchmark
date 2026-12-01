@@ -1,0 +1,52 @@
+{
+  "sdk": "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+  "worker": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+  "worker_sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+  "p1": "A Python native SubmitTask",
+  "p2": "A Python native InvokeAsync boundary",
+  "p3": "C++ FunctionB entry",
+  "p4": "C++ FunctionB return",
+  "cpp_file_offset": "0x138f0",
+  "specialty": [
+    {
+      "name": "b_return_call",
+      "path": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so",
+      "sha256": "6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8",
+      "offset": "0x1955450",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "b_result",
+      "path": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so",
+      "sha256": "6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8",
+      "offset": "0x1979ba0",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "a_result",
+      "path": "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a",
+      "offset": "0x839850",
+      "kind": "p",
+      "fields": "req=+0(+0x250(+0(%dx))):ustring"
+    },
+    {
+      "name": "wait_end",
+      "path": "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a",
+      "offset": "0x919270",
+      "kind": "r",
+      "fields": ""
+    },
+    {
+      "name": "get_end",
+      "path": "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a",
+      "offset": "0x862170",
+      "kind": "r",
+      "fields": ""
+    }
+  ]
+}

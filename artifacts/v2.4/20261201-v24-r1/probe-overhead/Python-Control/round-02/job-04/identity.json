@@ -1,0 +1,18 @@
+{
+  "round": 2,
+  "job": 4,
+  "status": "verified",
+  "A": {
+    "pid": 4142960,
+    "instance_id": "f9de3bb0-6459-4000-8000-0000e7b33d89",
+    "runtime_id": "runtime-f9de3bb0-6459-4000-8000-0000e7b33d89-0000000000ba"
+  },
+  "B": {
+    "pid": 4143040,
+    "exe": "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+    "instance_id": "6e590000-0000-4000-b63d-9fca8388104e",
+    "runtime_id": "runtime-6e590000-0000-4000-b63d-9fca8388104e-387d889f6e66"
+  },
+  "B_start_ticks": 1603386634,
+  "remaining": []
+}

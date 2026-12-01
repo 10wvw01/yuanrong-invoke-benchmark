@@ -1,0 +1,10 @@
+event syntax error: 'yr24_4094261:r3'
+                     \___ Bad event name
+
+Unable to find event on a PMU of 'yr24_4094261'
+Run 'perf list' for a list of valid events
+
+ Usage: perf record [<options>] [<command>]
+    or: perf record [<options>] -- <command> [<options>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events

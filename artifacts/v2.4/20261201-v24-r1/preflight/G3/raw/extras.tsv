@@ -1,0 +1,5 @@
+p	cpp_recv	/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so	6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8	0x1963e70
+p	cpp_dispatch	/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so	6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8	0x1bbfe60
+p	cpp_exec	/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so	6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8	0x18e2200
+p	cpp_lookup	/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so	6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8	0x18e0b10
+p	cpp_init	/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so	6eaca4d5f75c75a02ccf81aee62ac3f0df0556e704874775bcf2782c788bacc8	0x1c49ba0

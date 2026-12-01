@@ -1,0 +1,39 @@
+{
+  "experiment_version": "V2.4",
+  "experiment_variant": "python-a-python-b-ascii-reference-control",
+  "run_kind": "formal-Control",
+  "status": "verified",
+  "runtime_b": "openYuanrong Python Runtime 0.10.0",
+  "code_commit": "f3a78374c03bdfd29084f0844d56a7a33e7b07a7",
+  "parent_version": "V2.3",
+  "baseline_code_commit": "67886ba",
+  "baseline_result_commit": "bcef802",
+  "baseline_run": "artifacts/v2.3/20261201-v23-r1/",
+  "protocol": "MessagePack ASCII and input reference IDs; Python nested ObjectRef completion",
+  "loop_iterations": 20000,
+  "expected_loop_total": 200010000,
+  "clock_domain": "CLOCK_MONOTONIC_RAW",
+  "rounds": [
+    {
+      "round_id": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "round_id": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "round_id": 3,
+      "cold": 10,
+      "hot": 100
+    }
+  ],
+  "resources": {
+    "cpu": 400,
+    "memory": 256,
+    "concurrency": 1,
+    "retry_times": 0
+  }
+}

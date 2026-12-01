@@ -1,0 +1,1 @@
+I1201 13:53:10.356830 4072877 request_dispatcher.cpp:170] 4072859,TriggerCall]VM-0-8-ubuntu-4071986,function_proxy]job-4d9035fc-v24-cold-0007-b|093bd7a0f331b3d700|send Call instance(d148511a-d1f2-4c00-8000-00000079fa39) request to local(runtime-d148511a-d1f2-4c00-8000-00000079fa39-0662cad6d179).

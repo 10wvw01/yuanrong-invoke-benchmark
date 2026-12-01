@@ -1,0 +1,8 @@
+p	get_start	/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so	c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa	0x13934
+p	get_end	/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so	c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa	0x13939
+p	go_start	/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so	c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa	0x13994
+p	go_end	/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so	c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa	0x13999
+p	put_start	/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so	c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa	0x139ac
+p	put_end	/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so	c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa	0x139b1
+p	loop_start	/tmp/yr-v24-formal-1796131350/bridge/dependencies/libv24_go.so	26c5310c715ee5dd0fa701c4498ed0a249036296655734027f56b19ad125faa2	0x82403
+p	loop_end	/tmp/yr-v24-formal-1796131350/bridge/dependencies/libv24_go.so	26c5310c715ee5dd0fa701c4498ed0a249036296655734027f56b19ad125faa2	0x82417

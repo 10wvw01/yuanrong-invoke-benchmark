@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "job": 3,
+  "status": "verified",
+  "A": {
+    "pid": 4090179,
+    "instance_id": "04d61300-0000-4000-80c9-c733d50de617",
+    "runtime_id": "runtime-04d61300-0000-4000-80c9-c733d50de617-0000765ea698"
+  },
+  "B": {
+    "pid": 4090258,
+    "exe": "/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/bin/runtime",
+    "instance_id": "0d80837a-5d0a-4ce0-9300-000000000041",
+    "runtime_id": "runtime-0d80837a-5d0a-4ce0-9300-000000000041-0000fab2ad10"
+  },
+  "B_start_ticks": 1603334717,
+  "remaining": []
+}

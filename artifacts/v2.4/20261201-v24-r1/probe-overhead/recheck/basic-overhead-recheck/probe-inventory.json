@@ -1,0 +1,11 @@
+{
+  "sdk": "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+  "worker": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+  "worker_sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+  "p1": "A Python native SubmitTask",
+  "p2": "A Python native InvokeAsync boundary",
+  "p3": "C++ FunctionB entry",
+  "p4": "C++ FunctionB return",
+  "cpp_file_offset": "0x138f0",
+  "specialty": []
+}

@@ -1,0 +1,32 @@
+W1201 21:43:35.604999 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-2270ced7,driver]kill req send failed, instance id is 3b03e3a8-0ff3-4b00-8000-00000049ce6e
+W1201 21:43:38.645740 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-3cfe47b0,driver]kill req send failed, instance id is a07d4f3c-380c-4000-8000-0000cfe59833
+W1201 21:43:41.095807 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-f9659f74,driver]kill req send failed, instance id is 4b8973a0-5a0c-4000-8000-00004a236cf7
+W1201 21:43:43.559391 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-1057cb3e,driver]kill req send failed, instance id is 3f1380c6-6e93-447c-8c00-0000000000d6
+W1201 21:43:46.801519 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-c5c1a442,driver]kill req send failed, instance id is d19bacc1-0c00-4000-8000-00c326a197ca
+W1201 21:43:49.270380 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-825d8068,driver]kill req send failed, instance id is 413bcda0-333b-44e3-8c00-0000000000b2
+W1201 21:43:53.618799 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-29c8fa2a,driver]kill req send failed, instance id is 9e4dfc04-0d00-4000-8000-008a3e5397d7
+W1201 21:43:59.725531 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-1a09f340,driver]kill req send failed, instance id is 23700f00-0000-4000-801b-3bb458d9d836
+W1201 21:44:03.024741 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-590e94cd,driver]kill req send failed, instance id is 0ccedc68-b40f-4000-8000-0000085bcc3c
+W1201 21:44:08.096214 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-4e20348d,driver]kill req send failed, instance id is b44d8afb-0f00-4000-8000-003dcfcd4081
+W1201 21:44:10.601059 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-485ffa4c,driver]kill req send failed, instance id is d01d1000-0000-4000-8071-f73e36c722cf
+W1201 21:44:16.833259 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-4f3e152c,driver]kill req send failed, instance id is 6cd98f94-4ef2-4912-8000-00000000039f
+W1201 21:44:19.318236 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-a957561e,driver]kill req send failed, instance id is 6550b4b8-7b12-4000-8000-0000d008a5a0
+W1201 21:44:21.786757 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-ce28daf5,driver]kill req send failed, instance id is 889c1200-0000-4000-80f1-2b6785b32d9a
+W1201 21:44:24.279984 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-283ddd5e,driver]kill req send failed, instance id is c872be12-0000-4000-8000-691e3a8b2ec4
+W1201 21:44:26.763559 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-c89acdbc,driver]kill req send failed, instance id is cca3e112-0000-4000-8000-9f0f2a19c0f0
+W1201 21:44:32.305067 4082633 normal_instance_manager.cpp:38] 4082633,operator()]job-54daa894,driver]kill req send failed, instance id is c8574e23-9a49-4300-8000-0000008b3363
+Traceback (most recent call last):
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 232, in <module>
+    if __name__ == "__main__":
+        ^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 216, in main
+    hot = hot_samples if index == 10 else 0
+                             ^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 153, in run_job
+    calls = verify_calls(args.proxy_log, offset, rows, b, folder / "proxy-calls.txt")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 92, in verify_calls
+    require(calls.keys() == rows.keys(), f"missing Proxy calls: {set(rows) - set(calls)}")
+  File "/home/ubuntu/codes/openyuanrong/benchmark-v24/function-a-to-b/v2.4/cpp-fallback/benchmark.py", line 33, in require
+    raise RuntimeError(message)
+RuntimeError: missing Proxy calls: {'job-5bdddf7c-v24-cold-0009-b'}

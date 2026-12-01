@@ -1,0 +1,40 @@
+{
+  "experiment_version": "V2.4",
+  "experiment_variant": "python-a-cpp-runtime-go-b",
+  "run_kind": "formal-Control",
+  "status": "verified",
+  "runtime_b": "openYuanrong C++ Runtime 0.10.0 / Go 1.24.1 c-shared",
+  "code_commit": "8aea3c2b87115fb8e5db04749ac598d28d1a3d28",
+  "runtime_sha256": "26f4b710b80c062aa82240c6179f3c872350034a25826622e8f1560879d43c31",
+  "parent_version": "V2.3",
+  "baseline_code_commit": "67886ba",
+  "baseline_result_commit": "bcef802",
+  "baseline_run": "artifacts/v2.3/20261201-v23-r1/",
+  "protocol": "MessagePack ASCII and reference IDs",
+  "loop_iterations": 20000,
+  "expected_loop_total": 200010000,
+  "clock_domain": "CLOCK_MONOTONIC_RAW",
+  "rounds": [
+    {
+      "round_id": 1,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "round_id": 2,
+      "cold": 10,
+      "hot": 100
+    },
+    {
+      "round_id": 3,
+      "cold": 10,
+      "hot": 100
+    }
+  ],
+  "resources": {
+    "cpu": 400,
+    "memory": 256,
+    "concurrency": 1,
+    "retry_times": 0
+  }
+}

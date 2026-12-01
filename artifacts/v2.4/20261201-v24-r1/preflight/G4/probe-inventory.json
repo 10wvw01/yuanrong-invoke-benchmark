@@ -1,0 +1,76 @@
+{
+  "sdk": "/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/fnruntime.cpython-311-x86_64-linux-gnu.so",
+  "worker": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+  "worker_sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+  "p1": "A Python native SubmitTask",
+  "p2": "A Python native InvokeAsync boundary",
+  "p3": "C++ FunctionB entry",
+  "p4": "C++ FunctionB return",
+  "cpp_file_offset": "0x138f0",
+  "specialty": [
+    {
+      "name": "get_start",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+      "sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+      "offset": "0x13934",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "get_end",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+      "sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+      "offset": "0x13939",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "go_start",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+      "sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+      "offset": "0x13994",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "go_end",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+      "sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+      "offset": "0x13999",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "put_start",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+      "sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+      "offset": "0x139ac",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "put_end",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/plugin/libv24_worker.so",
+      "sha256": "c54d780ec3e401c724a8959df3cf1f72024313517c928a8a90b8d0b854fcf9fa",
+      "offset": "0x139b1",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "loop_start",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/dependencies/libv24_go.so",
+      "sha256": "26c5310c715ee5dd0fa701c4498ed0a249036296655734027f56b19ad125faa2",
+      "offset": "0x82403",
+      "kind": "p",
+      "fields": ""
+    },
+    {
+      "name": "loop_end",
+      "path": "/tmp/yr-v24-formal-1796131350/bridge/dependencies/libv24_go.so",
+      "sha256": "26c5310c715ee5dd0fa701c4498ed0a249036296655734027f56b19ad125faa2",
+      "offset": "0x82417",
+      "kind": "p",
+      "fields": ""
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+state,metric,v23_ms,v24_ms,change_percent,scope
+cold,G0 mean,258.69410086666664,242.3239712,-6.327987229636896,same T0/T1; protocol and runtime changed
+cold,G0 p50,255.5564585,227.74501700000002,-10.882699526844466,same T0/T1; protocol and runtime changed
+cold,G0 p95,278.87107695,350.2808013,25.606715881404725,same T0/T1; protocol and runtime changed
+cold,G0 p99,316.17218556000006,431.90367182,36.60394289744933,same T0/T1; protocol and runtime changed
+cold,G0 min,231.860941,164.694011,-28.968626501002603,same T0/T1; protocol and runtime changed
+cold,G0 max,330.873978,457.453438,38.25609398633336,same T0/T1; protocol and runtime changed
+cold,G0 stddev,18.048594139886166,63.62302343334191,252.50958019350304,same T0/T1; protocol and runtime changed
+hot,G0 mean,12.569565617,11.198117478333334,-10.910863433592484,same T0/T1; protocol and runtime changed
+hot,G0 p50,12.2688875,9.8266185,-19.90619768907327,same T0/T1; protocol and runtime changed
+hot,G0 p95,15.159486949999996,19.4414565,28.246137643860077,same T0/T1; protocol and runtime changed
+hot,G0 p99,19.385394609999977,27.626071229999997,42.50971819654916,same T0/T1; protocol and runtime changed
+hot,G0 min,9.793085,5.673498,-42.06628452627542,same T0/T1; protocol and runtime changed
+hot,G0 max,33.841536,90.145597,166.37560718284183,same T0/T1; protocol and runtime changed
+hot,G0 stddev,1.7649417222879487,4.826996166121358,173.49323239205728,same T0/T1; protocol and runtime changed
+cold,M01,2.3549249333333333,0.3132431,-86.69838279912335,Python callback replaced by C++ FunctionB boundary
+cold,M02,175.95144413333333,94.92399353333333,-46.051029020596516,Python callback replaced by C++ FunctionB boundary
+cold,M03,61.43920886666667,1.1612373666666667,-98.10994088614203,Python callback replaced by C++ FunctionB boundary
+cold,M04,5.7527444,64.07302543333333,1013.7818922275311,Python callback replaced by C++ FunctionB boundary
+cold,M05,6.0420340333333336,4.965139766666667,-17.82337306816781,Python callback replaced by C++ FunctionB boundary
+hot,M01,1.2747490566666666,0.2574656066666667,-79.80264387565722,Python callback replaced by C++ FunctionB boundary
+hot,M02,0.09156058666666667,0.07048062333333334,-23.022966650570453,Python callback replaced by C++ FunctionB boundary
+hot,M03,2.4004183066666664,0.8774535633333334,-63.445806054037035,Python callback replaced by C++ FunctionB boundary
+hot,M04,3.82690997,2.4940194533333333,-34.829419221133826,Python callback replaced by C++ FunctionB boundary
+hot,M05,4.830767303333333,4.055356373333334,-16.051506547726888,Python callback replaced by C++ FunctionB boundary
+cold,G2 mean,251.54035636666666,165.4366392,-34.23057771340458,"T0/T1, probe bundle changed"
+cold,G2 p50,248.64453150000003,166.53521,-33.022773919321054,"T0/T1, probe bundle changed"
+cold,G2 p95,272.1676574,173.56111774999997,-36.23007251926328,"T0/T1, probe bundle changed"
+cold,G2 p99,278.29095414000005,178.07281767,-36.01199930472164,"T0/T1, probe bundle changed"
+cold,G2 min,231.027766,148.812764,-35.58663247429749,"T0/T1, probe bundle changed"
+cold,G2 max,280.786327,179.782999,-35.97159771957131,"T0/T1, probe bundle changed"
+cold,G2 stddev,12.451973348019765,6.878777126221585,-44.75753413561943,"T0/T1, probe bundle changed"
+hot,G2 mean,12.424405223333334,7.75477562,-37.58433115626055,"T0/T1, probe bundle changed"
+hot,G2 p50,11.9829895,7.3843935,-38.37603295905417,"T0/T1, probe bundle changed"
+hot,G2 p95,15.41798085,10.45598315,-32.18318759294606,"T0/T1, probe bundle changed"
+hot,G2 p99,19.662277589999963,13.358184810000001,-32.06186440581106,"T0/T1, probe bundle changed"
+hot,G2 min,9.775898,5.553639,-43.19049769136298,"T0/T1, probe bundle changed"
+hot,G2 max,31.084266,14.865318,-52.17735557918594,"T0/T1, probe bundle changed"
+hot,G2 stddev,2.1248473296240498,1.4583479013264724,-31.366932532301103,"T0/T1, probe bundle changed"
+cold,get,1.5220324,62.74738836666667,4022.6052984592616,C++ SDK and Go probes; V2.3 Python timestamps and SDK
+cold,loop,0.7308525,0.020643133333333334,-97.17547202296862,C++ SDK and Go probes; V2.3 Python timestamps and SDK
+cold,put,2.7996647,1.7309478666666667,-38.173029553622385,C++ SDK and Go probes; V2.3 Python timestamps and SDK
+hot,get,0.68464282,0.70492398,2.962297917620756,C++ SDK and Go probes; V2.3 Python timestamps and SDK
+hot,loop,0.72779002,0.0263562,-96.37859832153235,C++ SDK and Go probes; V2.3 Python timestamps and SDK
+hot,put,2.3829229,1.5597088766666667,-34.54639775937918,C++ SDK and Go probes; V2.3 Python timestamps and SDK

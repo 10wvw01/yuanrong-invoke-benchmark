@@ -1,0 +1,26 @@
+{
+  "G2": {
+    "cold": 30,
+    "hot": 300,
+    "warmup": 70,
+    "closure_ns": 0
+  },
+  "G3": {
+    "cold": 30,
+    "hot": 300,
+    "warmup": 69,
+    "closure_ns": 0
+  },
+  "G4": {
+    "cold": 30,
+    "hot": 300,
+    "warmup": 80,
+    "closure_ns": 0
+  },
+  "G5": {
+    "cold": 30,
+    "hot": 300,
+    "warmup": 82,
+    "closure_ns": 0
+  }
+}
