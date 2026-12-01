@@ -1,2 +1,0 @@
-A: log_dir: /home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2.1/datasystem-client-logs, max_log_size: 100, max_log_file_num: 5, log_compress: 0, log_retention_day: 0, log_async: 1, log_async_queue_size: 1024, log_v: 0, log_only_write_info_file: 1
-B: log_dir: /home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2.1/datasystem-client-logs, max_log_size: 100, max_log_file_num: 5, log_compress: 0, log_retention_day: 0, log_async: 1, log_async_queue_size: 1024, log_v: 0, log_only_write_info_file: 1

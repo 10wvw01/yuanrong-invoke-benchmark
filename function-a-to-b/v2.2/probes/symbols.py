@@ -17,7 +17,7 @@ def catalog(library):
             entries.append((int(match[1],16),match[2]))
     addresses = [offset for offset,_ in entries]
     result = {}
-    for table in (HERE.parents[1]/"v2.1/probes/spec.json", HERE/"extra.json"):
+    for table in (HERE/"base.json", HERE/"extra.json"):
         for name,(mode,offset,*fields) in json.loads(table.read_text()).items():
             address,symbol = entries[bisect_right(addresses,offset)-1]
             result[name] = dict(offset=hex(offset),symbol=symbol,fetch_args=fields,

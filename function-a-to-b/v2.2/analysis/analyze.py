@@ -105,7 +105,7 @@ def raw_from_log(event, row, year):
 def record(row, meta, native, logs, run_id, year, driver_pid):
     p = {}
     durations = {"Total":row["duration_ns"]}
-    if row["profile"] in ("benchmark","control"):
+    if row["profile"] in ("benchmark","control","function-control","completion-control"):
         return dict(durations=durations, verdict={}, points={}, events=[], window=[], native_count=0, python_count=2, python_clock_count=2)
     for name in PY_A + PY_B + ["driver"]:
         value = row.get(name+"_ns")
@@ -334,7 +334,7 @@ def scan(root, preflight, summary, published_only=False):
             folder = table.parent
             rows = read_jsonl(table)
             capture = folder/"capture.json"
-            if rows[0]["profile"] not in ("benchmark","control") and not capture.exists():
+            if rows[0]["profile"] not in ("benchmark","control","function-control","completion-control") and not capture.exists():
                 continue
             native = native_by_pid(folder/"perf-decoded.log" if not published_only else folder/"unpublished",
                                    folder/"native-window.jsonl")
@@ -374,6 +374,10 @@ def main():
     parser.add_argument("--preflight",type=Path)
     parser.add_argument("--published-only",action="store_true")
     args = parser.parse_args()
+    protected = Path(__file__).resolve().parents[3] / "artifacts/v2.2/20261201-v22-r1"
+    for root in (args.root, args.preflight):
+        if root is not None and (root.resolve() == protected or protected in root.resolve().parents):
+            parser.error("请在正式数据的副本上分析")
     summary = args.root/"summary"
     summary.mkdir(exist_ok=True)
     data = scan(args.root,args.preflight,summary,args.published_only)

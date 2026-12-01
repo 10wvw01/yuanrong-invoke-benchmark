@@ -284,14 +284,10 @@ def html_table(headers,rows):
 
 def inventory(root,summary,data):
     symbols=json.loads((root/"environment/native-symbols.json").read_text())
-    baseline=Path(__file__).resolve().parents[3]/"artifacts/v2.1/20261201-v21-r1"
-    historical=Counter()
-    historical_python=Counter()
-    for f in baseline.glob("round-*/raw-events.jsonl"):
-        for line in f.open():
-            e=json.loads(line)
-            (historical if e["probe_name"] in symbols else historical_python)[e["probe_name"]]+=1
-    old_count=sum(1 for line in (baseline/"round-1/perf-attributes.log").read_text().splitlines() if line.startswith("yr21_"))
+    baseline = json.loads((Path(__file__).parent / "baseline/v21.json").read_text())
+    historical = Counter(baseline["native"])
+    historical_python = Counter(baseline["python"])
+    old_count = baseline["physical"]
     probe_table=[]
     profile_mounts = defaultdict(set)
     paths = {"path":root/"path-verification",**{profile:root/"diagnostic"/profile for profile in (B,S,D,C)}}
@@ -320,9 +316,9 @@ def inventory(root,summary,data):
                                 original_purpose=purpose,action=action,metric=metric,groups="",
                                 historical_hot_events=historical_python[name]))
     output_csv(summary/"probe-inventory.csv",probe_table)
-    rows=[dict(group="V2.1 全量",state="hot",native_physical=old_count,native_events_per_call=sum(historical.values())/300,
-               python_exported_events_per_call=sum(historical_python.values())/300,
-               python_distinct_clock_reads_per_call=None,samples=300)]
+    rows=[dict(group="V2.1 全量",state="hot",native_physical=old_count,native_events_per_call=sum(historical.values())/baseline["samples"],
+               python_exported_events_per_call=sum(historical_python.values())/baseline["samples"],
+               python_distinct_clock_reads_per_call=None,samples=baseline["samples"])]
     for profile in GROUP:
         for state in ("cold","hot"):
             sample=[r for r in data if r["profile"]==profile and r["state"]==state]
@@ -340,22 +336,29 @@ def inventory(root,summary,data):
     return rows
 
 
-def components(summary,data):
+def components(root,summary,data):
+    manifest = json.loads((root / "manifest.json").read_text())
+    pids = manifest["environment"].get("service_pids", {})
     pre=[r for r in data if r["profile"]=="path"]
     def count(state,k):
         return sum(r["state"]==state and r["verdict"].get(k) for r in pre)
+    pre_counts = Counter(r["state"] for r in pre)
+
+    def coverage(state, key):
+        return f"{count(state, key)}/{pre_counts[state]}"
+
     processes={
       "Driver":("调用发起","python3.11","见 manifest","调用","调用","Driver","Worker A","run.py","call","PRE01","MEASURED"),
       "Worker A":("Python SDK 与原生 Runtime","python3.11","每作业 identity.json","调用","复用","Driver","Function Proxy","task_submitter.cpp","SubmitFunction / SendInvokeReq","P1/P2 和 SDK 请求日志","MEASURED"),
-      "Function Proxy":("InvocationHandler / InstanceProxy Actor","function_proxy","2991254",f'{count("cold","proxy")}/10',f'{count("hot","proxy")}/10',"Worker A/B","Worker B/A","invocation_handler.cpp / request_dispatcher.cpp","Invoke / TriggerCall / CallResult","同 Request ID，Actor 交接和转发日志","MEASURED"),
-      "Local Scheduler":("节点本地资源选择与实例控制","function_proxy","2991254",f'{count("cold","local_creation")}/10',"实例复用，未重新创建","Function Proxy","Function Agent","framework_impl.cpp / instance_ctrl_actor.cpp","SelectFeasible / DeployInstance","Create ID + B Instance ID + Agent 启动响应","MEASURED"),
-      "Domain Scheduler":("域级调度 / 回收","function_master","2990401","本地成功分支，未转发创建","无新建请求","Local Scheduler","Domain Scheduler","instance_ctrl_actor.cpp / domain_sched_srv_actor.cpp","RetryForwardSchedule / TryCancelSchedule","本地分配成功与转发条件；回收另有 Cancel 日志","NOT_APPLICABLE"),
+      "Function Proxy":("InvocationHandler / InstanceProxy Actor","function_proxy",pids.get("proxy", "见原始运行记录"),f'{coverage("cold","proxy")}',f'{coverage("hot","proxy")}',"Worker A/B","Worker B/A","invocation_handler.cpp / request_dispatcher.cpp","Invoke / TriggerCall / CallResult","同 Request ID，Actor 交接和转发日志","MEASURED"),
+      "Local Scheduler":("节点本地资源选择与实例控制","function_proxy",pids.get("proxy", "见原始运行记录"),f'{coverage("cold","local_creation")}',"实例复用，未重新创建","Function Proxy","Function Agent","framework_impl.cpp / instance_ctrl_actor.cpp","SelectFeasible / DeployInstance","Create ID + B Instance ID + Agent 启动响应","MEASURED"),
+      "Domain Scheduler":("域级调度 / 回收","function_master",pids.get("master", "见原始运行记录"),"本地成功分支，未转发创建","无新建请求","Local Scheduler","Domain Scheduler","instance_ctrl_actor.cpp / domain_sched_srv_actor.cpp","RetryForwardSchedule / TryCancelSchedule","本地分配成功与转发条件；回收另有 Cancel 日志","NOT_APPLICABLE"),
       "Function Scheduler":("调度统称或额外部署层","未解析","—","无独立进程，额外逻辑待确认","额外逻辑待确认","—","—","global_sched_driver.cpp","DomainSchedulerLauncher","搜索本次拓扑和部署进程；未覆盖泛称下的所有路径","UNVERIFIED"),
-      "Function Master":("全局管理和回收","function_master","2990401","回收日志在计时后","回收日志在计时后","—","—","instance_manager_actor.h","KillInstanceWithLocalAddr","回收事件已关联；计时内后台事件未计入","NOT_APPLICABLE"),
-      "Function Agent":("部署和 Runtime 生命周期","function_agent","2991349",f'{count("cold","local_creation")}/10',"同一 B，无部署","Local Scheduler","Runtime Manager","agent_service_actor.cpp","DeployInstance / StartRuntime","B Instance/Runtime ID 一致","MEASURED"),
-      "Runtime Manager":("进程启动管理器","function_agent","2991349",f'{count("cold","local_creation")}/10',"同一 B，无启动","Function Agent","Worker B","runtime_manager.cpp / runtime_executor.cpp","StartInstance / StartRuntime","Agent 内 PID，线程 TID 与 Runtime ID","MEASURED"),
-      "Worker B":("原生执行器及 Python Handler","python3.11","每作业 identity.json",f'{count("cold","inline")}/10 直接执行',f'{count("hot","inline")}/10 直接执行',"Function Proxy","Data System","invoke_adaptor.cpp / execution_manager.cpp","CallHandler / DoHandle","inline 分支且接收和业务 TID 相同","MEASURED"),
-      "Data System":("DataSystem Client / Data Worker","python3.11 / datasystem_worker","Worker PID / 2990894",f'{count("cold","data_get")}/10 GET',f'{count("hot","data_get")}/10 GET',"Worker A/B","Data System","datasystem_object_store.cpp","CreateBuffer / Get","对象 ID 关联客户端探针；Data Worker 逐 RPC 未覆盖","MEASURED"),
+      "Function Master":("全局管理和回收","function_master",pids.get("master", "见原始运行记录"),"回收日志在计时后","回收日志在计时后","—","—","instance_manager_actor.h","KillInstanceWithLocalAddr","回收事件已关联；计时内后台事件未计入","NOT_APPLICABLE"),
+      "Function Agent":("部署和 Runtime 生命周期","function_agent",pids.get("agent", "见原始运行记录"),f'{coverage("cold","local_creation")}',"同一 B，无部署","Local Scheduler","Runtime Manager","agent_service_actor.cpp","DeployInstance / StartRuntime","B Instance/Runtime ID 一致","MEASURED"),
+      "Runtime Manager":("进程启动管理器","function_agent",pids.get("agent", "见原始运行记录"),f'{coverage("cold","local_creation")}',"同一 B，无启动","Function Agent","Worker B","runtime_manager.cpp / runtime_executor.cpp","StartInstance / StartRuntime","Agent 内 PID，线程 TID 与 Runtime ID","MEASURED"),
+      "Worker B":("原生执行器及 Python Handler","python3.11","每作业 identity.json",f'{coverage("cold","inline")} 直接执行',f'{coverage("hot","inline")} 直接执行',"Function Proxy","Data System","invoke_adaptor.cpp / execution_manager.cpp","CallHandler / DoHandle","inline 分支且接收和业务 TID 相同","MEASURED"),
+      "Data System":("DataSystem Client / Data Worker","python3.11 / datasystem_worker","Worker PID / " + str(pids.get("data_worker", "见原始运行记录")),f'{coverage("cold","data_get")} GET',f'{coverage("hot","data_get")} GET',"Worker A/B","Data System","datasystem_object_store.cpp","CreateBuffer / Get","对象 ID 关联客户端探针；Data Worker 逐 RPC 未覆盖","MEASURED"),
     }
     cols="component logical_module process_name pid cold_participation hot_participation caller callee source_file source_symbol runtime_evidence verification_status".split()
     rows=[dict(zip(cols,(name,*v))) for name,v in processes.items()]
@@ -387,7 +390,7 @@ def build(root,summary,data):
                                      overhead_percent=((val-base)/base*100 if val is not None and base else None)))
     output_csv(summary/"probe-overhead.csv",overhead)
     probecounts=inventory(root,summary,data)
-    paths=components(summary,data)
+    paths=components(root,summary,data)
     pre=[r for r in data if r["profile"]=="path"]
     verification={
         "manifest_status":json.loads((root/"manifest.json").read_text())["status"],
@@ -429,9 +432,11 @@ def build(root,summary,data):
 
 
 def write_reports(root,summary,data,metrics,overhead,paths,probes,audit,comparison,svgs):
+    manifest = json.loads((root/"manifest.json").read_text())
+    historical = manifest["run_id"] == "20261201-v22-r1"
     sections=[]
     sections.append(("1. 实验目标及配置",[
-        "沿用 V2.1 的 0.10.0 单节点进程部署与 KVM 主机。A/B 各 400m CPU、256 MB，实例并发度 1，重试 0。串行嵌套调用，A PUT 随机 ASCII 10 KB，B GET、循环累加 1～1000、追加 10 KB 并 PUT 20 KB。B 返回 [ref2]。校验在 T1 后读取原对象和结果对象。",
+        "0.10.0 单节点进程部署。A/B 各 400m CPU、256 MB，实例并发度 1，重试 0。串行嵌套调用，A PUT 随机 ASCII 10 KB，B GET、循环累加 1～1000、追加 10 KB 并 PUT 20 KB。B 返回 [ref2]。校验在 T1 后读取原对象和结果对象。",
         "T0 位于 Worker A 调用 target.invoke() 前。T1：yr.get(completion) 返回，结束计时。Driver 调用 A、A 生成数据及首次 PUT 分列 PRE01～03，均在计时外。",
     ],None))
     sections.append(("2. 官方组件术语及真实调用路径",[
@@ -481,7 +486,7 @@ def write_reports(root,summary,data,metrics,overhead,paths,probes,audit,comparis
     merged_over=[r for r in overhead if r["round_id"]=="all"]
     sections.append(("9. 探针开销对照",[
         "每个诊断组的独立控制均为三轮 10 冷＋100 热。G3、G5 复采时同时重采各自的控制组。轮次以正序、逆序、正序运行，热态比较不同的新作业保留实例。冷态控制与诊断分别创建独立作业。百分比以同轮或合并控制均值为分母，超过 5% 的时延仍作诊断值。",
-        f'合并均值的开销范围为 {min(r["overhead_percent"] for r in merged_over if r["overhead_percent"] is not None):.2f}% 至 {max(r["overhead_percent"] for r in merged_over if r["overhead_percent"] is not None):.2f}%。各组冷热态合并值均低于 5%。部分单轮超过 5%，见 probe-overhead.csv。负差反映两组运行波动。',
+        "合并开销记录在下表，5% 为目标。负差反映两组运行波动。",
         "G1 只用于路径证实，由独立预检样本提供。该组无专门开销对照，且预检时延不进入性能表。",
         "无探针和诊断均沿用现有 SDK 与服务日志级别。探针新增 Python 时间戳写入 mmap，perf 使用环形缓冲并由进程外消费者输出。统计未扣减整体探针开销。",
     ],(["组","状态","控制 n","诊断 n","控制 Mean ms","诊断 Mean ms","相对开销"],
@@ -502,7 +507,7 @@ def write_reports(root,summary,data,metrics,overhead,paths,probes,audit,comparis
     sections.append(("12. 实验局限、未测指标及结论",[
         f'服务日志以 UTC 墙钟记录。每个调用用前后 RAW–REALTIME 五次夹取的最窄读数做内插，记录时间戳量化、夹取宽度和本次换算界限。最大估计界限 {audit["clock_conversion_max_observed_bound_ns"]/1000:.3f} μs。小于换算界限、顺序矛盾或无法唯一关联的混合边界不计。发布版服务 ELF 缺少符号，线程队列和真实套接字收发没有亚组件原生时间戳。',
         "Data Worker 服务端未建立逐对象控制 RPC 的成对收发关联，图中仅绘制完整客户端 API 或已验证的 Data System 客户端操作。ACK 的 B 侧发送边界缺失。Data Worker 引用计数日志按真实 Trace ID/Object ID 独立附录。",
-        "预检数据独立保存。第三轮 Benchmark 首次尝试的进程树检查失败，独立 SDK 日志确认 A/B 进程分离。原记录保留，第三轮整体复采。G5 首次补采的第三轮 perf 退出状态异常，该轮整体复采。G3/G5 初版样本保存在 raw/superseded，只有具备新增边界的复采批次进入最终专项统计。",
+        "预检数据独立保存。第三轮 Benchmark 首次尝试的进程树检查失败，独立 SDK 日志确认 A/B 进程分离。原记录保留，第三轮整体复采。G5 首次补采的第三轮 perf 退出状态异常，该轮整体复采。G3/G5 初版样本保存在 raw/superseded，只有具备新增边界的复采批次进入最终专项统计。" if historical else "失败批次见本次 manifest 与 verification.json。",
         "在独立 Driver 中用实机数据对象执行同一个 B 业务函数，逐行核验 1000 次迭代。循环结果只在 Python 局部变量内用于校验。预热异常在 verification.json 列出。总体时序连线来自不同专项，不相加。",
         "请求与对象原始记录可由 sequence-edges.csv 回溯。现场原始 perf 二进制和 DataSystem 客户端日志留在采样主机，提交包含筛选后的原始时间戳、服务日志证据、统计与图。",
     ],None))

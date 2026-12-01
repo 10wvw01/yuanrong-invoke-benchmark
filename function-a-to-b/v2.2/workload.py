@@ -40,7 +40,7 @@ def options(role, trace, log_dir, diagnostic="", completion_detail=False):
            "PYTHONPATH": os.environ["YR_V2_STARTUP"],
            "YR_V2_STARTUP": os.environ["YR_V2_STARTUP"],
            "PYTHONDONTWRITEBYTECODE": "1",
-           "YR_V2_NATIVE_RUNTIME": os.environ["YR_V2_NATIVE_RUNTIME"]}
+           "YR_V2_NATIVE_RUNTIME": os.environ.get("YR_V22_WORKER_RUNTIME", os.environ["YR_V2_NATIVE_RUNTIME"])}
     if diagnostic:
         env["YR_V2_DIAGNOSTIC"] = diagnostic
         env["PYTHONPATH"] += ":" + str(Path(__file__).resolve().parent)

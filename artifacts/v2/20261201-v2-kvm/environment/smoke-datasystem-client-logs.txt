@@ -1,4 +1,0 @@
-Driver PID 3244937 | log_dir: /home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/datasystem-client-logs, max_log_size: 100, max_log_file_num: 5, log_compress: 0, log_retention_day: 0, log_async: 1, log_async_queue_size: 1024, log_v: 0, log_only_write_info_file: 1
-A PID 3245000 | log_dir: /home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/datasystem-client-logs, max_log_size: 100, max_log_file_num: 5, log_compress: 0, log_retention_day: 0, log_async: 1, log_async_queue_size: 1024, log_v: 0, log_only_write_info_file: 1
-B PID 3245090 | log_dir: /home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2/datasystem-client-logs, max_log_size: 100, max_log_file_num: 5, log_compress: 0, log_retention_day: 0, log_async: 1, log_async_queue_size: 1024, log_v: 0, log_only_write_info_file: 1
-kv_metrics.log appended bytes: 7630

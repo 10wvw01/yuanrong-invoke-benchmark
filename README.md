@@ -4,111 +4,64 @@
 
 本仓库面向自研池化调度预研，研究 openYuanrong 在单节点进程隔离下的无状态函数嵌套调用。研究范围包括冷态创建与调度、热态实例复用与任务分发、跨进程调用和 Object 传递、端到端五阶段时延、低开销插桩，以及自研池化调度的对标口径。仓库包含实验驱动、证据与源码分析。被测系统由上游 openYuanrong 项目维护。
 
-| 版本 | 演进 |
-|---|---|
-| V2 | 建立 A→B 对象读写的三轮冷热态基线，验证进程隔离与五阶段边界。[代码][v2] · [结果][a2] |
-| V2.1 | 细分请求、执行器、对象读写和结果发布，提供全量与精简探针开销参照。[代码][v21] · [结果][a21] |
-| V2.2 | 增加 B 的累加负载，验证冷热路径、分组精简探针，形成当前正式实验基线。[代码][v22] · [结果][run] |
+当前交付状态为**待验收**。各 Gate 的实测结果见 [复现验收记录](REPRODUCE-VERIFICATION.md)。
 
-数据固定于 [实验基线提交][base] `0c9e95575fce80862771196aa5d86d3c29118935`。编写前目标分支 HEAD 与该基线一致，本次新增根 README。manifest 中的 `environment.git_commit` 是采集启动时工作树的 Git HEAD，当时 V2.2 实现尚未提交。归档与最终代码的 G1 挂载口径差异见第7章。
+## 实验报告入口
 
-## 第2章 仓库目录结构及文件职责
+- [冷态 v0.3 HTML](summary/openYuanrong_V2.2_冷态实验报告_v0.3.html)
+- [热态 v0.3 HTML](summary/openYuanrong_V2.2_热态实验报告_v0.3.html)
+- [完整实验报告][report] · [端到端统计][summary] · [五阶段统计][five]
 
-### 2.1 根目录结构
+下载 HTML 文件后直接用浏览器离线打开。两份 v0.3 HTML 与原 [实验基线][base] 的统计关联，报告内原始索引保留。
 
-```text
-yuanrong-invoke-benchmark/
-├── README.md            # 项目、探针与复现导读
-├── artifacts/           # V2 系列运行证据、统计和报告
-├── benchmark.py         # 首阶段串行跨进程 hello 基准
-├── function-a-to-b/     # A→B 对象传递实验及 V2 系列代码
-├── instance-reuse/      # 实例池和 Runtime 复用验证
-├── latency-breakdown/  # 早期热态调用拆解与插桩
-├── raw.csv              # 首阶段 hello 原始样本
-├── report.md            # 首阶段 hello 统计与证据
-└── warmup-benchmark/    # 冷启动、实例复用和预启动对比
-```
+## 仓库目录与文件职责
 
-### 2.2 根目录文件及目录职责
+| 文件或目录 | 主要职责 | 是否为实验运行所需 | 代码入口 |
+|---|---|---|---|
+| `README.md` | 工程导读与正式结果 | 否 | 本页 |
+| `REPRODUCE.md` | 环境、完整运行、离线复核和恢复手册 | 否 | [复现手册](REPRODUCE.md) |
+| `REPRODUCE-VERIFICATION.md` | 本次验收实测证据和差异 | 否 | [验收记录](REPRODUCE-VERIFICATION.md) |
+| `SHA256SUMS` | 正式归档与两份 HTML 的逐文件指纹 | 否 | [校验清单](SHA256SUMS) |
+| `.gitignore` | 忽略虚拟环境、字节码和本地运行产物 | 否 | [配置](.gitignore) |
+| `summary/` | 两份原始冷热态 v0.3 HTML | 否 | [报告目录](summary/) |
+| `artifacts/` | 正式实验数据与证据，唯一基线为 `v2.2/20261201-v22-r1/` | 离线复核 | [正式归档][run] |
+| `function-a-to-b/` | V2.2 实验子工程 | 是 | [实验目录][v22] |
 
-基线 `git ls-tree HEAD` 有 8 项，加入 README 后共 9 项。根目录在基线中没有受 Git 管理的隐藏条目。
+| V2.2 文件或目录 | 主要职责 | 是否为实验运行所需 | 代码入口 |
+|---|---|---|---|
+| `README.md` | 子工程入口与 profile 对照 | 否 | [查看](function-a-to-b/v2.2/README.md) |
+| `requirements.txt` | 锁定 Python 软件包版本 | 环境准备 | [查看](function-a-to-b/v2.2/requirements.txt) |
+| `setup.sh` | 安装和验证软件包，准备进程部署 | 环境准备 | [查看](function-a-to-b/v2.2/setup.sh) |
+| `preflight.sh` | 以 JSON 输出主机、部署与采集权限 | 预检 | [查看](function-a-to-b/v2.2/preflight.sh) |
+| `run_all.sh` | 预检、循环核验、采样、分析与报告 | 完整或 Smoke | [查看](function-a-to-b/v2.2/run_all.sh) |
+| `run.sh` | 编译日志兼容库并启动普通用户 Driver | 采样 | [查看](function-a-to-b/v2.2/run.sh) |
+| `run.py` | 创建作业、采样、收集证据与恢复 | 采样 | [查看](function-a-to-b/v2.2/run.py) |
+| `workload.py` | A/B 对象操作与计时边界 | 采样 | [查看](function-a-to-b/v2.2/workload.py) |
+| `buffer_marks.py` | mmap 二进制时间戳格式及写入 | 诊断 | [查看](function-a-to-b/v2.2/buffer_marks.py) |
+| `completion_marks.py` | 调用结果反序列化时间戳 | 诊断 | [查看](function-a-to-b/v2.2/completion_marks.py) |
+| `common/` | 通用运行配置与日志兼容 | 采样 | [查看](function-a-to-b/v2.2/common/) |
+| `common/config.sh` | 解析虚拟环境与校验 Runtime SHA-256 | 采样 | [查看](function-a-to-b/v2.2/common/config.sh) |
+| `common/official-wheels.txt` | 官方软件下载地址及实机 wheel 指纹 | 环境准备 | [查看](function-a-to-b/v2.2/common/official-wheels.txt) |
+| `common/deployment.py` | 从 session 元数据确定服务 PID 与日志 | 采样 | [查看](function-a-to-b/v2.2/common/deployment.py) |
+| `common/preflight.py` | 平台、端口、指纹与权限检查 | 预检 | [查看](function-a-to-b/v2.2/common/preflight.py) |
+| `common/runtime.py` | 运行环境、进程身份、预热及 JSON | 采样 | [查看](function-a-to-b/v2.2/common/runtime.py) |
+| `common/datasystem_log.cpp` | 绑定已核验 ABI 的日志兼容库 | 采样 | [查看](function-a-to-b/v2.2/common/datasystem_log.cpp) |
+| `common/runtime-startup/sitecustomize.py` | Driver 和 Worker 启动时配置日志库 | 采样 | [查看](function-a-to-b/v2.2/common/runtime-startup/sitecustomize.py) |
+| `probes/` | 原生探针和 ELF 校验 | 诊断 | [查看](function-a-to-b/v2.2/probes/) |
+| `probes/base.json` | 原基础探针定义与取参 | 诊断 | [查看](function-a-to-b/v2.2/probes/base.json) |
+| `probes/extra.json` | 本实验新增边界 | 诊断 | [查看](function-a-to-b/v2.2/probes/extra.json) |
+| `probes/record.sh` | 按组挂载、perf 记录和清除 | 诊断 | [查看](function-a-to-b/v2.2/probes/record.sh) |
+| `probes/symbols.py` | 原生符号、偏移及目录 | 采样 | [查看](function-a-to-b/v2.2/probes/symbols.py) |
+| `analysis/` | 请求关联、统计和报告 | 分析 | [查看](function-a-to-b/v2.2/analysis/) |
+| `analysis/analyze.py` | 读取事件、关联打点并审计样本 | 分析 | [查看](function-a-to-b/v2.2/analysis/analyze.py) |
+| `analysis/report.py` | 综合报告和完整时序图 | 报告 | [查看](function-a-to-b/v2.2/analysis/report.py) |
+| `analysis/state_report.py` | 按状态生成离线独立 HTML | 报告 | [查看](function-a-to-b/v2.2/analysis/state_report.py) |
+| `analysis/baseline/v21.json` | 固定历史探针统计与来源指纹 | 报告 | [查看](function-a-to-b/v2.2/analysis/baseline/v21.json) |
+| `tests/` | 实机业务与离线产物校验 | 验收 | [查看](function-a-to-b/v2.2/tests/) |
+| `tests/verify_loop.py` | 逐行验证业务循环和对象 | 验收 | [查看](function-a-to-b/v2.2/tests/verify_loop.py) |
+| `tests/verify_artifacts.py` | 校验样本、阶段闭合、证据和时序图 | 验收 | [查看](function-a-to-b/v2.2/tests/verify_artifacts.py) |
 
-| 文件/目录 | 类型 | 主要职责与依赖 | 适用实验版本 | V2.2 运行是否需要 | 入口 |
-|---|---|---|---|---|---|
-| [README.md](README.md) | 文档 | 导航代码、实验与统计 | 全仓库 | 阅读入口 | [复现](#85-实验复现方法) |
-| [artifacts/](artifacts/) | 目录 | 保存证据与统计，V2.2 启动临时编译兼容库并写客户端日志，分析读取 V2.1 历史触发数据 | V2 系列 | 采集需可写输出，历史归档供分析 | [V2.2 产物][run] |
-| [benchmark.py](benchmark.py) | 脚本 | 串行调用 hello 诊断包装函数，核验 PID、时钟域和返回值，独占写同目录 CSV | 第一阶段 | 否 | [入口](benchmark.py#L37) |
-| [function-a-to-b/](function-a-to-b/) | 目录 | 从初版到 V2.2 的 A/B Runtime 与 Data System 实验，含 V2 公共兼容层及 V2.1 探针配置 | 初版至 V2.2 | 是 | [启动脚本][runsh] |
-| [instance-reuse/](instance-reuse/) | 目录 | 三轮独立 Driver 串行调用 A、A、B、B、A，关联 Agent/Proxy 日志验证复用 | 历史实例池实验 | 否 | [驱动](instance-reuse/verify_instance_reuse.py) |
-| [latency-breakdown/](latency-breakdown/) | 目录 | 对比 Control 与 Profiling，使用 perf 及 Runtime 钩子拆阶段。V2 的可选原生模式引用这里的脚本 | 早期拆解、V2 | 否 | [驱动](latency-breakdown/benchmark_latency.py) |
-| [raw.csv](raw.csv) | CSV | 根 `benchmark.py` 写出的 1101 条数据与四个时间戳，返回字符串包含换行 | 第一阶段 | 否 | [统计说明](report.md) |
-| [report.md](report.md) | 文档 | hello 边界、热态统计、预热证据与运行方式 | 第一阶段 | 否 | [报告](report.md) |
-| [warmup-benchmark/](warmup-benchmark/) | 目录 | E01～E05 对比冷启动、实例复用、热采样及预启动资格 | 历史预热实验 | 否 | [驱动](warmup-benchmark/benchmark_warmup.py) |
-
-### 2.3 核心目录展开
-
-| 目录 | 下一级内容 |
-|---|---|
-| [function-a-to-b/](function-a-to-b/) | 初版 [驱动](function-a-to-b/benchmark.py)、[config/](function-a-to-b/config/) 的 InvokeOptions、[evidence/](function-a-to-b/evidence/)、[热样本](function-a-to-b/results.csv)、[冷态与预热样本](function-a-to-b/warmup.csv) 和 [报告](function-a-to-b/report.md)。[V2][v2] 有驱动、负载、分析与 Runtime 启动兼容层。[V2.1][v21] 有驱动、负载、缓冲、关联、[探针](function-a-to-b/v2.1/probes/)、[分析](function-a-to-b/v2.1/analysis/)、[测试](function-a-to-b/v2.1/tests/) 和 [文档](function-a-to-b/v2.1/docs/)。 |
-| [instance-reuse/](instance-reuse/) | 驱动、结果 CSV、[evidence/](instance-reuse/evidence/)、报告与实例池源码分析。 |
-| [latency-breakdown/](latency-breakdown/) | 驱动、结果 CSV、[instrumentation/](latency-breakdown/instrumentation/) 的 perf 脚本与 sitecustomize、[evidence/](latency-breakdown/evidence/)、报告和关键路径源码分析。 |
-| [warmup-benchmark/](warmup-benchmark/) | 驱动、结果 CSV、[evidence/](warmup-benchmark/evidence/)、报告及 Runtime 预启动源码分析。 |
-| [artifacts/](artifacts/) | [v2/](artifacts/v2/)、[v2.1/](artifacts/v2.1/) 和 [v2.2/](artifacts/v2.2/) 分版本维护归档及忽略规则。[V2.2 .gitignore](artifacts/v2.2/.gitignore) 排除本机 perf 文件、解码日志、mmap 与中间运行目录。 |
-
-| V2.2 文件 | 职责 |
-|---|---|
-| [README.md](function-a-to-b/v2.2/README.md) | 子工程入口与 profile 速查。 |
-| [workload.py][work] | 定义 A/B 资源、输入输出协议、时间戳、进程身份和数据检查。 |
-| [run.py][runner] | 编排作业、冷启动、预热和热采样，协调 perf、共享缓冲、身份检查及日志归档。 |
-| [run.sh][runsh] | 检查架构和 Runtime ELF 哈希，编译 V2 日志兼容库，再启动 Driver。 |
-| [buffer_marks.py][buffer] | mmap 映射与 `<12Q` 定长记录结构。 |
-| [completion_marks.py][completion] | 为 A 的 completion GET 装配 G5 反序列化时间戳。 |
-| [probes/record.sh][record] | 加载原生配置，注册 tracefs 事件，perf 采集并清理。 |
-| [probes/extra.json][extra] | V2.2 的 8 个新增原生位置。 |
-| [probes/symbols.py][symbols] | `nm -nC` 提取 ELF 符号，按偏移定位前置符号，导出相对位置与取参配置。 |
-| [analysis/analyze.py][analyze] | 按 ID 和时窗关联事件，换算墙钟，拆分时延并计算统计量。 |
-| [analysis/report.py][render] | 生成统计表、Markdown、Mermaid、SVG 和离线 HTML。 |
-| [tests/verify_artifacts.py][verify] | 离线检查样本、闭合、图边覆盖和 HTML。 |
-| [tests/verify_loop.py][loop] | 在 Driver 中对真实 Data System 执行 B 同一业务函数，验证累计 1000 次及对象内容。 |
-
-### 2.4 历史版本依赖
-
-[run.sh][runsh] 编译 [V2 datasystem_log.cpp](function-a-to-b/v2/datasystem_log.cpp)，并通过 [V2 sitecustomize.py](function-a-to-b/v2/runtime-startup/sitecustomize.py) 配置 Data System 客户端日志。[run.py][runner] 动态导入 [V2 run.py](function-a-to-b/v2/run.py)，复用 `environment`、`stable`、`start_ticks`、`process_env`、`now`、`dump`。加载 V2 模块还会对已导入的当前 `workload` 注册 Cloudpickle 按值序列化。V2.2 自己实现作业、采集和子进程枚举。
-
-[record.sh][record] 和 [symbols.py][symbols] 合并 [V2.1 spec.json][spec] 与 [extra.json][extra]。[report.py][render] 读取 [V2.1 归档][a21] 的原生与 Python 事件，计算历史触发数量。V2.1 的运行脚本与旧钩子仅用于历史实验。
-
-### 2.5 文件协作关系
-
-```mermaid
-flowchart TD
-  SH["function-a-to-b/v2.2/run.sh"] --> R["function-a-to-b/v2.2/run.py"]
-  SH --> S["function-a-to-b/v2/datasystem_log.cpp"]
-  SH --> SC["function-a-to-b/v2/runtime-startup/sitecustomize.py"]
-  V["function-a-to-b/v2/run.py"] --> R
-  R --> W["function-a-to-b/v2.2/workload.py"]
-  W --> M["function-a-to-b/v2.2/buffer_marks.py"]
-  W --> C["function-a-to-b/v2.2/completion_marks.py"]
-  M --> R
-  R --> U["function-a-to-b/v2.2/probes/record.sh"]
-  R --> N["function-a-to-b/v2.2/probes/symbols.py"]
-  N --> NC["environment/native-symbols.json"]
-  NC --> H
-  P["function-a-to-b/v2.1/probes/spec.json"] --> U
-  E["function-a-to-b/v2.2/probes/extra.json"] --> U
-  U -->|perf record| B["perf.data"]
-  B -->|perf script| R
-  R --> F["verified-samples.jsonl、perf-decoded.log"]
-  R --> L["job-*/function_proxy.log、function_agent.log、function_master.log"]
-  F --> A["function-a-to-b/v2.2/analysis/analyze.py"]
-  L --> A
-  A --> H["function-a-to-b/v2.2/analysis/report.py"]
-  H --> O["summary/summary.csv、cold-sequence.mmd、hot-sequence.mmd、report.html"]
-  O --> T["function-a-to-b/v2.2/tests/verify_artifacts.py"]
-  R --> Q["function-a-to-b/v2.2/tests/verify_loop.py"]
-  Q --> W
-```
-
-## 第3章 实验环境及配置
+## 实验环境及配置
 
 | 项目 | 基线配置 |
 |---|---|
@@ -124,7 +77,9 @@ flowchart TD
 
 400m/256 MB 为函数调度资源配置。CPU/内存的主机记录描述 KVM 来宾机可用资源。Worker 为函数实例进程，Runtime 为进程内执行环境。 [manifest][manifest] · [实机进程][host] · [调用配置][work]
 
-## 第4章 实验设计
+交付测试使用同一类 Linux x86_64 主机、独立 worktree 与新 Python 虚拟环境。已验证的复用部署和全新系统状态见 [验收记录](REPRODUCE-VERIFICATION.md)。兼容主机须满足 [复现手册](REPRODUCE.md) 的 CPU 架构、权限与精确 ELF 指纹条件。
+
+## 实验设计
 
 ### 4.1 A/B 业务逻辑
 
@@ -169,7 +124,7 @@ flowchart TD
   class T0,P1,P2,P3,P4,T1 mark
 ```
 
-## 第5章 openYuanrong 完整调用路径
+## openYuanrong 完整调用路径
 
 ### 5.1 组件术语
 
@@ -246,7 +201,7 @@ flowchart TD
 
 [逐边计时、测量状态与证据][edges]
 
-## 第6章 时延测量模型
+## 时延测量模型
 
 ### 6.1 核心打点
 
@@ -282,7 +237,7 @@ flowchart TD
 
 探针开销采用独立 Control 对照。跨批次的正式 Benchmark 与 Diagnostic 均值差仅作描述。
 
-## 第7章 探针设计
+## 探针设计
 
 ### 7.1 设计原则
 
@@ -345,7 +300,7 @@ P1 在入口用 `%si` 提取请求 ID，P2 在指令处用 `%bx`，两者使用 
 
 ### 7.6 开销验证
 
-V2.1 历史全量热态相对开销为 **24.06%**，挂载 46 个原生探针，热态平均触发 71.01 次/调用。V2.2 的 G2/G4 使用 `control`，最终补采的 G3/G5 各有独立 Control。控制组只保留端到端边界。 [V2.1 开销](artifacts/v2.1/20261201-v21-r1/summary/probe-overhead.csv) · [V2.2 开销][overhead]
+V2.1 历史全量热态相对开销为 **24.06%**，挂载 46 个原生探针，热态平均触发 71.01 次/调用。V2.2 的 G2/G4 使用 `control`，最终补采的 G3/G5 各有独立 Control。控制组只保留端到端边界。 [V2.1 开销](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/artifacts/v2.1/20261201-v21-r1/summary/probe-overhead.csv) · [V2.2 开销][overhead]
 
 ```text
 Overhead = (Diagnostic Mean - Control Mean) / Control Mean × 100%
@@ -386,52 +341,52 @@ G2～G5 的冷热合并开销均低于 5%，部分单轮超过 5%，最高为 G3
 
 | 名称 | 类型 | 阶段 | ELF 符号、偏移及位置 | 测量或校验目的 | 分组 | 正式耗时用途 | 代码 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `p1` | uprobe | M01/M02 | `TaskSubmitter::SubmitFunction` · `0x8335e0` · 入口 | 阶段端点 | G1/G2/G3/G4/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L2) |
-| `p2` | uprobe | M02/M03 | `TaskSubmitter::SendInvokeReq` · `0x834216` · 指令 +0x256 | 阶段端点 | G1/G2/G3/G4/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L7) |
-| `d1` | uprobe | M03 | `FSIntfImpl::Write` · `0x5a9060` · 入口 | D03/D04 发送回退点 | G1/G3 | 是，包含回退边界 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L12) |
-| `grpcwrite` | uprobe | M03 | `FSIntfGrpcClientReaderWriter::GrpcWrite` · `0x5e1fa0` · 入口 | D03/D04 优先回退点 | G1/G3 | 是，包含回退边界 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L16) |
-| `grpcbatch` | uprobe | M03 | `FSIntfGrpcClientReaderWriter::GrpcBatchWrite` · `0x5e1c20` · 入口 | 历史 gRPC 批量写分支 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L20) |
-| `d2` | uprobe | M03 | `InvokeAdaptor::CallHandler` · `0x7fb2f0` · 入口 | D06/D07，B Call Handler 入口 | G1/G3 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L24) |
-| `d3` | uprobe | M03 | `InvokeAdaptor::CallHandler 内层 lambda` · `0x7f9440` · 入口 | 核对 B 执行回调路径 | G1/G3 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L28) |
-| `d4` | uprobe | M03 | `__pyx_f_2yr_9fnruntime_function_execute_callback` · `0x4b7f60` · 入口 | 核对进入 Cython 回调 | G1/G3 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L32) |
-| `gil` | uprobe | M03 | `__pyx_f_2yr_9fnruntime_function_execute_callback` · `0x4b80e1` · 指令 +0x181 | 历史 GIL 获取后边界 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L36) |
-| `general` | uprobe | M03 | `GeneralExecutionManager::Handle` · `0x7ad100` · 入口 | D07/D08，通用执行管理入口 | G1/G3 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L40) |
-| `executor` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x788fe0` · 入口 | 读取并发数与自定义执行器标志 | G1/G3 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L44) |
-| `inline` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x78921f` · 指令 +0x23f | 验证直接执行分支 | G1/G3 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L49) |
-| `queued` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x789024` · 指令 +0x44 | 核对执行器排队分支 | G1/G3 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L53) |
-| `custom` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x78925d` · 指令 +0x27d | 核对自定义执行器分支 | G1/G3 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L57) |
-| `r2` | uprobe | M05 | `FSClient::ReturnCallResult` · `0x590540` · 入口 | R03，B 提交结果通知 | G1/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L61) |
-| `r3` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x839850` · 入口 | R05/R06，A 收到成功通知，按请求 ID 关联 | G1/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L65) |
-| `small` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x839d17` · 指令 +0x4c7 | 核对内联小对象结果分支 | G1/G5 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L70) |
-| `scale` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83999a` · 指令 +0x14a | 历史 ScaleDown 调用点 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L75) |
-| `scale_end` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83999c` · 指令 +0x14c | 历史 ScaleDown 调用后 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L79) |
-| `remove` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x8399d2` · 指令 +0x182 | 历史 RemoveRequest 前 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L83) |
-| `remove_end` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x8399d7` · 指令 +0x187 | 历史 RemoveRequest 后 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L87) |
-| `ds_incre` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83a5bc` · 指令 +0xd6c | 历史 Data System 增加引用前 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L91) |
-| `ready` | uprobe | M05 | `WaitingObjectManager::SetReady` · `0x917760` · 入口 | R06/R07，completion 就绪 | G1/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L95) |
-| `notify` | uprobe | M05 | `WaitingEntity::Notify` · `0x915ff0` · 入口 | 校验 Object ID 对应的等待通知 | G1/G5 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L100) |
-| `r4` | uprobe | M05 | `WaitingEntity::Notify` · `0x916220` · 指令 +0x230 | 历史通知内部后续位置 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L105) |
-| `wait` | uprobe | M05 | `WaitingObjectManager::WaitUntilReady` · `0x919270` · 入口 | 校验等待入口 | G1/G5 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L109) |
-| `block` | uprobe | M05 | `WaitingEntity::Wait` · `0x915c50` · 入口 | A_WAIT，实际阻塞入口 | G1/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L113) |
-| `wait_end` | uretprobe | M05 | `WaitingObjectManager::WaitUntilReady` · `0x919270` · 返回 | A_WAIT，等待返回 | G1/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L117) |
-| `wait_before_end` | uretprobe | M05 | `Libruntime::WaitBeforeGet` · `0x85d020` · 返回 | R07，取回前等待结束 | G1/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L121) |
-| `get` | uprobe | M05 | `Libruntime::GetDataObjects` · `0x862170` · 入口 | completion GET 的身份锚点 | G1/G5 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L125) |
-| `dsget` | uprobe | M04/M05 | `datasystem::ObjectClient::Get` · `0xa7a990` · 入口 | GET 入口及业务/结果 Object ID | G1/G4/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L130) |
-| `dsput` | uprobe | M04/M05 | `datasystem::ObjectClient::Create` · `0xa7a3a0` · 入口 | 业务 PUT 与 completion PUT 的对象锚点 | G1/G4/G5 | 路径、分支或关联证据 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L135) |
-| `latch` | uprobe | M04 | `datasystem::Buffer::WLatch` · `0xa71340` · 入口 | 历史写锁入口 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L140) |
-| `copy` | uprobe | M04 | `__pyx_f_2yr_9fnruntime_write2buffer` · `0x4b4504` · 指令 +0x414 | 历史填充调用前 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L144) |
-| `u3` | uprobe | M04 | `__pyx_f_2yr_9fnruntime_write2buffer` · `0x4b4506` · 指令 +0x416 | 填充后，PUT02/PUT03 共用边界 | G1/G4 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L148) |
-| `seal` | uprobe | M04/M05 | `datasystem::Buffer::Seal` · `0xa70c90` · 入口 | 历史对象封存入口 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L152) |
-| `unlatch` | uprobe | M04 | `datasystem::Buffer::UnWLatch` · `0xa72740` · 入口 | 历史解锁入口 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L156) |
-| `ds_incre_end` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83a5c1` · 指令 +0xd71 | 历史 Data System 增加引用后 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L160) |
-| `gref` | uprobe | M04/M05 | `datasystem::ObjectClient::GIncreaseRef` · `0xa7a510` · 入口 | 历史全局引用增加入口 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L164) |
-| `get_end` | uretprobe | M05 | `Libruntime::GetDataObjects` · `0x862170` · 返回 | GET 返回，R09_INCLUSIVE 与解码前边界 | G1/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L169) |
-| `dsget_end` | uretprobe | M04/M05 | `datasystem::ObjectClient::Get` · `0xa7a990` · 返回 | DS_GET / R08 返回 | G1/G4/G5 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L173) |
-| `u2` | uretprobe | M04/M05 | `datasystem::ObjectClient::Create` · `0xa7a3a0` · 返回 | 历史 Create 返回 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L177) |
-| `latch_end` | uretprobe | M04 | `datasystem::Buffer::WLatch` · `0xa71340` · 返回 | 历史写锁返回 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L181) |
-| `seal_end` | uretprobe | M04/M05 | `datasystem::Buffer::Seal` · `0xa70c90` · 返回 | 历史对象封存返回 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L185) |
-| `u4` | uretprobe | M04 | `datasystem::Buffer::UnWLatch` · `0xa72740` · 返回 | 历史解锁返回 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L189) |
-| `gref_end` | uretprobe | M04/M05 | `datasystem::ObjectClient::GIncreaseRef` · `0xa7a510` · 返回 | 历史全局引用增加返回 | G1 | 否，仅预检 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L193) |
+| `p1` | uprobe | M01/M02 | `TaskSubmitter::SubmitFunction` · `0x8335e0` · 入口 | 阶段端点 | G1/G2/G3/G4/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L2) |
+| `p2` | uprobe | M02/M03 | `TaskSubmitter::SendInvokeReq` · `0x834216` · 指令 +0x256 | 阶段端点 | G1/G2/G3/G4/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L7) |
+| `d1` | uprobe | M03 | `FSIntfImpl::Write` · `0x5a9060` · 入口 | D03/D04 发送回退点 | G1/G3 | 是，包含回退边界 | [配置](function-a-to-b/v2.2/probes/base.json#L12) |
+| `grpcwrite` | uprobe | M03 | `FSIntfGrpcClientReaderWriter::GrpcWrite` · `0x5e1fa0` · 入口 | D03/D04 优先回退点 | G1/G3 | 是，包含回退边界 | [配置](function-a-to-b/v2.2/probes/base.json#L16) |
+| `grpcbatch` | uprobe | M03 | `FSIntfGrpcClientReaderWriter::GrpcBatchWrite` · `0x5e1c20` · 入口 | 历史 gRPC 批量写分支 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L20) |
+| `d2` | uprobe | M03 | `InvokeAdaptor::CallHandler` · `0x7fb2f0` · 入口 | D06/D07，B Call Handler 入口 | G1/G3 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L24) |
+| `d3` | uprobe | M03 | `InvokeAdaptor::CallHandler 内层 lambda` · `0x7f9440` · 入口 | 核对 B 执行回调路径 | G1/G3 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L28) |
+| `d4` | uprobe | M03 | `__pyx_f_2yr_9fnruntime_function_execute_callback` · `0x4b7f60` · 入口 | 核对进入 Cython 回调 | G1/G3 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L32) |
+| `gil` | uprobe | M03 | `__pyx_f_2yr_9fnruntime_function_execute_callback` · `0x4b80e1` · 指令 +0x181 | 历史 GIL 获取后边界 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L36) |
+| `general` | uprobe | M03 | `GeneralExecutionManager::Handle` · `0x7ad100` · 入口 | D07/D08，通用执行管理入口 | G1/G3 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L40) |
+| `executor` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x788fe0` · 入口 | 读取并发数与自定义执行器标志 | G1/G3 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L44) |
+| `inline` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x78921f` · 指令 +0x23f | 验证直接执行分支 | G1/G3 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L49) |
+| `queued` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x789024` · 指令 +0x44 | 核对执行器排队分支 | G1/G3 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L53) |
+| `custom` | uprobe | M03 | `ExecutionManager::DoHandle` · `0x78925d` · 指令 +0x27d | 核对自定义执行器分支 | G1/G3 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L57) |
+| `r2` | uprobe | M05 | `FSClient::ReturnCallResult` · `0x590540` · 入口 | R03，B 提交结果通知 | G1/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L61) |
+| `r3` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x839850` · 入口 | R05/R06，A 收到成功通知，按请求 ID 关联 | G1/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L65) |
+| `small` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x839d17` · 指令 +0x4c7 | 核对内联小对象结果分支 | G1/G5 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L70) |
+| `scale` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83999a` · 指令 +0x14a | 历史 ScaleDown 调用点 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L75) |
+| `scale_end` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83999c` · 指令 +0x14c | 历史 ScaleDown 调用后 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L79) |
+| `remove` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x8399d2` · 指令 +0x182 | 历史 RemoveRequest 前 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L83) |
+| `remove_end` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x8399d7` · 指令 +0x187 | 历史 RemoveRequest 后 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L87) |
+| `ds_incre` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83a5bc` · 指令 +0xd6c | 历史 Data System 增加引用前 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L91) |
+| `ready` | uprobe | M05 | `WaitingObjectManager::SetReady` · `0x917760` · 入口 | R06/R07，completion 就绪 | G1/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L95) |
+| `notify` | uprobe | M05 | `WaitingEntity::Notify` · `0x915ff0` · 入口 | 校验 Object ID 对应的等待通知 | G1/G5 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L100) |
+| `r4` | uprobe | M05 | `WaitingEntity::Notify` · `0x916220` · 指令 +0x230 | 历史通知内部后续位置 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L105) |
+| `wait` | uprobe | M05 | `WaitingObjectManager::WaitUntilReady` · `0x919270` · 入口 | 校验等待入口 | G1/G5 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L109) |
+| `block` | uprobe | M05 | `WaitingEntity::Wait` · `0x915c50` · 入口 | A_WAIT，实际阻塞入口 | G1/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L113) |
+| `wait_end` | uretprobe | M05 | `WaitingObjectManager::WaitUntilReady` · `0x919270` · 返回 | A_WAIT，等待返回 | G1/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L117) |
+| `wait_before_end` | uretprobe | M05 | `Libruntime::WaitBeforeGet` · `0x85d020` · 返回 | R07，取回前等待结束 | G1/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L121) |
+| `get` | uprobe | M05 | `Libruntime::GetDataObjects` · `0x862170` · 入口 | completion GET 的身份锚点 | G1/G5 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L125) |
+| `dsget` | uprobe | M04/M05 | `datasystem::ObjectClient::Get` · `0xa7a990` · 入口 | GET 入口及业务/结果 Object ID | G1/G4/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L130) |
+| `dsput` | uprobe | M04/M05 | `datasystem::ObjectClient::Create` · `0xa7a3a0` · 入口 | 业务 PUT 与 completion PUT 的对象锚点 | G1/G4/G5 | 路径、分支或关联证据 | [配置](function-a-to-b/v2.2/probes/base.json#L135) |
+| `latch` | uprobe | M04 | `datasystem::Buffer::WLatch` · `0xa71340` · 入口 | 历史写锁入口 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L140) |
+| `copy` | uprobe | M04 | `__pyx_f_2yr_9fnruntime_write2buffer` · `0x4b4504` · 指令 +0x414 | 历史填充调用前 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L144) |
+| `u3` | uprobe | M04 | `__pyx_f_2yr_9fnruntime_write2buffer` · `0x4b4506` · 指令 +0x416 | 填充后，PUT02/PUT03 共用边界 | G1/G4 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L148) |
+| `seal` | uprobe | M04/M05 | `datasystem::Buffer::Seal` · `0xa70c90` · 入口 | 历史对象封存入口 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L152) |
+| `unlatch` | uprobe | M04 | `datasystem::Buffer::UnWLatch` · `0xa72740` · 入口 | 历史解锁入口 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L156) |
+| `ds_incre_end` | uprobe | M05 | `TaskSubmitter::HandleSuccessInvokeNotify` · `0x83a5c1` · 指令 +0xd71 | 历史 Data System 增加引用后 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L160) |
+| `gref` | uprobe | M04/M05 | `datasystem::ObjectClient::GIncreaseRef` · `0xa7a510` · 入口 | 历史全局引用增加入口 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L164) |
+| `get_end` | uretprobe | M05 | `Libruntime::GetDataObjects` · `0x862170` · 返回 | GET 返回，R09_INCLUSIVE 与解码前边界 | G1/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L169) |
+| `dsget_end` | uretprobe | M04/M05 | `datasystem::ObjectClient::Get` · `0xa7a990` · 返回 | DS_GET / R08 返回 | G1/G4/G5 | 是 | [配置](function-a-to-b/v2.2/probes/base.json#L173) |
+| `u2` | uretprobe | M04/M05 | `datasystem::ObjectClient::Create` · `0xa7a3a0` · 返回 | 历史 Create 返回 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L177) |
+| `latch_end` | uretprobe | M04 | `datasystem::Buffer::WLatch` · `0xa71340` · 返回 | 历史写锁返回 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L181) |
+| `seal_end` | uretprobe | M04/M05 | `datasystem::Buffer::Seal` · `0xa70c90` · 返回 | 历史对象封存返回 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L185) |
+| `u4` | uretprobe | M04 | `datasystem::Buffer::UnWLatch` · `0xa72740` · 返回 | 历史解锁返回 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L189) |
+| `gref_end` | uretprobe | M04/M05 | `datasystem::ObjectClient::GIncreaseRef` · `0xa7a510` · 返回 | 历史全局引用增加返回 | G1 | 否，仅预检 | [配置](function-a-to-b/v2.2/probes/base.json#L193) |
 | `create_async` | uprobe | M02 | `FSClient::CreateAsync` · `0x58fd70` · 入口 | S01/S02 及 Create 总区间端点 | G1/G3 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/probes/extra.json#L2) |
 | `create_ready` | uprobe | M02 | `NormalInsManager::HandleSuccessCreateNotify` · `0x81abf0` · 入口 | S08_READY 与选择 B 的边界 | G1/G3 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/probes/extra.json#L6) |
 | `runtime_init` | uprobe | M02 | `LibruntimeManager::Init` · `0x87fa90` · 入口 | S07 原生初始化开始 | G1/G3 | 是 | [配置](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/probes/extra.json#L10) |
@@ -495,7 +450,7 @@ G2～G5 的冷热合并开销均低于 5%，部分单轮超过 5%，最高为 G3
 | `init_result` | 日志 | M02 冷态 | Create Init Call 结果 | `@initcall`，S08/S08_READY | G1 路径，G3/G5 相关区间 | [匹配式](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/analysis/analyze.py#L195) |
 | `create_done` | 日志 | M02 冷态 | Proxy Create 通知相关记录 | `is create request`，S08_NOTIFY，基线缺独立时延 | G1 路径，G3/G5 相关区间 | [匹配式](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/analysis/analyze.py#L196) |
 
-历史 Python `r1` 是 [V2.1 FunctionHandler 返回后钩子](function-a-to-b/v2.1/marks.py)，V2.2 已撤销独立计时。当前 R01 为 P4 至 completion 分配入口。A 额外记录 `CLOCK_BOOTTIME` 的 `before_boot_ns` 比对进程启动 tick，Driver 另存时钟校准锚点。两者不计为上述 22 个 Python RAW 导出字段。
+历史 Python `r1` 是 [V2.1 FunctionHandler 返回后钩子](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/marks.py)，V2.2 已撤销独立计时。当前 R01 为 P4 至 completion 分配入口。A 额外记录 `CLOCK_BOOTTIME` 的 `before_boot_ns` 比对进程启动 tick，Driver 另存时钟校准锚点。两者不计为上述 22 个 Python RAW 导出字段。
 
 </details>
 
@@ -510,7 +465,7 @@ G2～G5 的冷热合并开销均低于 5%，部分单轮超过 5%，最高为 G3
 | P3/P4 与 mmap 写入 | [function-a-to-b/v2.2/workload.py](function-a-to-b/v2.2/workload.py) | [89–102](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/workload.py#L89-L102) |
 | A 业务与 T0/T1 | [function-a-to-b/v2.2/workload.py](function-a-to-b/v2.2/workload.py) | [115–140](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/workload.py#L115-L140) |
 | mmap 记录布局 | [function-a-to-b/v2.2/buffer_marks.py](function-a-to-b/v2.2/buffer_marks.py) | [5–15](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/buffer_marks.py#L5-L15) |
-| P1/P2 原生配置 | [function-a-to-b/v2.1/probes/spec.json](function-a-to-b/v2.1/probes/spec.json) | [2–11](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.1/probes/spec.json#L2-L11) |
+| P1/P2 原生配置 | [function-a-to-b/v2.2/probes/base.json](function-a-to-b/v2.2/probes/base.json) | [2–11](function-a-to-b/v2.2/probes/base.json#L2-L11) |
 | V2.2 新增配置 | [function-a-to-b/v2.2/probes/extra.json](function-a-to-b/v2.2/probes/extra.json) | [2–34](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/probes/extra.json#L2-L34) |
 | 原生分组、注册及 perf | [function-a-to-b/v2.2/probes/record.sh](function-a-to-b/v2.2/probes/record.sh) | [7–27](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/probes/record.sh#L7-L27) |
 | 日志时钟换算 | [function-a-to-b/v2.2/analysis/analyze.py](function-a-to-b/v2.2/analysis/analyze.py) | [84–102](https://github.com/10wvw01/yuanrong-invoke-benchmark/blob/0c9e95575fce80862771196aa5d86d3c29118935/function-a-to-b/v2.2/analysis/analyze.py#L84-L102) |
@@ -654,7 +609,7 @@ spec=json.load(open(sys.argv[1]))
 spec.update(json.load(open(sys.argv[3])))
 for name,(mode,offset,*args) in spec.items():
     if sys.argv[2]=="path" or name in profiles[sys.argv[2]].split():
-        print(mode,"point_"+name,hex(offset),*args)' "$(dirname "$0")/../../v2.1/probes/spec.json" "$profile" "$(dirname "$0")/extra.json")
+        print(mode,"point_"+name,hex(offset),*args)' "$(dirname "$0")/base.json" "$profile" "$(dirname "$0")/extra.json")
 perf record --clockid CLOCK_MONOTONIC_RAW -m 128 -D -1 --control="fifo:$directory/control,$directory/ack" \
     -a "${args[@]}" -o "$directory/perf.data"
 ```
@@ -764,70 +719,22 @@ def finish():
 
 </details>
 
-## 第8章 实验执行及采样策略
+## 快速复现
 
-### 8.1 采样规模
-
-| 实验 | CLI profile | 每轮冷态 | 每轮热态 | 轮次 |
-|---|---|---:|---:|---:|
-| 正式基线 | `benchmark` | 10 | 1000 | 3 |
-| 路径预检 | `path` | 10 | 10 | 1 |
-| 五阶段诊断 | `basic` | 10 | 100 | 3 |
-| 函数系统专项 | `function-system` | 10 | 100 | 3 |
-| 数据系统专项 | `data-system` | 10 | 100 | 3 |
-| 调用结果专项 | `completion` | 10 | 100 | 3 |
-| 开销对照 | `control` | 10 | 100 | 3 |
-
-### 8.2 规模依据
-
-3000 个热态基线用于覆盖偶发波动和观察长尾。每个诊断组独立采集 300 个热态正式样本，兼顾平均耗时估计、瓶颈定位和事件与日志处理成本。3000∶300 是本实验的工程选择。单次开销由启用的探针和采集链路决定。研究内部阶段 P99 时应考虑扩大该阶段诊断样本。
-
-### 8.3 冷态与热态运行
-
-每轮前 9 个作业各自创建并回收 A/B。第 10 个保留实例预热与热采样，随后回收。驱动按 PID、Instance ID、Runtime ID、启动 tick 与 SDK 日志核验身份。预热至少 20 次、最多 50 次，最后连续两组各 5 次的中位数差须 ≤ 第一组中位数的 5%，且最近 10 次均落在其总体中位数的 0.5～2 倍。50 次仍不满足则记录未达标并继续采集。分析排除预热样本。 [稳定性实现](function-a-to-b/v2/run.py#L72-L77) · [作业驱动][runner]
-
-### 8.4 统计与数据验证
-
-Mean 为算术平均，Min/Max 为极值，StdDev 为样本标准差。百分位按 `h=(n-1)p` 对相邻排序值线性插值。每项单列有效样本量，缺失值留空。冷态正式样本仅 30 条，P99 仅描述归档样本。
-
-每次验证 ref1、ref2、completion 的 ID 独立，输入 10240 字节、输出 20480 字节。输出前半与输入一致、后半全为 B、原对象保持不变。驱动核验独立作业与同轮复用，离线校验检查有效样本量、身份、阶段闭合和文档产物。 [统计实现][analyze] · [产物验收][verify]
-
-### 8.5 实验复现方法
-
-**环境。** Linux x86-64，同构建的 Python 3.11/openYuanrong 0.10.0，Bash、`g++`、`nm`、`readelf`、`dscli` 及 `systemd-detect-virt`。专项需具备 tracefs 的 `sudo -n` 权限，以及支持 RAW 时钟和 FIFO 控制的 perf。Driver 以普通用户运行。默认解释器为仓库上一级 `.venv/bin/python`，也可设 `YR_V2_PYTHON` 指定符合脚本所用布局的解释器。
-
-**服务。** 准备单节点主机进程部署，使用 `../.venv/bin/yr health` 和 `../.venv/bin/yr status` 检查 Agent、Proxy、Function Master 与 Data Worker，并确认 `/tmp/yr_sessions/latest/logs` 下服务及 SDK 日志可读。驱动连接既有部署。下列 PID 为基线取值，复现时替换为当前进程。 [官方部署指南][deployment] · [实机进程][host]
-
-**采集、生成报告与校验。** 从仓库根目录执行。输出取新路径。一个完整运行如下，`path` 只在第一轮运行，Control 共用。独立运行时只选所需 profiles，例如 `--profiles benchmark`、`--profiles path --rounds 1`、`--profiles function-system control`、`--profiles data-system control` 或 `--profiles completion control`。基线又分别补采 G3/G5 并归档各自 Control，步骤见 [FDR][fdr]。
+以下命令复用由同一用户启动的单节点进程部署。默认部署记录为 `/tmp/yr_sessions/latest`。指定其他部署时设定 `YR_V22_SESSION`，详情见 [复现手册](REPRODUCE.md)。
 
 ```bash
-v=function-a-to-b/v2.2
-out="artifacts/v2.2/repro-$(date -u +%Y%m%dT%H%M%SZ)"
-pids=(--agent-pid 2991349 --proxy-pid 2991254 --master-pid 2990401 --data-worker-pid 2990894)
-
-"$v/run.sh" "${pids[@]}" --profiles path benchmark basic control function-system data-system completion \
-  --rounds 3 --output "$out"
-"$v/run.sh" --verify-loop "$out/environment/loop-verification.json"
-python3 "$v/analysis/analyze.py" "$out"
-python3 "$v/tests/verify_artifacts.py" "$out"
+git clone -b v2.2-release --single-branch --depth 1 https://github.com/10wvw01/yuanrong-invoke-benchmark.git
+cd yuanrong-invoke-benchmark
+bash function-a-to-b/v2.2/setup.sh
+bash function-a-to-b/v2.2/preflight.sh
+bash function-a-to-b/v2.2/run_all.sh --smoke
+bash function-a-to-b/v2.2/run_all.sh
 ```
 
-独立采集预检时，正式命令省略 `path`，分析加 `--preflight <预检目录>`，每份预检只传一次。相同环境下的未完成运行可用原参数加 `--resume`，跳过已完成轮次，保留失败尝试并重采未完成轮次。`--smoke` 只跑每轮 1 冷、2 热，产物验收脚本要求正式规模。
+## 核心实验结果
 
-**仅复算归档。** 下面使用已发布的 `native-window.jsonl`，无需 live 集群。分析会重写派生事件与结果，先拷贝到临时目录。
-
-```bash
-v=function-a-to-b/v2.2
-scratch=$(mktemp -d)
-cp -a artifacts/v2.2/20261201-v22-r1 "$scratch/"
-out="$scratch/20261201-v22-r1"
-python3 "$v/analysis/analyze.py" "$out" --published-only
-python3 "$v/tests/verify_artifacts.py" "$out"
-```
-
-[启动与兼容层][runsh] · [CLI 与恢复][runner] · [分析与报告][analyze] · [验收][verify]
-
-## 第9章 核心实验结果
+下表均来自末次正式实验归档，交付验证新数据另见 [验收记录](REPRODUCE-VERIFICATION.md)。
 
 ### 9.1 端到端性能
 
@@ -870,11 +777,11 @@ python3 "$v/tests/verify_artifacts.py" "$out"
 
 三个指标统一从 T0 开始，终点分别为 P3、B 的业务 PUT 返回和 T1。对标自研调度应使用相同起止边界，纯入队耗时的口径更窄。 [对标统计][pool]
 
-### 9.5 实验局限
+## 已知限制
 
 Proxy、Agent 发布版 ELF 缺少符号，部分组件时延来自既有服务日志观测区间，墙钟换算存在误差界限。Actor 独立排队、Call ACK 实际发送至接收、Data Worker 逐控制消息及 `S08_NOTIFY` 均缺少有效独立测量。图表保留未测状态。 [路径核验][verification] · [逐边证据][edges] · [冷态启动][coldbreak] · [完整报告][report]
 
-## 第10章 实验产物及相关文档
+## 实验产物及数据溯源
 
 ### 10.1 归档结构
 
@@ -927,16 +834,11 @@ artifacts/v2.2/20261201-v22-r1/
 
 ### 10.3 相关文档
 
-- [V2 代码][v2] · [V2 结果][a2] · [V2.1 代码][v21] · [V2.1 结果][a21] · [V2.2 代码][v22] · [V2.2 结果][run]
 - [探针清单][inventory] · [源码分析][path] · [FDR 执行记录][fdr] · [中文离线 HTML][html]
 - [冷态图][coldhtml] · [热态图][hothtml] · [官方词汇表][glossary] · [无状态函数指南][stateless] · [固定实验基线][base]
 
 [base]: https://github.com/10wvw01/yuanrong-invoke-benchmark/commit/0c9e95575fce80862771196aa5d86d3c29118935
-[v2]: function-a-to-b/v2/
-[v21]: function-a-to-b/v2.1/
 [v22]: function-a-to-b/v2.2/
-[a2]: artifacts/v2/20261201-v2-kvm/
-[a21]: artifacts/v2.1/20261201-v21-r1/
 [run]: artifacts/v2.2/20261201-v22-r1/
 [runsh]: function-a-to-b/v2.2/run.sh
 [runner]: function-a-to-b/v2.2/run.py
@@ -950,7 +852,7 @@ artifacts/v2.2/20261201-v22-r1/
 [render]: function-a-to-b/v2.2/analysis/report.py
 [verify]: function-a-to-b/v2.2/tests/verify_artifacts.py
 [loop]: function-a-to-b/v2.2/tests/verify_loop.py
-[spec]: function-a-to-b/v2.1/probes/spec.json
+[spec]: function-a-to-b/v2.2/probes/base.json
 [manifest]: artifacts/v2.2/20261201-v22-r1/manifest.json
 [host]: artifacts/v2.2/20261201-v22-r1/environment/host.txt
 [native]: artifacts/v2.2/20261201-v22-r1/environment/native-symbols.json

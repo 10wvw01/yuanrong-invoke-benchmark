@@ -1,2 +1,0 @@
-round_id,sample_id,mode,trace_b,input_id,output_id,completion_id,a0_ns,a1_ns,a_tid,input_bytes,output_bytes,t0_ns,t1_ns,duration_ns,validated,before_boot_ns,trace_a
-2,0,setup,job-ffe0f149-v21-0000-setup-b,af1a4c02cc0b1927f07b,7f7e03bc9e48a5f08032,8d4b3b43e55a375d0000,0,0,0,10240,20480,15994267324880458,15994267582978731,258098273,True,15994155700610220,job-ffe0f149-v21-0000-setup-a

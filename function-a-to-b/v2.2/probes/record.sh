@@ -22,6 +22,6 @@ spec=json.load(open(sys.argv[1]))
 spec.update(json.load(open(sys.argv[3])))
 for name,(mode,offset,*args) in spec.items():
     if sys.argv[2]=="path" or name in profiles[sys.argv[2]].split():
-        print(mode,"point_"+name,hex(offset),*args)' "$(dirname "$0")/../../v2.1/probes/spec.json" "$profile" "$(dirname "$0")/extra.json")
+        print(mode,"point_"+name,hex(offset),*args)' "$(dirname "$0")/base.json" "$profile" "$(dirname "$0")/extra.json")
 perf record --clockid CLOCK_MONOTONIC_RAW -m 128 -D -1 --control="fifo:$directory/control,$directory/ack" \
     -a "${args[@]}" -o "$directory/perf.data"

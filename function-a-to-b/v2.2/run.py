@@ -16,14 +16,20 @@ import sys
 import time
 import traceback
 
+import cloudpickle
+
 from buffer_marks import B_FIELDS, RECORD
 import workload as w
+from common import runtime as helpers
+from common.deployment import deployment
+
+cloudpickle.register_pickle_by_value(w)
+
+NO_PROBES = {"benchmark", "control", "function-control", "completion-control"}
+BRANCHES = {"path": "path-verification", "benchmark": "benchmark",
+            **{p: "probe-overhead/" + p for p in NO_PROBES - {"benchmark"}}}
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("v2_runner", HERE.parent / "v2/run.py")
-legacy = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(legacy)
-LOGS = Path("/tmp/yr_sessions/latest/logs")
 EVENT = re.compile(r"\s*(\d+)/(\d+)\s+(\d+)\.(\d+):\s*yr22_\d+:point_(\w+):\s*(.*)")
 CALL = re.compile(r"\]\s*(\d+),[^\n]*?\](job-[^,]+),(runtime-[^\]]+)\]func name: function_([ab]),[^\n]*?request id: (\S+), trace id: (\S+)")
 
@@ -35,7 +41,7 @@ def append(path, value):
 
 @contextmanager
 def capture(folder, profile):
-    if profile in ("benchmark", "control"):
+    if profile in NO_PROBES:
         yield
         return
     for name in ("control", "ack"):
@@ -45,7 +51,7 @@ def capture(folder, profile):
     try:
         with (folder / "perf-record.log").open("w") as stream:
             process = subprocess.Popen(
-                ["sudo", "-n", str(HERE / "probes/record.sh"), os.environ["YR_V2_NATIVE_RUNTIME"],
+                ["sudo", "-n", str(HERE / "probes/record.sh"), os.environ["YR_V22_WORKER_RUNTIME"],
                  str(folder), "all", f"yr22_{os.getpid()}", profile],
                 stdout=stream, stderr=subprocess.STDOUT)
             try:
@@ -56,6 +62,10 @@ def capture(folder, profile):
             finally:
                 os.write(control, b"stop\n")
                 w.require(process.wait(timeout=20) == 0, "perf 退出失败")
+                registered = subprocess.check_output(
+                    ["sudo", "-n", "cat", "/sys/kernel/tracing/uprobe_events"], text=True)
+                w.require(not re.search(rf"(?m)^\S+:yr22_{os.getpid()}/", registered),
+                          "本次 perf 捕获后存在残留探针")
     finally:
         os.close(control)
         os.close(ack)
@@ -111,16 +121,16 @@ def children(parent):
 
 
 def identify(pid, role):
-    env = {key: legacy.process_env(pid, key) for key in ("INSTANCE_ID", "YR_RUNTIME_ID", "YR_V2_ROLE")}
+    env = {key: helpers.process_env(pid, key) for key in ("INSTANCE_ID", "YR_RUNTIME_ID", "YR_V2_ROLE")}
     w.require(env["YR_V2_ROLE"] == role and all(env.values()), "Runtime 角色或 ID 不符")
-    binary = os.environ["YR_V2_NATIVE_RUNTIME"]
+    binary = os.environ["YR_V22_WORKER_RUNTIME"]
     mappings = [line for line in Path(f"/proc/{pid}/maps").read_text().splitlines() if line.endswith(binary)]
     w.require(mappings and any(" r-xp " in line for line in mappings), "Runtime ELF 映射不符")
     namespaces = {key: os.readlink(f"/proc/{pid}/ns/{key}") for key in ("pid","time","uts")}
     w.require(all(value == os.readlink(f"/proc/self/ns/{key}") for key,value in namespaces.items()),
               "Runtime 命名空间不一致")
     return dict(pid=pid, instance_id=env["INSTANCE_ID"], runtime_id=env["YR_RUNTIME_ID"],
-                process_start_ticks=legacy.start_ticks(pid), namespace=namespaces, mappings=mappings)
+                process_start_ticks=helpers.start_ticks(pid), namespace=namespaces, mappings=mappings)
 
 
 def job(args, folder, profile, round_id, index, hot_count, seen):
@@ -128,7 +138,7 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
     job_dir = folder / f"job-{index:02d}"
     job_dir.mkdir()
     mapping = job_dir / "marks.bin"
-    diagnostic = profile not in ("benchmark", "control")
+    diagnostic = profile not in NO_PROBES
     rows = []
     info = dict(round_id=round_id, cold_sample=index, preexisting_agent_children=sorted(old), status="failed")
     client = None
@@ -198,9 +208,9 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
                     warm = []
                     for i in range(1, 51):
                         warm.append(call("warmup", i))
-                        if i >= 20 and legacy.stable(warm):
+                        if i >= 20 and helpers.stable(warm):
                             break
-                    info.update(warmup_count=len(warm), warmup_stable=legacy.stable(warm))
+                    info.update(warmup_count=len(warm), warmup_stable=helpers.stable(warm))
                     for i in range(1, hot_count+1):
                         call("hot", i)
                 w.require(children(args.agent_pid)-old == {a_pid,b_pid}, "实例集合改变")
@@ -221,13 +231,13 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
                 info["remaining"] = sorted(children(args.agent_pid)-old)
             info["counts"] = {state: sum(row["state"] == state for row in rows) for state in ("cold","warmup","hot")}
         finally:
-            legacy.dump(job_dir / "identity.json", info)
+            helpers.dump(job_dir / "identity.json", info)
 
     w.require(not info["remaining"], "作业结束后 Runtime 未退出")
     calls = defaultdict(list)
     job_id = client.job_id
     with (job_dir/"sdk-calls.log").open("w") as output:
-        for path in LOGS.glob(f"{job_id}-runtime-*.log"):
+        for path in args.service_logs.glob(f"{job_id}-runtime-*.log"):
             for line in path.open(errors="replace"):
                 match = CALL.search(line)
                 if match:
@@ -245,7 +255,7 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
         runtime_keys = {info["B"][key] for key in ("runtime_id","instance_id")}
         for source in ("function_proxy","function_agent","function_master"):
             with (job_dir / f"{source}.log").open("w") as output:
-                for path in (LOGS / "function_system").glob(f"*-{source}.log"):
+                for path in (args.service_logs / "function_system").glob(f"*-{source}.log"):
                     for line in path.open(errors="replace"):
                         if not any(key in line for key in runtime_keys) and not any(
                                 field in request_keys for field in line.partition(f",{source}]")[2].split("|", 3)[:3]):
@@ -254,7 +264,7 @@ def job(args, folder, profile, round_id, index, hot_count, seen):
                             continue
                         print(line.rstrip(), file=output)
     info["status"] = "verified"
-    legacy.dump(job_dir / "identity.json", info)
+    helpers.dump(job_dir / "identity.json", info)
     for row in rows:
         row.update(A=info["A"]["pid"], B=info["B"]["pid"])
         append(folder / "verified-samples.jsonl", row)
@@ -273,20 +283,35 @@ def main():
         return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--agent-pid", type=int, default=2991349)
-    parser.add_argument("--proxy-pid", type=int, default=2991254)
-    parser.add_argument("--master-pid", type=int, default=2990401)
-    parser.add_argument("--data-worker-pid", type=int, default=2990894)
-    parser.add_argument("--profiles", nargs="+", choices=("path","benchmark","control","basic","function-system","data-system","completion"), required=True)
+    parser.add_argument("--agent-pid", type=int)
+    parser.add_argument("--proxy-pid", type=int)
+    parser.add_argument("--master-pid", type=int)
+    parser.add_argument("--data-worker-pid", type=int)
+    parser.add_argument("--profiles", nargs="+", choices=("path","benchmark","control","basic","function-system","data-system","completion","function-control","completion-control"), required=True)
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--session", type=Path, default=os.environ.get("YR_V22_SESSION", "/tmp/yr_sessions/latest"))
     args = parser.parse_args()
+    pids, args.service_logs = deployment(args.session, vars(args))
+    worker_runtime = Path(f"/proc/{pids['agent']}/exe").resolve().parents[2] / Path(
+        os.environ["YR_V2_NATIVE_RUNTIME"]).name
+    with worker_runtime.open("rb") as stream:
+        w.require(hashlib.file_digest(stream, "sha256").hexdigest() ==
+                  "520438c67a65b9cb1e6fe5732e9b12880a16ff59b332da06d8a144565cdea64a",
+                  "Worker Runtime SHA-256 与正式实验不匹配")
+    os.environ["YR_V22_WORKER_RUNTIME"] = str(worker_runtime)
+    for role, pid in pids.items():
+        setattr(args, role + "_pid", pid)
     root = args.output.resolve()
-    root.mkdir(parents=True,exist_ok=args.resume)
-    metadata = legacy.environment()
+    protected = HERE.parents[1] / "artifacts/v2.2/20261201-v22-r1"
+    if root == protected or protected in root.parents:
+        parser.error("禁止覆盖历史正式实验数据")
+    metadata = helpers.environment(w.yr, w.RESOURCES, w.LOG_ENV)
     metadata["native_binaries"] = {}
-    for name, path in {"fnruntime": os.environ["YR_V2_NATIVE_RUNTIME"],
+    metadata["service_pids"] = pids
+    metadata["service_logs"] = str(args.service_logs)
+    for name, path in {"fnruntime": os.environ["YR_V22_WORKER_RUNTIME"],
                        "agent": f"/proc/{args.agent_pid}/exe",
                        "proxy": f"/proc/{args.proxy_pid}/exe",
                        "master": f"/proc/{args.master_pid}/exe",
@@ -298,17 +323,19 @@ def main():
         metadata["native_binaries"][name] = dict(path=str(path), sha256=digest,
                   build_id=next((line.split()[-1] for line in notes.splitlines() if "Build ID:" in line),None))
     manifest = dict(run_id=root.name, environment=metadata, clock_domain="CLOCK_MONOTONIC_RAW",
-                    status="incomplete", completed=[], started=legacy.now(), argv=sys.argv)
+                    status="incomplete", smoke=args.smoke, completed=[], started=helpers.now(), argv=sys.argv)
     seen = set()
+    root.mkdir(parents=True,exist_ok=args.resume)
     if args.resume:
         previous = json.loads((root/"manifest.json").read_text())
+        w.require(previous.get("smoke") == args.smoke, "恢复前采样模式已变化")
         w.require(metadata["native_binaries"]==previous["environment"]["native_binaries"],
                   "恢复前运行环境二进制已变化")
         manifest["started"] = previous["started"]
         manifest["completed"] = previous["completed"]
         manifest["attempts"] = previous.get("attempts",[]) + [{k:previous.get(k) for k in ("argv","ended","error")}]
         for item in manifest["completed"]:
-            branch = {"path":"path-verification", "benchmark":"benchmark", "control":"probe-overhead/control"}.get(
+            branch = BRANCHES.get(
                         item["profile"],"diagnostic/"+item["profile"])
             folder = root / branch / f"round-{item['round_id']}"
             for path in folder.glob("job-*/identity.json"):
@@ -324,13 +351,13 @@ def main():
         symbols_spec = importlib.util.spec_from_file_location("probe_symbols", HERE/"probes/symbols.py")
         symbols = importlib.util.module_from_spec(symbols_spec)
         symbols_spec.loader.exec_module(symbols)
-        legacy.dump(environment/"native-symbols.json", symbols.catalog(os.environ["YR_V2_NATIVE_RUNTIME"]))
+        helpers.dump(environment/"native-symbols.json", symbols.catalog(os.environ["YR_V22_WORKER_RUNTIME"]))
         for number in range(1,args.rounds+1):
             order = args.profiles if number % 2 else list(reversed(args.profiles))
             for profile in order:
                 if profile=="path" and number!=1:
                     continue
-                branch = {"path":"path-verification", "benchmark":"benchmark", "control":"probe-overhead/control"}.get(profile,"diagnostic/"+profile)
+                branch = BRANCHES.get(profile,"diagnostic/"+profile)
                 folder = root / branch / f"round-{number}"
                 if any(x["profile"]==profile and x["round_id"]==number for x in manifest["completed"]):
                     continue
@@ -341,23 +368,23 @@ def main():
                 folder.mkdir(parents=True)
                 hot = {"path":10,"benchmark":1000}.get(profile,100)
                 cold = 1 if args.smoke else 10
-                print(f"{legacy.now()} {profile} round={number}", flush=True)
+                print(f"{helpers.now()} {profile} round={number}", flush=True)
                 with capture(folder, profile):
                     for index in range(1,cold+1):
                         job(args,folder,profile,number,index,
                             (2 if args.smoke else hot) if index==cold else 0,seen)
-                if profile not in ("benchmark", "control"):
+                if profile not in NO_PROBES:
                     _, count = decode(folder)
-                    legacy.dump(folder/"capture.json",dict(physical_probes=count, lost_events=0))
+                    helpers.dump(folder/"capture.json",dict(physical_probes=count, lost_events=0))
                 manifest["completed"].append(dict(profile=profile,round_id=number,cold=cold,hot=2 if args.smoke else hot))
-                legacy.dump(root/"manifest.json",manifest)
+                helpers.dump(root/"manifest.json",manifest)
         manifest["status"]="capture-complete"
     except Exception:
         manifest["error"]=traceback.format_exc()
         raise
     finally:
-        manifest["ended"]=legacy.now()
-        legacy.dump(root/"manifest.json",manifest)
+        manifest["ended"]=helpers.now()
+        helpers.dump(root/"manifest.json",manifest)
 
 
 if __name__ == "__main__":

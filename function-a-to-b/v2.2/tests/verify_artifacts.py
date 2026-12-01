@@ -12,18 +12,19 @@ STAGES = [f"M{i:02}" for i in range(1,6)]
 
 def main(root):
     summary = root/"summary"
+    smoke = json.loads((root/"manifest.json").read_text()).get("smoke", False)
     result = json.loads((summary/"verification.json").read_text())
-    assert result["benchmark_counts"] == {"cold":30,"hot":3000}
+    assert result["benchmark_counts"] == ({"cold":1,"hot":2} if smoke else {"cold":30,"hot":3000})
     assert result["manifest_status"] == "capture-complete"
     assert not result["unstable_warmup"]
     assert json.loads((root/"environment/loop-verification.json").read_text())["iterations"]==1000
     for state in ("cold","hot"):
         counts = result["path_counts"][state]
         for key in ("samples","proxy","inline","native_same_tid","completion_put","completion_get","blocked"):
-            assert counts[key]==10, (state,key,counts)
+            assert counts[key]==((1 if state=="cold" else 2) if smoke else 10), (state,key,counts)
         for group in ("G2","G3","G4","G5"):
             count = result["diagnostic_counts"][group][state]
-            assert count["attempted"]==count["closed"]==(30 if state=="cold" else 300)
+            assert count["attempted"]==count["closed"]==((1 if state=="cold" else 2) if smoke else (30 if state=="cold" else 300))
     counts = Counter()
     with (summary/"audited-samples.jsonl").open() as stream:
         for line in stream:
@@ -36,7 +37,7 @@ def main(root):
                 assert elapsed["Total"]==sum(elapsed[s] for s in STAGES)
                 assert min(elapsed[s] for s in STAGES)>=0
                 assert elapsed["B05"]+sum(elapsed[f"B{i:02}"] for i in range(1,5))==elapsed["M04"]
-    assert all(counts["benchmark",i,"cold"]==10 and counts["benchmark",i,"hot"]==1000 for i in (1,2,3))
+    assert smoke or all(counts["benchmark",i,"cold"]==10 and counts["benchmark",i,"hot"]==1000 for i in (1,2,3))
 
     with (summary/"sequence-edges.csv").open() as stream:
         edges=list(csv.DictReader(stream))
