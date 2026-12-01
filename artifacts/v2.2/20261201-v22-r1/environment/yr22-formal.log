@@ -1,0 +1,23 @@
+2026-12-01T07:17:40.419394+00:00 benchmark round=1
+2026-12-01T07:18:17.086745+00:00 basic round=1
+2026-12-01T07:18:32.195275+00:00 control round=1
+2026-12-01T07:18:45.030992+00:00 function-system round=1
+2026-12-01T07:19:00.392874+00:00 data-system round=1
+2026-12-01T07:19:15.590096+00:00 completion round=1
+2026-12-01T07:19:31.045590+00:00 completion round=2
+2026-12-01T07:19:46.448458+00:00 data-system round=2
+2026-12-01T07:20:01.697741+00:00 function-system round=2
+2026-12-01T07:20:18.526821+00:00 control round=2
+2026-12-01T07:20:32.046391+00:00 basic round=2
+2026-12-01T07:20:47.116521+00:00 benchmark round=2
+2026-12-01T07:21:23.109527+00:00 benchmark round=3
+Traceback (most recent call last):
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/run.py", line 302, in <module>
+    main()
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/run.py", line 285, in main
+    job(args,folder,profile,number,index,
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/run.py", line 172, in job
+    w.require(len(new) == 1, "冷态调用没有产生唯一新 B Runtime")
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/workload.py", line 29, in require
+    raise RuntimeError(message)
+RuntimeError: 冷态调用没有产生唯一新 B Runtime

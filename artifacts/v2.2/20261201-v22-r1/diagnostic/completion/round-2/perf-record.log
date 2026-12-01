@@ -1,0 +1,4 @@
+Events disabled
+Events enabled
+[ perf record: Woken up 6 times to write data ]
+[ perf record: Captured and wrote 1.797 MB /home/ubuntu/codes/openyuanrong/benchmark-repo/artifacts/v2.2/20261201-v22-completion-detail-r2/diagnostic/completion/round-2/perf.data (8360 samples) ]

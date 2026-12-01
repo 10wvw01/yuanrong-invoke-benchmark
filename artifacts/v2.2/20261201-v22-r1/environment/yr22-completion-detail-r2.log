@@ -1,0 +1,17 @@
+2026-12-01T07:28:39.366871+00:00 completion round=1
+2026-12-01T07:28:55.054683+00:00 control round=1
+2026-12-01T07:29:05.243794+00:00 control round=2
+2026-12-01T07:29:14.860571+00:00 completion round=2
+2026-12-01T07:29:29.322743+00:00 completion round=3
+Traceback (most recent call last):
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/run.py", line 346, in <module>
+    main()
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/run.py", line 327, in main
+    with capture(folder, profile):
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/run.py", line 58, in capture
+    w.require(process.wait(timeout=20) == 0, "perf 退出失败")
+  File "/home/ubuntu/codes/openyuanrong/benchmark-repo/function-a-to-b/v2.2/workload.py", line 29, in require
+    raise RuntimeError(message)
+RuntimeError: perf 退出失败

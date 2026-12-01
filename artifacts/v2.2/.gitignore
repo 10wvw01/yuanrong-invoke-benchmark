@@ -1,0 +1,11 @@
+/datasystem-client-logs/
+/.datasystem-build.*
+/20261201-v22-smoke/
+/20261201-v22-smoke2/
+/20261201-v22-preflight/
+/20261201-v22-completion-detail/
+/20261201-v22-completion-detail-r2/
+/20261201-v22-function-detail/
+**/perf.data
+**/perf-decoded.log
+**/marks.bin

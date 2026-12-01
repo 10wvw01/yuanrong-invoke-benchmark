@@ -1,0 +1,43 @@
+{
+  "function-a-to-b/v2": {
+    ".md": 1,
+    ".cpp": 1,
+    ".py": 4,
+    ".sh": 1
+  },
+  "function-a-to-b/v2.1": {
+    ".md": 3,
+    ".py": 6,
+    ".sh": 2,
+    ".json": 1
+  },
+  "artifacts/v2/20261201-v2-kvm": {
+    "": 1,
+    ".csv": 59,
+    "csv_records": 3624,
+    ".log": 168,
+    ".json": 91,
+    ".out": 82,
+    ".data": 11,
+    ".jsonl": 11,
+    "jsonl_records": 222,
+    ".txt": 4,
+    ".local": 1,
+    ".png": 1,
+    ".md": 1
+  },
+  "artifacts/v2.1/20261201-v21-r1": {
+    ".txt": 12,
+    ".json": 9,
+    ".csv": 45,
+    "csv_records": 1703,
+    ".log": 30,
+    ".data": 6,
+    ".bin": 6,
+    ".jsonl": 12,
+    "jsonl_records": 32794,
+    ".local": 5,
+    ".png": 5,
+    ".md": 1
+  }
+}
