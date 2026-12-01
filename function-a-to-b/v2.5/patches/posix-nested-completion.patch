@@ -1,0 +1,73 @@
+--- a/api/go/posixsdk/posixhandler.go
++++ b/api/go/posixsdk/posixhandler.go
+@@ -55,7 +55,10 @@
+ 	HealthCheckHandler healthCheckHandlerType
+ }
+ 
++type callWithRefsHandlerType = func([]api.Arg) ([]byte, []string, error)
++
+ type posixHandlers struct {
++	CallWithRefsHandler callWithRefsHandlerType
+ 	sync.Once
+ 	InitHandler        initHandlerType
+ 	CallHandler        callHandlerType
+@@ -130,6 +133,9 @@
+ 		posixHandler.InitHandler, ok = symbol.(initHandlerType)
+ 	case callHandler:
+ 		posixHandler.CallHandler, ok = symbol.(callHandlerType)
++		if !ok {
++			posixHandler.CallWithRefsHandler, ok = symbol.(callWithRefsHandlerType)
++		}
+ 	case checkpointHandler:
+ 		posixHandler.CheckPointHandler, ok = symbol.(checkpointHandlerType)
+ 	case recoverHandler:
+@@ -229,12 +235,24 @@
+ 	funcMeta api.FunctionMeta, invokeType config.InvokeType, args []api.Arg, returnobjs []config.DataObject,
+ ) error {
+ 	var ret []byte
++	var nested []string
+ 	var err error
+ 	switch invokeType {
+ 	case config.CreateInstance, config.CreateInstanceStateless:
+ 		ret, err = h.InitHandler(args, h.libruntimeAPI)
+ 	case config.InvokeInstance, config.InvokeInstanceStateless:
+-		ret, err = h.CallHandler(args)
++		if h.CallWithRefsHandler == nil {
++			ret, err = h.CallHandler(args)
++		} else {
++			ret, nested, err = h.CallWithRefsHandler(args)
++			defer func() {
++				if len(nested) != 0 {
++					if _, releaseErr := h.libruntimeAPI.GDecreaseRef(nested); releaseErr != nil {
++						log.GetLogger().Errorf("failed to release handler references: %v", releaseErr)
++					}
++				}
++			}()
++		}
+ 	default:
+ 		err = fmt.Errorf("no such invokeType %d", invokeType)
+ 	}
+@@ -248,6 +266,23 @@
+ 	if len(returnobjs) > 0 {
+ 		do = &returnobjs[0]
+ 	} else {
++		return nil
++	}
++	if len(nested) != 0 {
++		if do.ID == "returnByMsg" {
++			return fmt.Errorf("nested references require a completion object")
++		}
++		// The CGO allocation/seal path always uses native memory and drops nesting.
++		if _, err = h.libruntimeAPI.GIncreaseRef([]string{do.ID}); err != nil {
++			return err
++		}
++		if err = h.libruntimeAPI.Put(do.ID, ret, api.PutParam{}, nested...); err != nil {
++			_, releaseErr := h.libruntimeAPI.GDecreaseRef([]string{do.ID})
++			if releaseErr != nil {
++				log.GetLogger().Errorf("failed to release completion %s: %v", do.ID, releaseErr)
++			}
++			return err
++		}
+ 		return nil
+ 	}
+ 	if do.ID == "returnByMsg" {
