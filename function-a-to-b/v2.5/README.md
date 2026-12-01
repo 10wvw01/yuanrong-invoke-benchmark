@@ -48,15 +48,15 @@ mkdir "$work/formal"
 
 创建正式结果目录后再运行 `--formal`，原始输出目录本身须为新路径。此处 `"$work/formal"` 是结果根目录。场景组按 V2.3 正序、逆序、正序运行，单组失败时保留诊断目录并从该组首个冷态作业复采。正式路径包含 24 个组轮次。G0 每轮 10 冷、1000 热，其余各 10 冷、100 热。预热独立记录。
 
-离线汇总从仓库根目录运行。根据核验结果选择超过 5% 的组做独立开销复核，已发布结果的复核组为 G3。
+离线汇总从仓库根目录运行。根据核验结果选择超过 5% 的组做独立开销复核，最新结果的复核组为 G4、G5。
 
 ```bash
 project=function-a-to-b/v2.5
-run=artifacts/v2.5/20261201-v25-r1
+run=artifacts/v2.5/20261201-v25-r2
 python3 "$project/analysis/summarize.py" "$run/raw" "$run/summary"
 python3 "$project/analysis/report.py" "$run"
 ```
 
-如从新实验生成最终两份 v0.6，先固定真实采集代码与结果 Commit，再给 `analysis/report.py` 同时传递 `--code` 和 `--result`。统计使用逐样本闭合及 Type 7 百分位。G3/G4/G5 采用 Go 可核实的专项边界，单组件传输、原生对象服务内部 RPC 等未测区间见时序及 FDR。
+如从新实验生成最终两份 v0.6，先固定真实采集代码与结果 Commit，再给 `analysis/report.py` 同时传递 `--code` 和 `--result`。V2.3 基线 CSV 和 CSS 由 Git 固定提交提供，浅克隆需先获取基线历史。统计使用逐样本闭合及 Type 7 百分位。G3/G4/G5 采用 Go 可核实的专项边界，单组件传输、原生对象服务内部 RPC 等未测区间见时序及 FDR。
 
-[正式结果](../../artifacts/v2.5/20261201-v25-r1/) · [冷态 v0.6](../../summary/openYuanrong_V2.5_冷态实验报告_v0.6.html) · [热态 v0.6](../../summary/openYuanrong_V2.5_热态实验报告_v0.6.html) · [实机 PoC](../../artifacts/v2.5/20261201-v25-poc/)
+[正式结果](../../artifacts/v2.5/20261201-v25-r2/) · [冷态 v0.6](../../summary/openYuanrong_V2.5_冷态实验报告_v0.6.html) · [热态 v0.6](../../summary/openYuanrong_V2.5_热态实验报告_v0.6.html) · [实机 PoC](../../artifacts/v2.5/20261201-v25-poc/)

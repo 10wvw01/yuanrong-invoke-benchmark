@@ -1,0 +1,47 @@
+{
+  "chromium": "159.0.8154.6",
+  "reports": {
+    "冷态": [
+      {
+        "documentWidth": 1440,
+        "viewportWidth": 1440,
+        "diagramWidth": 1248,
+        "diagramScrollWidth": 1328,
+        "sections": 6,
+        "title": "openYuanrong V2.5 冷态实验报告 v0.6",
+        "printBytes": 556015,
+        "screenshotBytes": 728627
+      },
+      {
+        "documentWidth": 390,
+        "viewportWidth": 390,
+        "diagramWidth": 338,
+        "diagramScrollWidth": 1328,
+        "sections": 6,
+        "title": "openYuanrong V2.5 冷态实验报告 v0.6",
+        "screenshotBytes": 585227
+      }
+    ],
+    "热态": [
+      {
+        "documentWidth": 1440,
+        "viewportWidth": 1440,
+        "diagramWidth": 1248,
+        "diagramScrollWidth": 1328,
+        "sections": 6,
+        "title": "openYuanrong V2.5 热态实验报告 v0.6",
+        "printBytes": 535266,
+        "screenshotBytes": 675200
+      },
+      {
+        "documentWidth": 390,
+        "viewportWidth": 390,
+        "diagramWidth": 338,
+        "diagramScrollWidth": 1328,
+        "sections": 6,
+        "title": "openYuanrong V2.5 热态实验报告 v0.6",
+        "screenshotBytes": 550146
+      }
+    ]
+  }
+}

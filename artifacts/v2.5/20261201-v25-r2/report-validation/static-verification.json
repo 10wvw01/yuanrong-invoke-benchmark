@@ -1,0 +1,16 @@
+{
+  "cold": {
+    "css_matches": true,
+    "section_anchors": 6,
+    "chart_bars": 26,
+    "verified_svg_edges": 26,
+    "fixed_git_links": 13
+  },
+  "hot": {
+    "css_matches": true,
+    "section_anchors": 6,
+    "chart_bars": 23,
+    "verified_svg_edges": 21,
+    "fixed_git_links": 13
+  }
+}
