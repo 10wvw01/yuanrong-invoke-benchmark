@@ -290,10 +290,6 @@ def render(run, state, stats, code, result, reports, version, sequence=None, seq
     overhead = [r for r in read_csv(root / "probe-overhead.csv")
                 if r["round_id"] == "all" and r["cold_or_hot"] == state]
     rechecks = read_csv(root / "probe-overhead-recheck.csv") if (root / "probe-overhead-recheck.csv").exists() else []
-    comp = {r["metric"]: r for r in read_csv(root / "language-comparison.csv")
-            if r["state"] == state and r["group"] == "G2"}
-    uninstrumented = next(r for r in read_csv(root / "language-comparison.csv")
-                          if r["state"] == state and r["group"] == "G0")
     stats_for = lambda group, metric: stats[state, group, metric]
     bench = stats_for("G0", "Total")
     basic = stats_for("G2", "Total")
@@ -337,11 +333,11 @@ def render(run, state, stats, code, result, reports, version, sequence=None, seq
         f'<p class="caption">{sequence_caption}</p>'
         f'<div class="diagram">{(sequence_dir / (state+"-sequence.svg")).read_text().strip()}</div>'
     )
-    stage_rows = [(f"{m} · {METRICS[m]}", [
-        ("V2.3", float(comp[m]["v23_mean_ms"])), ("V2.5", float(comp[m]["v25_mean_ms"]))])
-        for m in STAGE_ITEMS]
+    stage_rows = [(f"{metric} · {METRICS[metric]}",
+                   [("V2.5", float(stats_for("G2", metric)["mean_ms"]))])
+                  for metric in STAGE_ITEMS]
     body["charts"] = bars(state, f"{label}五阶段 Mean 耗时", stage_rows,
-                          max(value for _, versions in stage_rows for _, value in versions))
+                          max(float(stats_for("G2", metric)["mean_ms"]) for metric in STAGE_ITEMS))
     for stage, (group, metrics) in STAGE_ITEMS.items():
         ranked = sorted(
             [(metric, float(stats_for(group, metric)["mean_ms"])) for metric in metrics
@@ -356,31 +352,20 @@ def render(run, state, stats, code, result, reports, version, sequence=None, seq
     body["charts"] += ('<p class="caption">每阶段从该专项的非重复、可独立排序区间按 Mean 降序选择。'
                        "含阻塞等待的全量 Get 和量化的进程启动估计与其他条目重叠，单列于专项表。"
                        "跨专项 Mean 不用于重建端到端。</p>")
-    old_g0 = next(r for r in baseline_csv("summary.csv") if
-                  r["round_id"] == "all" and r["cold_or_hot"] == state and r["probe_group"] == "G0"
-                  and r["metric"] == "Total")
     stage_detail = (
-        f'冷启动的 M02 从 {float(comp["M02"]["v23_mean_ms"]):.6f} ms 到 '
-        f'{float(comp["M02"]["v25_mean_ms"]):.6f} ms，M03 从 '
-        f'{float(comp["M03"]["v23_mean_ms"]):.6f} ms 到 {float(comp["M03"]["v25_mean_ms"]):.6f} ms。'
-        f'M04 增加至 {float(comp["M04"]["v25_mean_ms"]):.6f} ms，G4 的冷态 Go GET 10KB 均值 '
+        f'G2 冷态 M02 和 M03 的均值分别为 {float(stats_for("G2", "M02")["mean_ms"]):.6f} ms '
+        f'和 {float(stats_for("G2", "M03")["mean_ms"]):.6f} ms。G4 的冷态 Go GET 10KB 均值为 '
         f'{float(stats_for("G4", "B_GET")["mean_ms"]):.6f} ms。全部冷态 B 均记录了对象客户端首次初始化，'
         "各次初始化的独立耗时未测。"
         if state == "cold" else
-        f'G2 M05 从 {float(comp["M05"]["v23_mean_ms"]):.6f} ms 增至 '
-        f'{float(comp["M05"]["v25_mean_ms"]):.6f} ms。G4 的热态循环均值 '
-        f'{float(stats_for("G4", "B_LOOP")["mean_ms"]):.6f} ms。'
+        f'G2 热态 M05 均值为 {float(stats_for("G2", "M05")["mean_ms"]):.6f} ms。'
+        f'G4 的热态循环均值为 {float(stats_for("G4", "B_LOOP")["mean_ms"]):.6f} ms。'
     )
     body["summary"] = (
         '<p class="conclusion">'
-        f'无探针 Mean 从 {float(uninstrumented["v23_mean_ms"]):.6f} ms '
-        f'变为 {float(uninstrumented["v25_mean_ms"]):.6f} ms（{float(uninstrumented["change_percent"]):+.2f}%）。'
-        f'G2 Mean 变化 {float(comp["Total"]["change_percent"]):+.2f}%。</p>'
-        f'<p>{stage_detail} 无探针 P99 从 {float(old_g0["p99_ms"]):.6f} ms 变为 '
-        f'{float(bench["p99_ms"]):.6f} ms，样本最大值从 {float(old_g0["max_ms"]):.6f} ms '
-        f'变为 {float(bench["max_ms"]):.6f} ms。</p>'
-        '<p>本次差异同时包含 Go SDK、Go Runtime、序列化与修复版 completion 路径。'
-        '未执行同协议 Python 控制实验，语言的独立贡献不可估计。Python GIL 和 Cython 回调不适用。</p>'
+        f'无探针 T0–T1 的 P99 为 {float(bench["p99_ms"]):.6f} ms，'
+        f'最大值为 {float(bench["max_ms"]):.6f} ms。</p>'
+        f'<p>{stage_detail}</p>'
         + table(["专项", "Control", "合并平均变化", "独立复核"], [[
             r["probe_group"], r["control_group"], f'{float(r["overhead_percent"]):+.2f}%',
             next((f'{float(x["overhead_percent"]):+.2f}%' for x in rechecks
@@ -419,7 +404,7 @@ def render(run, state, stats, code, result, reports, version, sequence=None, seq
             f"<title>{title}</title>{''.join(styles)}</head><body><main>"
             f'<header><div class="eyebrow">openYuanrong · Go POSIX 修复版 · {version}</div>'
             f"<h1>{title}</h1><p>Golang A → Golang B 跨进程函数调用</p>{nav}</header>"
-            + sections + f"<footer>采集代码 {code[:12]} · 结果 {result[:12]} · V2.3 v0.4 版式</footer>"
+            + sections + f"<footer>采集代码 {code[:12]} · 结果 {result[:12]}</footer>"
             "</main></body></html>\n")
     assert re.findall(r"<style\b[^>]*>.*?</style>", page, flags=re.S) == styles
     path = reports / f"openYuanrong_V2.5_{label}实验报告_{version}.html"

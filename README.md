@@ -12,6 +12,6 @@
 
 V2.3 的对照 CSV 和报告 CSS 由离线脚本从固定 Git 提交读取。本次性能差异包含 Go SDK、Runtime、POSIX 帧和 completion 修复的影响。同协议 Python 控制未执行。
 
-[冷态 v0.8](summary/openYuanrong_V2.5_冷态实验报告_v0.8.html) · [热态 v0.8](summary/openYuanrong_V2.5_热态实验报告_v0.8.html) · [最新结果](artifacts/v2.5/20261201-v25-balanced/) · [V2.3/V2.5 对照](artifacts/v2.5/20261201-v25-balanced/summary/language-comparison.md) · [构建与采样](function-a-to-b/v2.5/README.md) · [FDR 验收](artifacts/v2.5/20261201-v25-balanced/source-analysis/fdr.md) · [前一次 V2.5 结果](artifacts/v2.5/20261201-v25-r2/) · [Runtime PoC](artifacts/v2.5/20261201-v25-poc/)
+[冷态 v0.9](summary/openYuanrong_V2.5_冷态实验报告_v0.9.html) · [热态 v0.9](summary/openYuanrong_V2.5_热态实验报告_v0.9.html) · [最新结果](artifacts/v2.5/20261201-v25-balanced/) · [V2.3/V2.5 对照](artifacts/v2.5/20261201-v25-balanced/summary/language-comparison.md) · [构建与采样](function-a-to-b/v2.5/README.md) · [FDR 验收](artifacts/v2.5/20261201-v25-balanced/source-analysis/fdr.md) · [前一次 V2.5 结果](artifacts/v2.5/20261201-v25-r2/) · [Runtime PoC](artifacts/v2.5/20261201-v25-poc/)
 
 [时序补采数据及复算方法](artifacts/v2.5/20261201-v25-sequence/)
