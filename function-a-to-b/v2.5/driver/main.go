@@ -25,6 +25,7 @@ func run() error {
 	output := flag.String("output", "", "Group output path")
 	profile := flag.String("profile", "G1", "Experimental profile")
 	smoke := flag.Bool("smoke", false, "Run one short job per profile")
+	fixedWarmup := flag.Bool("fixed-warmup", false, "Require stable warmup after exactly 50 calls")
 	business := flag.Bool("business", false, "Run the patched ObjectRef PoC after Hello")
 	flag.Parse()
 	if *server == "" || *ds == "" || (!*initOnly && *library == "") {
@@ -47,7 +48,7 @@ func run() error {
 		return nil
 	}
 	if *job != "" {
-		return pathJob(*library, *job, *hotCount, *profile)
+		return pathJob(*library, *job, *hotCount, *profile, *fixedWarmup)
 	}
 	if err := hello(*library, "HelloA"); err != nil {
 		return err

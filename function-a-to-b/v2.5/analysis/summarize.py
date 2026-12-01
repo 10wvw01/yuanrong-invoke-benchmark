@@ -160,7 +160,10 @@ def a_put_intervals(path):
 
 def aggregate(run):
     completed = read_jsonl(run / "completed.jsonl")
-    expected = [(n, group, 10, 1000 if group == "G0" else 100)
+    balanced = bool(completed and completed[0].get("warmup"))
+    if balanced and any(row.get("warmup") != 50 for row in completed):
+        raise ValueError("invalid fixed warmup plan")
+    expected = [(n, group, 10, 1000 if balanced or group == "G0" else 100)
                 for n in range(1, 4) for group in (GROUPS if n % 2 else reversed(GROUPS))]
     if [tuple(row[k] for k in ("round", "group", "cold", "hot")) for row in completed] != expected:
         raise ValueError("formal sample matrix or group order is incomplete")
@@ -211,6 +214,8 @@ def aggregate(run):
         warmup.append(dict(round_id=rnd, probe_group=group,
                            count=sum(row["state"] == "warmup" for row in rows),
                            stable="stable=true" in log))
+    if balanced and any(row["count"] != 50 or not row["stable"] for row in warmup):
+        raise ValueError("unstable or incomplete fixed warmup")
     stats = [
         dict(round_id=rnd, cold_or_hot=state, probe_group=group, metric=metric,
              status="ESTIMATE" if metric == "S_BOOT_EST" else "MEASURED", sample_count=len(sample),

@@ -273,6 +273,9 @@ def render(run, state, stats, code, result, reports):
     root = run / "summary"
     verify = json.loads((root / "verification.json").read_text())
     warmup_ok = sum(r["stable"] for r in verify["warmup"])
+    balanced = all(r["count"] == 50 for r in verify["warmup"])
+    sampling = ("各组每轮固定预热 50 次，达到稳定阈值后采集 1,000 个正式热样本。"
+                if balanced else "G0 每轮 1,000 个热样本，诊断及 Control 每轮 100 个，末个作业预热 20～50 次。")
     overhead = [r for r in read_csv(root / "probe-overhead.csv")
                 if r["round_id"] == "all" and r["cold_or_hot"] == state]
     rechecks = read_csv(root / "probe-overhead-recheck.csv") if (root / "probe-overhead-recheck.csv").exists() else []
@@ -291,8 +294,8 @@ def render(run, state, stats, code, result, reports):
         + "</div>"
         "<p>AMD EPYC 9754 · 2 vCPU · Ubuntu 24.04.4 LTS · Linux x86_64 · 元戎 0.10.0 单节点进程部署。"
         "Go 1.24.1、GCC、CGO。P1/P2 perf 与 Go 使用 CLOCK_MONOTONIC_RAW。"
-        "三轮串行，每轮 10 个冷样本。G0 每轮 1,000 个热样本，诊断及 Control 每轮 100 个。"
-        f"末个作业预热 20～50 次，24 组轮次中 {warmup_ok} 组达到稳定阈值。未稳定作业与原始数据均保留。</p>"
+        "三轮串行，每组每轮 10 个冷样本。"
+        f"{sampling}24 组轮次中 {warmup_ok} 组达到稳定阈值。失败尝试与原始数据均保留。</p>"
         "<h3>正式 Benchmark 分布（ms）</h3>"
         + table(["组别", "n", "Min", "Mean", "P50", "P95", "P99", "Max", "样本标准差"], [
             [group, row["sample_count"], *(f"{float(row[key]):.6f}" for key in

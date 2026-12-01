@@ -22,10 +22,11 @@ func hasProbes(profile string) bool {
 }
 
 type groupCapture struct {
-	Group string `json:"group"`
-	Round int    `json:"round"`
-	Cold  int    `json:"cold"`
-	Hot   int    `json:"hot"`
+	Group  string `json:"group"`
+	Round  int    `json:"round"`
+	Cold   int    `json:"cold"`
+	Hot    int    `json:"hot"`
+	Warmup int    `json:"warmup,omitempty"`
 }
 
 func runMatrix(server, ds, library, probe, root string, smoke bool) error {
@@ -78,10 +79,10 @@ func runMatrix(server, ds, library, probe, root string, smoke bool) error {
 				if err == nil {
 					break
 				}
-				if attempt == 2 || smoke {
+				if attempt == 12 || smoke {
 					return fmt.Errorf("round %d group %s: %w", round, profile, err)
 				}
-				failed := directory + ".failed"
+				failed := fmt.Sprintf("%s.attempt-%02d.failed", directory, attempt)
 				if moveErr := os.Rename(directory, failed); moveErr != nil {
 					return errors.Join(err, moveErr)
 				}
@@ -90,8 +91,12 @@ func runMatrix(server, ds, library, probe, root string, smoke bool) error {
 				}
 				fmt.Printf("GO_MATRIX_RETRY round=%d group=%s error=%v\n", round, profile, err)
 			}
-			cold, hot := groupCounts(profile, smoke)
-			if err := enc.Encode(groupCapture{profile, round, cold, hot}); err != nil {
+			cold, hot := groupCounts(smoke)
+			warmup := 0
+			if !smoke {
+				warmup = 50
+			}
+			if err := enc.Encode(groupCapture{profile, round, cold, hot, warmup}); err != nil {
 				return err
 			}
 			fmt.Printf("GO_MATRIX_COMPLETE round=%d group=%s cold=%d hot=%d\n", round, profile, cold, hot)
@@ -100,14 +105,11 @@ func runMatrix(server, ds, library, probe, root string, smoke bool) error {
 	return nil
 }
 
-func groupCounts(profile string, smoke bool) (int, int) {
+func groupCounts(smoke bool) (int, int) {
 	if smoke {
 		return 1, 2
 	}
-	if profile == "G0" {
-		return 10, 1000
-	}
-	return 10, 100
+	return 10, 1000
 }
 
 func runLogged(cmd *exec.Cmd, path string) error {
@@ -128,7 +130,7 @@ func captureGroup(server, ds, library, profile, root string, smoke bool) error {
 	if err != nil {
 		return err
 	}
-	cold, hot := groupCounts(profile, smoke)
+	cold, hot := groupCounts(smoke)
 	seenIDs := map[string]bool{}
 	seenWorkers := map[int]bool{}
 	for index := 1; index <= cold; index++ {
@@ -138,15 +140,19 @@ func captureGroup(server, ds, library, profile, root string, smoke bool) error {
 			hotCount = hot
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
-		cmd := exec.CommandContext(ctx, exe, "--server", server, "--data-system", ds,
-			"--library", library, "--profile", profile, "--path-job", dir, "--hot-count", strconv.Itoa(hotCount))
+		args := []string{"--server", server, "--data-system", ds,
+			"--library", library, "--profile", profile, "--path-job", dir, "--hot-count", strconv.Itoa(hotCount)}
+		if !smoke {
+			args = append(args, "--fixed-warmup")
+		}
+		cmd := exec.CommandContext(ctx, exe, args...)
 		cmd.Env = append(os.Environ(), "YR_V25_WORKLOAD_PROFILE="+profile)
 		err := runLogged(cmd, dir+".log")
 		cancel()
 		if err != nil {
 			return fmt.Errorf("job %d: %w", index, err)
 		}
-		workers, err := auditJob(dir, hotCount, seenIDs, seenWorkers)
+		workers, err := auditJob(dir, hotCount, !smoke, seenIDs, seenWorkers)
 		if err != nil {
 			return err
 		}
@@ -157,7 +163,7 @@ func captureGroup(server, ds, library, profile, root string, smoke bool) error {
 	return nil
 }
 
-func auditJob(dir string, hot int, seenIDs map[string]bool, seenWorkers map[int]bool) ([]int, error) {
+func auditJob(dir string, hot int, fixedWarmup bool, seenIDs map[string]bool, seenWorkers map[int]bool) ([]int, error) {
 	data, err := os.Open(filepath.Join(dir, "samples.jsonl"))
 	if err != nil {
 		return nil, err
@@ -190,7 +196,11 @@ func auditJob(dir string, hot int, seenIDs map[string]bool, seenWorkers map[int]
 		}
 		counts[row.State]++
 	}
-	if counts["cold"] != 1 || counts["hot"] != hot || (hot > 0 && (counts["warmup"] < 20 || counts["warmup"] > 50)) {
+	minimum := 20
+	if fixedWarmup {
+		minimum = 50
+	}
+	if counts["cold"] != 1 || counts["hot"] != hot || (hot > 0 && (counts["warmup"] < minimum || counts["warmup"] > 50)) {
 		return nil, fmt.Errorf("unexpected job sample counts: %v", counts)
 	}
 	return workers, nil

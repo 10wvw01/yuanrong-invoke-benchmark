@@ -90,7 +90,7 @@ func stableWarmup(values []int64) bool {
 	return true
 }
 
-func pathJob(library, dir string, hotCount int, profile string) error {
+func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool) error {
 	if hotCount < 0 || hotCount > 1000 {
 		return fmt.Errorf("invalid hot sample count: %d", hotCount)
 	}
@@ -222,12 +222,18 @@ func pathJob(library, dir string, hotCount int, profile string) error {
 			return err
 		}
 		warm = append(warm, duration)
-		if len(warm) >= 20 && stableWarmup(warm) {
+		if !fixedWarmup && len(warm) >= 20 && stableWarmup(warm) {
 			warmStable = true
 			break
 		}
 	}
+	if fixedWarmup {
+		warmStable = stableWarmup(warm)
+	}
 	fmt.Printf("GO_PATH_WARMUP count=%d stable=%t\n", len(warm), warmStable)
+	if fixedWarmup && !warmStable {
+		return fmt.Errorf("warmup did not stabilize at sample 50")
+	}
 	for i := 1; i <= hotCount; i++ {
 		if _, err := call("hot", i); err != nil {
 			return err
