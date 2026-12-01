@@ -1,0 +1,19 @@
+2026-12-01 12:33:44.926 | INFO | posixsdk/posixhandler.go:171 |  |  |  | start to open lib /tmp/yr25-final-patch/plugin/hello.so
+failed to open lib CHECKPOINT_HANDLER not found
+failed to open lib RECOVER_HANDLER not found
+failed to open lib SHUTDOWN_HANDLER not found
+failed to open lib SIGNAL_HANDLER not found
+failed to open lib HEALTH_CHECK_HANDLER not found
+Load function execution Intfs error:HEALTH_CHECK_HANDLER not found
+2026-12-01 12:33:44.933 | WARN | common/config.go:109 |  |  |  | read config failed, err open /home/sn/config/runtime.json: no such file or directory
+GO_INIT {PID:3842234 InstanceID:149ecda1-6327-4000-8000-0000004e62ca RuntimeID:runtime-149ecda1-6327-4000-8000-0000004e62ca-000fe8acfe66}
+GO_EXE /tmp/yr25-final-patch/service/go/bin/goruntime
+GO_MAP 7d7cb2e00000-7d7cb2ff4000 r--p 00000000 fd:02 405597                     /tmp/yr25-final-patch/plugin/hello.so
+GO_MAP 7d7cb2ff4000-7d7cb32ce000 r-xp 001f4000 fd:02 405597                     /tmp/yr25-final-patch/plugin/hello.so
+GO_MAP 7d7cb32ce000-7d7cb3348000 r--p 004ce000 fd:02 405597                     /tmp/yr25-final-patch/plugin/hello.so
+GO_MAP 7d7cb3348000-7d7cb3613000 r--p 00547000 fd:02 405597                     /tmp/yr25-final-patch/plugin/hello.so
+GO_MAP 7d7cb3613000-7d7cb365b000 rw-p 00812000 fd:02 405597                     /tmp/yr25-final-patch/plugin/hello.so
+GO_MAP 7d7d18800000-7d7d1a7c7000 r-xp 00000000 fd:02 405526                     /tmp/yr25-final-patch/service/go/bin/libcpplibruntime.so
+GO_MAP 7d7d1a7c7000-7d7d1a863000 r--p 01fc6000 fd:02 405526                     /tmp/yr25-final-patch/service/go/bin/libcpplibruntime.so
+GO_MAP 7d7d1a863000-7d7d1a898000 rw-p 02062000 fd:02 405526                     /tmp/yr25-final-patch/service/go/bin/libcpplibruntime.so
+GO_HELLO_B {PID:3842234 InstanceID:149ecda1-6327-4000-8000-0000004e62ca RuntimeID:runtime-149ecda1-6327-4000-8000-0000004e62ca-000fe8acfe66}

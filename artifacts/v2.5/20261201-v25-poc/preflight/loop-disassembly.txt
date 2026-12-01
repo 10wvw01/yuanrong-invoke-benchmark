@@ -1,0 +1,11 @@
+TEXT yuanrong.org/kernel/runtime/worker.loopTotal(SB) /tmp/yr-v25-patched-put/api/go/worker/business.go
+  business.go:90	0x4668c0		b801000000		MOVL $0x1, AX
+  business.go:90	0x4668c5		31c9			XORL CX, CX
+  business.go:92	0x4668c7		eb0a			JMP 0x4668d3
+  business.go:92	0x4668c9		488d5001		LEAQ 0x1(AX), DX
+  business.go:93	0x4668cd		4801c1			ADDQ AX, CX
+  business.go:92	0x4668d0		4889d0			MOVQ DX, AX
+  business.go:92	0x4668d3		483d204e0000		CMPQ AX, $0x4e20
+  business.go:92	0x4668d9		7eee			JLE 0x4668c9
+  business.go:95	0x4668db		4889c8			MOVQ CX, AX
+  business.go:95	0x4668de		c3			RET

@@ -1,0 +1,25 @@
+{10.3.0.8:40453  0  10.3.0.8:51379  0  true job-45aa88ae driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go/$latest    true 10    false    false}
+I1201 20:25:45.611031 3827915 libruntime_manager.cpp:211] 3827915,Init]job-45aa88ae,driver]Job ID: job-45aa88ae, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:25:45.644007 3827915 fs_intf_impl.cpp:1446] 3827915,operator()]job-45aa88ae,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3826855, node ip is 10.3.0.8
+I1201 20:25:45.644282 3827915 fs_intf_grpc_client_reader_writer.cpp:285] 3827915,BuildStreamWithRetry]job-45aa88ae,driver]start build grpc stream, src instance is driver-job-45aa88ae, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:25:45.646137 3827973 fs_intf_grpc_client_reader_writer.cpp:152] 3827915,ReceiveHandler]job-45aa88ae,driver]begin to receive msg from function-proxy
+I1201 20:25:45.647406 3827915 libruntime_manager.cpp:242] 3827915,Init]job-45aa88ae,driver]succeed to init libruntime, job ID: job-45aa88ae, tenant ID: default
+GO_DRIVER pid=3827915 is_driver=true
+I1201 20:25:45.651523 3827973 fs_intf_grpc_reader_writer.cpp:175] 3827915,SingleRecv]job-45aa88ae,driver]Read failed from function-proxy
+I1201 20:25:45.651528 3827973 fs_intf_grpc_client_reader_writer.cpp:171] 3827915,ReceiveHandler]job-45aa88ae,driver]end to receiver from function-proxy
+{10.3.0.8:40453  0  10.3.0.8:51379  0  true job-7679b530 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go/$latest    true 10    false    false}
+I1201 20:25:45.681582 3827975 libruntime_manager.cpp:211] 3827975,Init]job-7679b530,driver]Job ID: job-7679b530, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:25:45.689935 3827975 fs_intf_impl.cpp:1446] 3827975,operator()]job-7679b530,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3826855, node ip is 10.3.0.8
+I1201 20:25:45.690067 3827975 fs_intf_grpc_client_reader_writer.cpp:285] 3827975,BuildStreamWithRetry]job-7679b530,driver]start build grpc stream, src instance is driver-job-7679b530, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:25:45.691264 3828032 fs_intf_grpc_client_reader_writer.cpp:152] 3827975,ReceiveHandler]job-7679b530,driver]begin to receive msg from function-proxy
+GO_DRIVER pid=3827975 is_driver=true
+I1201 20:25:45.691364 3827975 libruntime_manager.cpp:242] 3827975,Init]job-7679b530,driver]succeed to init libruntime, job ID: job-7679b530, tenant ID: default
+GO_COMPLETION id=01c85ac524ad341f0000
+I1201 20:25:45.693387 3827995 instance_manager.cpp:319] 3827975,NeedCreateNewIns]job-7679b530,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go/$latest
+I1201 20:25:47.539465 3827995 task_submitter.cpp:567] 3827975,SendInvokeReq]job-7679b530,driver]invoke function Hello, instance: 81361aaa-1c00-4000-8000-000077d9ded9, lease: , req: 01c85ac524ad341f00, trace: v25-go-hello
+I1201 20:25:48.642001 3827996 task_submitter.cpp:214] 3827975,HandleFailInvokeIsDelayScaleDown]job-7679b530,driver]check if invoke is abnormal notify request code 0 requestid 01c85ac524ad341f00
+I1201 20:25:48.642116 3827996 task_submitter.cpp:332] 3827975,HandleSuccessInvokeNotify]job-7679b530,driver]scheduler time: 1848 ms, invoke time: 1102 ms, req id: 01c85ac524ad341f00, trace id: v25-go-hello
+GO_RESULT [01000000000000000600000000000000a568656c6c6f]
+I1201 20:25:48.644081 3828032 fs_intf_grpc_reader_writer.cpp:175] 3827975,SingleRecv]job-7679b530,driver]Read failed from function-proxy
+I1201 20:25:48.644090 3828032 fs_intf_grpc_client_reader_writer.cpp:171] 3827975,ReceiveHandler]job-7679b530,driver]end to receiver from function-proxy
+I1201 20:25:48.651441 3827975 libruntime_manager.cpp:414] 3827975,Finalize]job-7679b530,driver]finish to finalize libr

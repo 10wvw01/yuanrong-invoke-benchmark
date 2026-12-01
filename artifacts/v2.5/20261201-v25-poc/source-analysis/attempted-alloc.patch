@@ -1,0 +1,63 @@
+--- a/api/go/posixsdk/posixhandler.go
++++ b/api/go/posixsdk/posixhandler.go
+@@ -55,7 +55,10 @@
+ 	HealthCheckHandler healthCheckHandlerType
+ }
+ 
++type callWithRefsHandlerType = func([]api.Arg) ([]byte, []string, error)
++
+ type posixHandlers struct {
++	CallWithRefsHandler callWithRefsHandlerType
+ 	sync.Once
+ 	InitHandler        initHandlerType
+ 	CallHandler        callHandlerType
+@@ -130,6 +133,9 @@
+ 		posixHandler.InitHandler, ok = symbol.(initHandlerType)
+ 	case callHandler:
+ 		posixHandler.CallHandler, ok = symbol.(callHandlerType)
++		if !ok {
++			posixHandler.CallWithRefsHandler, ok = symbol.(callWithRefsHandlerType)
++		}
+ 	case checkpointHandler:
+ 		posixHandler.CheckPointHandler, ok = symbol.(checkpointHandlerType)
+ 	case recoverHandler:
+@@ -229,12 +235,24 @@
+ 	funcMeta api.FunctionMeta, invokeType config.InvokeType, args []api.Arg, returnobjs []config.DataObject,
+ ) error {
+ 	var ret []byte
++	var nested []string
+ 	var err error
+ 	switch invokeType {
+ 	case config.CreateInstance, config.CreateInstanceStateless:
+ 		ret, err = h.InitHandler(args, h.libruntimeAPI)
+ 	case config.InvokeInstance, config.InvokeInstanceStateless:
+-		ret, err = h.CallHandler(args)
++		if h.CallWithRefsHandler == nil {
++			ret, err = h.CallHandler(args)
++		} else {
++			ret, nested, err = h.CallWithRefsHandler(args)
++			defer func() {
++				if len(nested) != 0 {
++					if _, releaseErr := h.libruntimeAPI.GDecreaseRef(nested); releaseErr != nil {
++						log.GetLogger().Errorf("failed to release handler references: %v", releaseErr)
++					}
++				}
++			}()
++		}
+ 	default:
+ 		err = fmt.Errorf("no such invokeType %d", invokeType)
+ 	}
+@@ -251,9 +269,12 @@
+ 		return nil
+ 	}
+ 	if do.ID == "returnByMsg" {
++		if len(nested) != 0 {
++			return fmt.Errorf("nested references require a completion object")
++		}
+ 		libruntime.SetReturnObject(do, uint(len(ret)))
+ 	} else {
+-		if err = libruntime.AllocReturnObject(do, uint(len(ret)), []string{}, &totalNativeBufferSize); err != nil {
++		if err = libruntime.AllocReturnObject(do, uint(len(ret)), nested, &totalNativeBufferSize); err != nil {
+ 			return err
+ 		}
+ 	}

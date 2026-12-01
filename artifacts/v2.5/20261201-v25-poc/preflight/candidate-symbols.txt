@@ -1,0 +1,47 @@
+  464b20 t local.yuanrong.org/kernel/runtime/worker.HelloA
+  464e80 t local.yuanrong.org/kernel/runtime/worker.HelloB
+  464b20 T yuanrong.org/kernel/runtime/worker.HelloA
+  464e80 T yuanrong.org/kernel/runtime/worker.HelloB
+00000000004325f0 T CInvokeByFunctionName
+
+/tmp/yr-v25-va/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004325f0 <CInvokeByFunctionName@@Base>:
+  4325f0:	55                   	push   %rbp
+  4325f1:	48 89 e5             	mov    %rsp,%rbp
+  4325f4:	41 57                	push   %r15
+  4325f6:	41 89 cf             	mov    %ecx,%r15d
+  4325f9:	41 56                	push   %r14
+  4325fb:	49 89 d6             	mov    %rdx,%r14
+  4325fe:	41 55                	push   %r13
+  432600:	41 54                	push   %r12
+  432602:	4d 89 c4             	mov    %r8,%r12
+  432605:	53                   	push   %rbx
+  432606:	48 81 ec 38 07 00 00 	sub    $0x738,%rsp
+  43260d:	48 89 bd c8 f8 ff ff 	mov    %rdi,-0x738(%rbp)
+  432614:	4c 89 8d a8 f8 ff ff 	mov    %r9,-0x758(%rbp)
+  43261b:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  432622:	00 00
+  432624:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  432628:	31 c0                	xor    %eax,%eax
+  43262a:	48 8d 85 e0 f9 ff ff 	lea    -0x620(%rbp),%rax
+  432631:	48 89 c7             	mov    %rax,%rdi
+  432634:	48 89 85 c0 f8 ff ff 	mov    %rax,-0x740(%rbp)
+  43263b:	e8 c0 65 fd ff       	call   408c00 <__register_atfork@plt+0x250510>
+  432640:	48 8d 85 d0 f8 ff ff 	lea    -0x730(%rbp),%rax
+  432647:	44 89 fa             	mov    %r15d,%edx
+  43264a:	4c 89 f6             	mov    %r14,%rsi
+  43264d:	48 89 c7             	mov    %rax,%rdi
+  432650:	48 89 85 b0 f8 ff ff 	mov    %rax,-0x750(%rbp)
+  432657:	e8 54 c8 ff ff       	call   42eeb0 <CCreateInstanceRaw@@Base+0x370>
+  43265c:	4c 8d b5 c0 fb ff ff 	lea    -0x440(%rbp),%r14
+  432663:	4c 89 e6             	mov    %r12,%rsi
+  432666:	4c 89 f7             	mov    %r14,%rdi
+  432669:	e8 92 e5 ff ff       	call   430c00 <CPutCommon@@Base+0x1640>

@@ -1,0 +1,28 @@
+{10.3.0.8:35369  0  10.3.0.8:54791  0  true job-4847d619 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:27:34.169323 3830833 libruntime_manager.cpp:211] 3830833,Init]job-4847d619,driver]Job ID: job-4847d619, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:27:34.204021 3830833 fs_intf_impl.cpp:1446] 3830833,operator()]job-4847d619,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3829302, node ip is 10.3.0.8
+I1201 20:27:34.204201 3830833 fs_intf_grpc_client_reader_writer.cpp:285] 3830833,BuildStreamWithRetry]job-4847d619,driver]start build grpc stream, src instance is driver-job-4847d619, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:27:34.210184 3830891 fs_intf_grpc_client_reader_writer.cpp:152] 3830833,ReceiveHandler]job-4847d619,driver]begin to receive msg from function-proxy
+I1201 20:27:34.210955 3830833 libruntime_manager.cpp:242] 3830833,Init]job-4847d619,driver]succeed to init libruntime, job ID: job-4847d619, tenant ID: default
+GO_DRIVER pid=3830833 is_driver=true
+I1201 20:27:34.221896 3830891 fs_intf_grpc_reader_writer.cpp:175] 3830833,SingleRecv]job-4847d619,driver]Read failed from function-proxy
+I1201 20:27:34.221941 3830891 fs_intf_grpc_client_reader_writer.cpp:171] 3830833,ReceiveHandler]job-4847d619,driver]end to receiver from function-proxy
+{10.3.0.8:35369  0  10.3.0.8:54791  0  true job-37932dfa driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:27:34.292758 3830894 libruntime_manager.cpp:211] 3830894,Init]job-37932dfa,driver]Job ID: job-37932dfa, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:27:34.313009 3830894 fs_intf_impl.cpp:1446] 3830894,operator()]job-37932dfa,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3829302, node ip is 10.3.0.8
+I1201 20:27:34.313161 3830894 fs_intf_grpc_client_reader_writer.cpp:285] 3830894,BuildStreamWithRetry]job-37932dfa,driver]start build grpc stream, src instance is driver-job-37932dfa, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:27:34.315801 3830951 fs_intf_grpc_client_reader_writer.cpp:152] 3830894,ReceiveHandler]job-37932dfa,driver]begin to receive msg from function-proxy
+I1201 20:27:34.316864 3830894 libruntime_manager.cpp:242] 3830894,Init]job-37932dfa,driver]succeed to init libruntime, job ID: job-37932dfa, tenant ID: default
+GO_DRIVER pid=3830894 is_driver=true
+GO_COMPLETION target=0-v25-benchmark-go-a id=dfa8eedc00c13d240000
+I1201 20:27:34.317802 3830914 instance_manager.cpp:319] 3830894,NeedCreateNewIns]job-37932dfa,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go-a/$latest
+I1201 20:27:36.891124 3830914 task_submitter.cpp:567] 3830894,SendInvokeReq]job-37932dfa,driver]invoke function HelloA, instance: aaede31a-0000-4000-8000-0010d6be7f8f, lease: , req: dfa8eedc00c13d2400, trace: v25-hello-a
+I1201 20:27:36.982540 3830919 task_submitter.cpp:214] 3830894,HandleFailInvokeIsDelayScaleDown]job-37932dfa,driver]check if invoke is abnormal notify request code 2002 requestid dfa8eedc00c13d2400
+I1201 20:27:36.982585 3830919 task_submitter.cpp:214] 3830894,HandleFailInvokeIsDelayScaleDown]job-37932dfa,driver]check if invoke is abnormal notify request code 2002 requestid dfa8eedc00c13d2400
+E1201 20:27:36.984146 3830919 task_submitter.cpp:255] 3830894,HandleFailInvokeNotify]job-37932dfa,driver]normal invoke requet fail, don't need retry, raw request id is dfa8eedc00c13d2400, code is: 2002, trace id is v25-hello-a, seq is 0, complete request id is dfa8eedc00c13d2400
+E1201 20:27:36.984288 3830899 libruntime.cpp:956] 3830894,WaitBeforeGet]job-37932dfa,driver]WaitBeforeGet gets exceptionIds. exceptionIds: dfa8eedc00c13d240000
+W1201 20:27:36.992071 3830899 normal_instance_manager.cpp:38] 3830894,operator()]job-37932dfa,driver]kill req send failed, instance id is aaede31a-0000-4000-8000-0010d6be7f8f
+I1201 20:27:36.993149 3830951 fs_intf_grpc_reader_writer.cpp:175] 3830894,SingleRecv]job-37932dfa,driver]Read failed from function-proxy
+I1201 20:27:36.993155 3830951 fs_intf_grpc_client_reader_writer.cpp:171] 3830894,ReceiveHandler]job-37932dfa,driver]end to receiver from function-proxy
+I1201 20:27:36.997767 3830899 libruntime_manager.cpp:414] 3830894,Finalize]job-37932dfa,driver]finish to finalize libruntime with context:
+2026/12/01 20:27:36 invalid 0-v25-benchmark-go-a result payload:

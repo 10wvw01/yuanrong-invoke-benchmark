@@ -1,0 +1,14 @@
+2026-12-01 20:30:20.755 | INFO    | yr.cli.main:start:233 - Starting yr in master mode
+2026-12-01 20:30:20.767 | INFO    | yr.cli.utils:port_or_free:86 - port 32380 is occupied, use 48575 instead
+2026-12-01 20:30:20.768 | INFO    | yr.cli.utils:port_or_free:86 - port 12123 is occupied, use 42183 instead
+2026-12-01 20:30:20.768 | INFO    | yr.cli.utils:port_or_free:86 - port 31501 is occupied, use 46055 instead
+2026-12-01 20:30:20.768 | INFO    | yr.cli.utils:port_or_free:86 - port 22770 is occupied, use 39899 instead
+2026-12-01 20:30:20.768 | INFO    | yr.cli.utils:port_or_free:86 - port 22772 is occupied, use 52491 instead
+2026-12-01 20:30:20.768 | INFO    | yr.cli.utils:port_or_free:86 - port 22773 is occupied, use 58955 instead
+2026-12-01 20:30:20.768 | INFO    | yr.cli.utils:port_or_free:86 - port 22774 is occupied, use 54813 instead
+2026-12-01 20:30:20.768 | INFO    | yr.cli.utils:port_or_free:86 - port 58866 is occupied, use 60687 instead
+2026-12-01 20:30:20.849 | INFO    | yr.cli.system_launcher:start_all:449 - Starting system components...
+2026-12-01 20:30:20.849 | INFO    | yr.cli.system_launcher:_prepare_environment:693 - Created symlink /tmp/yr-v25-patched-put/sessions.FzggzlTh/latest -> /tmp/yr-v25-patched-put/sessions.FzggzlTh/20261201_203020
+2026-12-01 20:30:20.929 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:855 - Waiting for cluster to be ready...
+2026-12-01 20:30:22.430 | ERROR   | yr.cli.system_launcher:_wait_for_daemon_ready:881 - ❌ Daemon exited or reported startup failure
+2026-12-01 20:30:22.430 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:882 - ❕Check /tmp/yr-v25-patched-put/sessions.FzggzlTh/20261201_203020/logs for details.

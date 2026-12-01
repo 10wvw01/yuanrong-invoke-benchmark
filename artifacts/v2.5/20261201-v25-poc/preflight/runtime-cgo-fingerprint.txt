@@ -1,0 +1,5 @@
+dd79e9f262900f84  ../.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/goruntime
+dd79e9f262900f84  /tmp/yr25-final-stock/service/go/bin/goruntime
+dd79e9f262900f84  /tmp/yr25-final-stock/plugin/hello.so
+dd79e9f262900f84  /tmp/yr25-final-patch/service/go/bin/goruntime
+dd79e9f262900f84  /tmp/yr25-final-patch/plugin/hello.so

@@ -1,0 +1,44 @@
+GO_POC_SESSION /tmp/yr25.WAF4aaL9
+{10.3.0.8:48501  0  10.3.0.8:50125  0  true job-a7bf4898 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:33:42.247347 3842034 libruntime_manager.cpp:211] 3842034,Init]job-a7bf4898,driver]Job ID: job-a7bf4898, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:33:42.268965 3842034 fs_intf_impl.cpp:1446] 3842034,operator()]job-a7bf4898,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3840987, node ip is 10.3.0.8
+I1201 20:33:42.269105 3842034 fs_intf_grpc_client_reader_writer.cpp:285] 3842034,BuildStreamWithRetry]job-a7bf4898,driver]start build grpc stream, src instance is driver-job-a7bf4898, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:33:42.270637 3842094 fs_intf_grpc_client_reader_writer.cpp:152] 3842034,ReceiveHandler]job-a7bf4898,driver]begin to receive msg from function-proxy
+I1201 20:33:42.271223 3842034 libruntime_manager.cpp:242] 3842034,Init]job-a7bf4898,driver]succeed to init libruntime, job ID: job-a7bf4898, tenant ID: default
+GO_DRIVER pid=3842034 is_driver=true
+I1201 20:33:42.274975 3842094 fs_intf_grpc_reader_writer.cpp:175] 3842034,SingleRecv]job-a7bf4898,driver]Read failed from function-proxy
+I1201 20:33:42.275020 3842094 fs_intf_grpc_client_reader_writer.cpp:171] 3842034,ReceiveHandler]job-a7bf4898,driver]end to receiver from function-proxy
+I1201 20:33:42.279728 3842034 libruntime_manager.cpp:414] 3842034,Finalize]job-a7bf4898,driver]finish to finalize libruntime with context:
+{10.3.0.8:48501  0  10.3.0.8:50125  0  true job-998529f7 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:33:42.306740 3842096 libruntime_manager.cpp:211] 3842096,Init]job-998529f7,driver]Job ID: job-998529f7, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:33:42.317140 3842096 fs_intf_impl.cpp:1446] 3842096,operator()]job-998529f7,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3840987, node ip is 10.3.0.8
+I1201 20:33:42.317286 3842096 fs_intf_grpc_client_reader_writer.cpp:285] 3842096,BuildStreamWithRetry]job-998529f7,driver]start build grpc stream, src instance is driver-job-998529f7, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:33:42.318880 3842153 fs_intf_grpc_client_reader_writer.cpp:152] 3842096,ReceiveHandler]job-998529f7,driver]begin to receive msg from function-proxy
+GO_DRIVER pid=3842096 is_driver=true
+I1201 20:33:42.319004 3842096 libruntime_manager.cpp:242] 3842096,Init]job-998529f7,driver]succeed to init libruntime, job ID: job-998529f7, tenant ID: default
+I1201 20:33:42.320730 3842116 instance_manager.cpp:319] 3842096,NeedCreateNewIns]job-998529f7,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go-a/$latest
+I1201 20:33:44.890783 3842116 task_submitter.cpp:567] 3842096,SendInvokeReq]job-998529f7,driver]invoke function HelloA, instance: 561f0000-0000-4000-8071-d9b82a4e5a95, lease: , req: 8d3a1c6f3b4708e100, trace: v25-HelloA
+I1201 20:33:44.952738 3842118 task_submitter.cpp:214] 3842096,HandleFailInvokeIsDelayScaleDown]job-998529f7,driver]check if invoke is abnormal notify request code 0 requestid 8d3a1c6f3b4708e100
+I1201 20:33:44.952822 3842118 task_submitter.cpp:332] 3842096,HandleSuccessInvokeNotify]job-998529f7,driver]scheduler time: 2571 ms, invoke time: 62 ms, req id: 8d3a1c6f3b4708e100, trace id: v25-HelloA
+GO_COMPLETION target=0-v25-benchmark-go-a id=8d3a1c6f3b4708e10000
+GO_RESULT handler=HelloA A={PID:3842176 InstanceID:561f0000-0000-4000-8071-d9b82a4e5a95 RuntimeID:runtime-561f0000-0000-4000-8071-d9b82a4e5a95-dc3ca5b5977f} B=&{PID:3842234 InstanceID:149ecda1-6327-4000-8000-0000004e62ca RuntimeID:runtime-149ecda1-6327-4000-8000-0000004e62ca-000fe8acfe66} A_completion=8d3a1c6f3b4708e10000 B_completion=f7b2a48b3c309ca50000 ref2= total=0
+I1201 20:33:44.953330 3842116 instance_manager.cpp:319] 3842096,NeedCreateNewIns]job-998529f7,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go-a-data/$latest
+I1201 20:33:45.002583 3842116 task_submitter.cpp:567] 3842096,SendInvokeReq]job-998529f7,driver]invoke function BusinessA, instance: 082f6f08-4818-4331-8000-0000000000f0, lease: , req: b76936d243ec2b9600, trace: v25-a-ready
+I1201 20:33:45.004858 3842121 task_submitter.cpp:214] 3842096,HandleFailInvokeIsDelayScaleDown]job-998529f7,driver]check if invoke is abnormal notify request code 0 requestid b76936d243ec2b9600
+I1201 20:33:45.004927 3842121 task_submitter.cpp:332] 3842096,HandleSuccessInvokeNotify]job-998529f7,driver]scheduler time: 49 ms, invoke time: 2 ms, req id: b76936d243ec2b9600, trace id: v25-a-ready
+GO_COMPLETION target=0-v25-benchmark-go-a-data id=b76936d243ec2b960000
+GO_A_READY {PID:3842292 InstanceID:082f6f08-4818-4331-8000-0000000000f0 RuntimeID:runtime-082f6f08-4818-4331-8000-0000000000f0-124431e22c99}
+I1201 20:33:45.005188 3842116 task_submitter.cpp:567] 3842096,SendInvokeReq]job-998529f7,driver]invoke function BusinessA, instance: 082f6f08-4818-4331-8000-0000000000f0, lease: , req: 361d84dd798a053900, trace: v25-data-a-first
+I1201 20:33:45.248661 3842120 task_submitter.cpp:214] 3842096,HandleFailInvokeIsDelayScaleDown]job-998529f7,driver]check if invoke is abnormal notify request code 0 requestid 361d84dd798a053900
+GO_COMPLETION target=0-v25-benchmark-go-a-data id=361d84dd798a05390000
+GO_RESULT handler=BusinessA A={PID:3842292 InstanceID:082f6f08-4818-4331-8000-0000000000f0 RuntimeID:runtime-082f6f08-4818-4331-8000-0000000000f0-124431e22c99} B=&{PID:3842395 InstanceID:0e118d3b-0000-4000-8000-004735a24b63 RuntimeID:runtime-0e118d3b-0000-4000-8000-004735a24b63-fa2e875925ff} A_completion=361d84dd798a05390000 B_completion=10593128ffb0006d0000 ref2=yr-api-obj-76710bc9-3557-45a6-ad2e-0763ac9f5829 total=200010000
+I1201 20:33:45.249224 3842116 task_submitter.cpp:567] 3842096,SendInvokeReq]job-998529f7,driver]invoke function BusinessA, instance: 082f6f08-4818-4331-8000-0000000000f0, lease: , req: 1b0e8b542dad817600, trace: v25-data-a-reuse
+I1201 20:33:45.249525 3842120 task_submitter.cpp:332] 3842096,HandleSuccessInvokeNotify]job-998529f7,driver]scheduler time: 0 ms, invoke time: 243 ms, req id: 361d84dd798a053900, trace id: v25-data-a-first
+I1201 20:33:45.268235 3842117 task_submitter.cpp:214] 3842096,HandleFailInvokeIsDelayScaleDown]job-998529f7,driver]check if invoke is abnormal notify request code 0 requestid 1b0e8b542dad817600
+I1201 20:33:45.268403 3842117 task_submitter.cpp:332] 3842096,HandleSuccessInvokeNotify]job-998529f7,driver]scheduler time: 1 ms, invoke time: 19 ms, req id: 1b0e8b542dad817600, trace id: v25-data-a-reuse
+GO_COMPLETION target=0-v25-benchmark-go-a-data id=1b0e8b542dad81760000
+GO_RESULT handler=BusinessA A={PID:3842292 InstanceID:082f6f08-4818-4331-8000-0000000000f0 RuntimeID:runtime-082f6f08-4818-4331-8000-0000000000f0-124431e22c99} B=&{PID:3842395 InstanceID:0e118d3b-0000-4000-8000-004735a24b63 RuntimeID:runtime-0e118d3b-0000-4000-8000-004735a24b63-fa2e875925ff} A_completion=1b0e8b542dad81760000 B_completion=33852b081f6242310000 ref2=yr-api-obj-1b438c1a-1782-42cb-8fbb-787cbbc1f406 total=200010000
+GO_REUSE_VERIFIED
+I1201 20:33:45.270785 3842153 fs_intf_grpc_reader_writer.cpp:175] 3842096,SingleRecv]job-998529f7,driver]Read failed from function-proxy
+I1201 20:33:45.270803 3842153 fs_intf_grpc_client_reader_writer.cpp:171] 3842096,ReceiveHandler]job-998529f7,driver]end to receiver from function-proxy
+I1201 20:33:45.286655 3842096 libruntime_manager.cpp:414] 3842096,Finalize]job-998529f7,driver]finish to finalize libruntime with context:

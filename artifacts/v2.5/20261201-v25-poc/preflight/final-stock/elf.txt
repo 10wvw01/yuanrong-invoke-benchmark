@@ -1,0 +1,9 @@
+b56abd1eca50e1f22dea63bbac57b09257118a406b3cc680c8d0d2dc9441f47a  /tmp/yr25-final-stock/service/go/bin/goruntime
+    Build ID: 059d9609e832d4ea6ef33fe14f0d78133adf8edd
+2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed  /tmp/yr25-final-stock/service/go/bin/libcpplibruntime.so
+    Build ID: f33b92ccaf063c1529d25025c0b7003735801a27
+89c15073b5b6918d2aef50de1f6b4b0d7077b24061ca27d9b8ef33c63f220c4d  /tmp/yr25-final-stock/plugin/hello.so
+    Build ID: f2c2b98833ed490a48c70409a6cdaa09bd92195d
+15ac65fb4cc768eae76022c77156024c13cd37d0b44368322edd24253590ed1c  /tmp/yr25-final-stock/driver
+    Build ID: 1b92db86b10fbba3f8cccb0875b5c36c2671d016
+Shared: 185, mismatched: 0

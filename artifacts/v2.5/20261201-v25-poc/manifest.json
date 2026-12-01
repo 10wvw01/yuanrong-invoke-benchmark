@@ -1,0 +1,143 @@
+{
+  "experiment_version": "V2.5",
+  "parent_version": "V2.3",
+  "experiment_variant": "all-golang",
+  "status": "feasibility-poc-only",
+  "poc_run_id": "20261201-v25-poc",
+  "formal_run_id": null,
+  "language_driver": "Go",
+  "language_a": "Go",
+  "language_b": "Go",
+  "runtime_a": "Go POSIX",
+  "runtime_b": "Go POSIX",
+  "platform_version": "0.10.0",
+  "go_version": "1.24.1",
+  "runtime_rebuilt": true,
+  "strict_single_variable_comparison": false,
+  "baseline_code_commit": "67886ba253435d50a5a0fd873cf6a6bf9af45f18",
+  "baseline_result_commit": "bcef802cc16c1ba8bd53e04fca8088a7177f356c",
+  "baseline_report_commit": "e737018c29876d4fbdf044ad5c79c954fba4cc13",
+  "baseline_run": "artifacts/v2.3/20261201-v23-r1/",
+  "poc_code_commit": "e123dcaa000d9241dd19fb680ee70e02db9746bc",
+  "yuanrong_source": "eb5bd9716f77e8fcf03227255587c5cfef6f1b6c",
+  "function_system_source": "ed739c0ed23fd9135bfa7ea2c0176e523065a965",
+  "loop_iterations": 20000,
+  "expected_loop_total": 200010000,
+  "input_bytes": 10240,
+  "appended_bytes": 10240,
+  "output_bytes": 20480,
+  "cpu_millicores_per_worker": 400,
+  "memory_mb_per_worker": 256,
+  "concurrency": 1,
+  "retry_times": 0,
+  "formal_sample_counts": {
+    "G0": {
+      "cold": 0,
+      "hot": 0
+    },
+    "G1": {
+      "cold": 0,
+      "hot": 0
+    },
+    "G2": {
+      "cold": 0,
+      "hot": 0
+    },
+    "G3": {
+      "cold": 0,
+      "hot": 0
+    },
+    "G4": {
+      "cold": 0,
+      "hot": 0
+    },
+    "G5": {
+      "cold": 0,
+      "hot": 0
+    },
+    "control": {
+      "cold": 0,
+      "hot": 0
+    },
+    "control_G3": {
+      "cold": 0,
+      "hot": 0
+    },
+    "control_G5": {
+      "cold": 0,
+      "hot": 0
+    }
+  },
+  "configurations": [
+    {
+      "name": "stock-source-rebuild",
+      "platform_patched": false,
+      "hello": "pass",
+      "artifacts": [
+        {
+          "path": "/tmp/yr25-final-stock/service/go/bin/goruntime",
+          "sha256": "b56abd1eca50e1f22dea63bbac57b09257118a406b3cc680c8d0d2dc9441f47a",
+          "build_id": "059d9609e832d4ea6ef33fe14f0d78133adf8edd"
+        },
+        {
+          "path": "/tmp/yr25-final-stock/service/go/bin/libcpplibruntime.so",
+          "sha256": "2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed",
+          "build_id": "f33b92ccaf063c1529d25025c0b7003735801a27"
+        },
+        {
+          "path": "/tmp/yr25-final-stock/plugin/hello.so",
+          "sha256": "89c15073b5b6918d2aef50de1f6b4b0d7077b24061ca27d9b8ef33c63f220c4d",
+          "build_id": "f2c2b98833ed490a48c70409a6cdaa09bd92195d"
+        },
+        {
+          "path": "/tmp/yr25-final-stock/driver",
+          "sha256": "15ac65fb4cc768eae76022c77156024c13cd37d0b44368322edd24253590ed1c",
+          "build_id": "1b92db86b10fbba3f8cccb0875b5c36c2671d016"
+        }
+      ]
+    },
+    {
+      "name": "patched-posix-completion",
+      "platform_patched": true,
+      "hello": "pass",
+      "workload_passes": 2,
+      "first_create_and_reuse": "poc-verified",
+      "clock": "CLOCK_MONOTONIC_RAW",
+      "verified_clock_boundaries": [
+        "T0",
+        "P3",
+        "P4",
+        "T1"
+      ],
+      "artifacts": [
+        {
+          "path": "/tmp/yr25-final-patch/service/go/bin/goruntime",
+          "sha256": "21a5e2f08749205d222594b6b422961198d846b94891109670cd7275d5188f45",
+          "build_id": "b36e080f23b9186c3cc8f8e1b0cb493c60c8d98d"
+        },
+        {
+          "path": "/tmp/yr25-final-patch/service/go/bin/libcpplibruntime.so",
+          "sha256": "2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed",
+          "build_id": "f33b92ccaf063c1529d25025c0b7003735801a27"
+        },
+        {
+          "path": "/tmp/yr25-final-patch/plugin/hello.so",
+          "sha256": "6c30c286b3ab8204b5d39613c52002fb02783f68e0dff0131640b1db42545ae1",
+          "build_id": "bd9483954d040ab465b10f3a538cb415d12b0118"
+        },
+        {
+          "path": "/tmp/yr25-final-patch/driver",
+          "sha256": "2967e99725f5816505e915ab3e294f86bf108cc661cd289178e7bac96e6e223f",
+          "build_id": "4703711a79bc5bc48c488cd70a93b60b1ecd5267"
+        }
+      ]
+    }
+  ],
+  "original_wheel_binaries_overwritten": false,
+  "native_cpp_modified": false,
+  "formal_blockers": [
+    "unpatched completion does not preserve nested output references",
+    "patched completion changes publication path and wire format",
+    "native P1 and P2 not verified in Go ELF"
+  ]
+}

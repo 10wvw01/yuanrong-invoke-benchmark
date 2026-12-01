@@ -1,5 +1,13 @@
 # openYuanrong V2.2 单节点嵌套调用性能实验
 
+## openYuanrong V2.5 — Golang A → Golang B 跨进程函数调用实验
+
+实机可行性 PoC。独立 Go Driver → POSIX Go Worker A → POSIX Go Worker B 已在 0.10.0 的隔离单节点进程部署完成 Hello 闭环。Runtime 与插件使用 Go 1.24.1 共同构建，Worker 通过独立的 `LD_LIBRARY_PATH` 加载 wheel 自带原生库。V2.3 是直接对照基线。
+
+10KB→20KB 业务的嵌套输出引用需要修复 Go POSIX completion 发布路径。V2.5 使用显式托管引用、独立 completion 及 Go POSIX 帧，V2.3 使用 Python Message 和嵌套 ObjectRef 序列化。运行时修复和协议差异影响严格单变量对照，因此本次停止在可行性验证。正式冷、热样本均为 0，未生成两份 v0.6 报告。
+
+[构建与运行](function-a-to-b/v2.5/README.md) · [实机证据](artifacts/v2.5/20261201-v25-poc/) · [FDR 与探针核查](artifacts/v2.5/20261201-v25-poc/source-analysis/fdr.md) · [固定提交的 V2.3 基线数据](artifacts/v2.5/20261201-v25-poc/baseline-reference.csv)
+
 ## openYuanrong V2.3 — B函数累加20000次对照实验
 
 V2.2 是 B 函数累加 1000 次的正式基线。V2.3 将循环增加到 20000 次，实机校验累加和为 200010000。对象大小、资源配置、采样数量、预热规则、探针位置与统计方法沿用 V2.2。两版入口及结果各自归档。

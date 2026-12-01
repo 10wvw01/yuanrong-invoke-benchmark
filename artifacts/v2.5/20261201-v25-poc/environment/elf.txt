@@ -1,0 +1,162 @@
+669fb740670545ec4b91136d9081dc3ef8870af319889ff5f1d5e8c7c96d98a3  ../.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/goruntime
+    Build ID: d4d535cb9f907b68867be0aa76566510348f2099
+ 0x0000000000000001 (NEEDED)             Shared library: [libcpplibruntime.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libresolv.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+../.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/goruntime: go1.24.1
+	path	command-line-arguments
+	dep	github.com/andybalholm/brotli	v1.1.1	h1:PR2pgnyFznKEugtsUo0xLdDop5SKXd5Qf5ysW+7XdTA=
+	dep	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23
+	=>	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23	h1:y/rqdTlQGOwPjuq46XAlXylTJWbBKHsHxJOfuMhtxX8=
+
+	dep	github.com/fsnotify/fsnotify	v1.7.0	h1:8JEhPFa5W2WU7YfeZzPNqzMP6Lwt7L2715Ggo0nosvA=
+	dep	github.com/klauspost/compress	v1.17.11	h1:In6xLpyWOi1+C7tXUUWv2ot1QvBjxevKAaI6IXrJmUc=
+	dep	github.com/panjf2000/ants/v2	v2.10.0	h1:zhRg1pQUtkyRiOFo2Sbqwjp0GfBNo9cUY2/Grpx1p+8=
+	dep	github.com/valyala/bytebufferpool	v1.0.0	h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
+	dep	github.com/valyala/fasthttp	v1.58.0
+	=>	github.com/valyala/fasthttp	v1.58.0	h1:GGB2dWxSbEprU9j0iMJHgdKYJVDyjrOwF9RE59PbRuE=
+
+	dep	github.com/vmihailenco/msgpack	v4.0.4+incompatible	h1:dSLoQfGFAo3F6OoNhwUmLwVgaUXK79GlxNBwueZn0xI=
+	dep	go.uber.org/multierr	v1.10.0	h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=
+	dep	go.uber.org/zap	v1.27.0
+	=>	go.uber.org/zap	v1.27.0	h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+
+	dep	golang.org/x/crypto	v0.29.0
+	=>	golang.org/x/crypto	v0.24.0	h1:mnl8DM0o513X8fdIkmyFE/5hTYxbwYOjDS/+rK6qpRI=
+
+	dep	golang.org/x/sync	v0.7.0
+	=>	golang.org/x/sync	v0.0.0-20190423024810-112230192c58	h1:8gQV6CLnAEikrhgkHFbMAEhagSSnXWGV915qUMm9mrU=
+
+	dep	golang.org/x/sys	v0.27.0
+	=>	golang.org/x/sys	v0.21.0	h1:rF+pYz3DAGSQAxAu1CbC7catZg4ebC4UIeIhKxBZvws=
+
+	dep	yuanrong.org/kernel/runtime	(devel)
+	build	-buildmode=pie
+	build	-compiler=gc
+	build	-ldflags="-extldflags \"-fPIC -fstack-protector-strong -Wl,-z,now,-z,relro,-z,noexecstack,-s -Wall -Werror\""
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed  ../.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin/libcpplibruntime.so
+    Build ID: f33b92ccaf063c1529d25025c0b7003735801a27
+ 0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+38d19c26dd3cf1789ab72609afc23404a59d4ea79aa0e4e47724f51c21b404f5  /tmp/yr-v25-build/service/go/bin/goruntime
+    Build ID: 3b1d98fb4052548f9b5aebdcdea9b4ae7527e65d
+ 0x0000000000000001 (NEEDED)             Shared library: [libcpplibruntime.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+/tmp/yr-v25-build/service/go/bin/goruntime: go1.24.1
+	path	yuanrong.org/kernel/runtime/runtime
+	mod	yuanrong.org/kernel/runtime	(devel)
+	dep	github.com/andybalholm/brotli	v1.1.1	h1:PR2pgnyFznKEugtsUo0xLdDop5SKXd5Qf5ysW+7XdTA=
+	dep	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23
+	=>	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23	h1:y/rqdTlQGOwPjuq46XAlXylTJWbBKHsHxJOfuMhtxX8=
+
+	dep	github.com/fsnotify/fsnotify	v1.7.0	h1:8JEhPFa5W2WU7YfeZzPNqzMP6Lwt7L2715Ggo0nosvA=
+	dep	github.com/klauspost/compress	v1.17.11	h1:In6xLpyWOi1+C7tXUUWv2ot1QvBjxevKAaI6IXrJmUc=
+	dep	github.com/panjf2000/ants/v2	v2.10.0	h1:zhRg1pQUtkyRiOFo2Sbqwjp0GfBNo9cUY2/Grpx1p+8=
+	dep	github.com/valyala/bytebufferpool	v1.0.0	h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
+	dep	github.com/valyala/fasthttp	v1.58.0
+	=>	github.com/valyala/fasthttp	v1.58.0	h1:GGB2dWxSbEprU9j0iMJHgdKYJVDyjrOwF9RE59PbRuE=
+
+	dep	github.com/vmihailenco/msgpack	v4.0.4+incompatible	h1:dSLoQfGFAo3F6OoNhwUmLwVgaUXK79GlxNBwueZn0xI=
+	dep	go.uber.org/multierr	v1.10.0	h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=
+	dep	go.uber.org/zap	v1.27.0
+	=>	go.uber.org/zap	v1.27.0	h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+
+	dep	golang.org/x/crypto	v0.29.0
+	=>	golang.org/x/crypto	v0.24.0	h1:mnl8DM0o513X8fdIkmyFE/5hTYxbwYOjDS/+rK6qpRI=
+
+	dep	golang.org/x/sync	v0.7.0
+	=>	golang.org/x/sync	v0.0.0-20190423024810-112230192c58	h1:8gQV6CLnAEikrhgkHFbMAEhagSSnXWGV915qUMm9mrU=
+
+	dep	golang.org/x/sys	v0.27.0
+	=>	golang.org/x/sys	v0.21.0	h1:rF+pYz3DAGSQAxAu1CbC7catZg4ebC4UIeIhKxBZvws=
+
+	build	-buildmode=pie
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=-L/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed  /tmp/yr-v25-build/service/go/bin/libcpplibruntime.so
+    Build ID: f33b92ccaf063c1529d25025c0b7003735801a27
+ 0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+58102c089156e46b5d6eda4aaf13f8d7f3aae49576d415017b8bd1520645f191  /tmp/yr-v25-build/plugin/hello.so
+    Build ID: 23517744996bdafc7e35e8397e38420c58aa08e0
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+/tmp/yr-v25-build/plugin/hello.so: go1.24.1
+	path	yuanrong.org/kernel/runtime/worker
+	mod	yuanrong.org/kernel/runtime	(devel)
+	dep	go.uber.org/multierr	v1.10.0	h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=
+	dep	go.uber.org/zap	v1.27.0
+	=>	go.uber.org/zap	v1.27.0	h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+
+	build	-buildmode=plugin
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=-L/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+a52e5d39c085aa6f1ca3b913ac254a570201512a9bce6c78f3f4dc701e33c690  /tmp/yr-v25-build/driver
+    Build ID: d429a50e61d009ed0fb7bcfbc27646a9f1e62312
+ 0x0000000000000001 (NEEDED)             Shared library: [libcpplibruntime.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+/tmp/yr-v25-build/driver: go1.24.1
+	path	yuanrong.org/kernel/runtime/driver
+	mod	yuanrong.org/kernel/runtime	(devel)
+	dep	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23
+	=>	github.com/asaskevich/govalidator/v11	v11.0.1-0.20250122183457-e11347878e23	h1:y/rqdTlQGOwPjuq46XAlXylTJWbBKHsHxJOfuMhtxX8=
+
+	dep	github.com/vmihailenco/msgpack	v4.0.4+incompatible	h1:dSLoQfGFAo3F6OoNhwUmLwVgaUXK79GlxNBwueZn0xI=
+	dep	go.uber.org/multierr	v1.10.0	h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=
+	dep	go.uber.org/zap	v1.27.0
+	=>	go.uber.org/zap	v1.27.0	h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=-L/home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/runtime/service/go/bin
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	linux-vdso.so.1 (0x00007fffc5947000)
+	libcpplibruntime.so => not found
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb550400000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fb551a91000)
+	linux-vdso.so.1 (0x00007ffc26beb000)
+	libcpplibruntime.so => /tmp/yr-v25-build/service/go/bin/libcpplibruntime.so (0x0000729b43a00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000729b43600000)
+	libcurl.so.4 => /tmp/yr-v25-build/service/go/bin/libcurl.so.4 (0x0000729b46b5a000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000729b46a71000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000729b43200000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000729b47ce9000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000729b47d23000)
+	libssl.so.1.1 => /tmp/yr-v25-build/service/go/bin/libssl.so.1.1 (0x0000729b4396d000)
+	libcrypto.so.1.1 => /tmp/yr-v25-build/service/go/bin/libcrypto.so.1.1 (0x0000729b42e00000)
+	libz.so.1 => /tmp/yr-v25-build/service/go/bin/libz.so.1 (0x0000729b47cd0000)

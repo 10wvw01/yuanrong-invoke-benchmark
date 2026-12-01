@@ -1,0 +1,25 @@
+{10.3.0.8:45903  0  10.3.0.8:53063  0  true job-af238426 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:27:49.848764 3832268 libruntime_manager.cpp:211] 3832268,Init]job-af238426,driver]Job ID: job-af238426, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:27:49.869891 3832268 fs_intf_impl.cpp:1446] 3832268,operator()]job-af238426,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3831049, node ip is 10.3.0.8
+I1201 20:27:49.870045 3832268 fs_intf_grpc_client_reader_writer.cpp:285] 3832268,BuildStreamWithRetry]job-af238426,driver]start build grpc stream, src instance is driver-job-af238426, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:27:49.871596 3832326 fs_intf_grpc_client_reader_writer.cpp:152] 3832268,ReceiveHandler]job-af238426,driver]begin to receive msg from function-proxy
+GO_DRIVER pid=3832268 is_driver=true
+I1201 20:27:49.872202 3832268 libruntime_manager.cpp:242] 3832268,Init]job-af238426,driver]succeed to init libruntime, job ID: job-af238426, tenant ID: default
+I1201 20:27:49.874226 3832326 fs_intf_grpc_reader_writer.cpp:175] 3832268,SingleRecv]job-af238426,driver]Read failed from function-proxy
+I1201 20:27:49.874231 3832326 fs_intf_grpc_client_reader_writer.cpp:171] 3832268,ReceiveHandler]job-af238426,driver]end to receiver from function-proxy
+{10.3.0.8:45903  0  10.3.0.8:53063  0  true job-a5e1dd71 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:27:49.906684 3832328 libruntime_manager.cpp:211] 3832328,Init]job-a5e1dd71,driver]Job ID: job-a5e1dd71, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:27:49.915005 3832328 fs_intf_impl.cpp:1446] 3832328,operator()]job-a5e1dd71,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3831049, node ip is 10.3.0.8
+I1201 20:27:49.915196 3832328 fs_intf_grpc_client_reader_writer.cpp:285] 3832328,BuildStreamWithRetry]job-a5e1dd71,driver]start build grpc stream, src instance is driver-job-a5e1dd71, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+GO_DRIVER pid=3832328 is_driver=true
+I1201 20:27:49.916868 3832385 fs_intf_grpc_client_reader_writer.cpp:152] 3832328,ReceiveHandler]job-a5e1dd71,driver]begin to receive msg from function-proxy
+I1201 20:27:49.917044 3832328 libruntime_manager.cpp:242] 3832328,Init]job-a5e1dd71,driver]succeed to init libruntime, job ID: job-a5e1dd71, tenant ID: default
+GO_COMPLETION target=0-v25-benchmark-go-a id=5086160b92462b950000
+I1201 20:27:49.918554 3832348 instance_manager.cpp:319] 3832328,NeedCreateNewIns]job-a5e1dd71,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go-a/$latest
+I1201 20:27:52.620191 3832348 task_submitter.cpp:567] 3832328,SendInvokeReq]job-a5e1dd71,driver]invoke function HelloA, instance: beba37a8-13e9-4c00-8000-00000000df1d, lease: , req: 5086160b92462b9500, trace: v25-hello-a
+I1201 20:27:52.694622 3832352 task_submitter.cpp:214] 3832328,HandleFailInvokeIsDelayScaleDown]job-a5e1dd71,driver]check if invoke is abnormal notify request code 0 requestid 5086160b92462b9500
+I1201 20:27:52.694734 3832352 task_submitter.cpp:332] 3832328,HandleSuccessInvokeNotify]job-a5e1dd71,driver]scheduler time: 2703 ms, invoke time: 74 ms, req id: 5086160b92462b9500, trace id: v25-hello-a
+GO_RESULT A={PID:3832398 InstanceID:beba37a8-13e9-4c00-8000-00000000df1d RuntimeID:runtime-beba37a8-13e9-4c00-8000-00000000df1d-007dc6637dc9} B=&{PID:3832456 InstanceID:8a83f324-0000-4000-8000-0011f5056099 RuntimeID:runtime-8a83f324-0000-4000-8000-0011f5056099-2d2fe8b0df80} A_completion=5086160b92462b950000 B_completion=23378bc2efc6546a0000
+I1201 20:27:52.709012 3832385 fs_intf_grpc_reader_writer.cpp:175] 3832328,SingleRecv]job-a5e1dd71,driver]Read failed from function-proxy
+I1201 20:27:52.709048 3832385 fs_intf_grpc_client_reader_writer.cpp:171] 3832328,ReceiveHandler]job-a5e1dd71,driver]end to receiver from function-proxy
+I1201 20:27:52.721042 3832328 libruntime_manager.cpp:414] 3832328,Finalize]job-a5e1dd71,driver]finish to finalize libruntime with context:

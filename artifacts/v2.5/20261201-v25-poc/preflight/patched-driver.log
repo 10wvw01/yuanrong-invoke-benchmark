@@ -1,0 +1,35 @@
+{10.3.0.8:55997  0  10.3.0.8:34317  0  true job-a3850d7a driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:29:24.157931 3834627 libruntime_manager.cpp:211] 3834627,Init]job-a3850d7a,driver]Job ID: job-a3850d7a, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:29:24.184335 3834627 fs_intf_impl.cpp:1446] 3834627,operator()]job-a3850d7a,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3833539, node ip is 10.3.0.8
+I1201 20:29:24.184496 3834627 fs_intf_grpc_client_reader_writer.cpp:285] 3834627,BuildStreamWithRetry]job-a3850d7a,driver]start build grpc stream, src instance is driver-job-a3850d7a, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:29:24.187294 3834685 fs_intf_grpc_client_reader_writer.cpp:152] 3834627,ReceiveHandler]job-a3850d7a,driver]begin to receive msg from function-proxy
+GO_DRIVER pid=3834627 is_driver=true
+I1201 20:29:24.189340 3834627 libruntime_manager.cpp:242] 3834627,Init]job-a3850d7a,driver]succeed to init libruntime, job ID: job-a3850d7a, tenant ID: default
+I1201 20:29:24.196147 3834685 fs_intf_grpc_reader_writer.cpp:175] 3834627,SingleRecv]job-a3850d7a,driver]Read failed from function-proxy
+I1201 20:29:24.196156 3834685 fs_intf_grpc_client_reader_writer.cpp:171] 3834627,ReceiveHandler]job-a3850d7a,driver]end to receiver from function-proxy
+I1201 20:29:24.201307 3834627 libruntime_manager.cpp:414] 3834627,Finalize]job-a3850d7a,driver]finish to finalize libruntime with context:
+{10.3.0.8:55997  0  10.3.0.8:34317  0  true job-97464ef0 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  true  0 default/0-v25-benchmark-go-a/$latest    true 10    false    false}
+I1201 20:29:24.231952 3834687 libruntime_manager.cpp:211] 3834687,Init]job-97464ef0,driver]Job ID: job-97464ef0, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:29:24.244567 3834687 fs_intf_impl.cpp:1446] 3834687,operator()]job-97464ef0,driver]serverVersion is yr-functionsystem-v0.10.0, node id is VM-0-8-ubuntu-3833539, node ip is 10.3.0.8
+I1201 20:29:24.244877 3834687 fs_intf_grpc_client_reader_writer.cpp:285] 3834687,BuildStreamWithRetry]job-97464ef0,driver]start build grpc stream, src instance is driver-job-97464ef0, dst instance is function-proxy, token is empty: true, ak is: , sk is empty: true
+I1201 20:29:24.247029 3834744 fs_intf_grpc_client_reader_writer.cpp:152] 3834687,ReceiveHandler]job-97464ef0,driver]begin to receive msg from function-proxy
+I1201 20:29:24.247076 3834687 libruntime_manager.cpp:242] 3834687,Init]job-97464ef0,driver]succeed to init libruntime, job ID: job-97464ef0, tenant ID: default
+GO_DRIVER pid=3834687 is_driver=true
+GO_COMPLETION target=0-v25-benchmark-go-a id=eaf61e9fe6a5c72e0000
+I1201 20:29:24.247965 3834707 instance_manager.cpp:319] 3834687,NeedCreateNewIns]job-97464ef0,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go-a/$latest
+I1201 20:29:25.852701 3834707 task_submitter.cpp:567] 3834687,SendInvokeReq]job-97464ef0,driver]invoke function HelloA, instance: 8b1c0000-0000-4000-8073-ebfa556ce8ae, lease: , req: eaf61e9fe6a5c72e00, trace: v25-HelloA
+I1201 20:29:25.921101 3834712 task_submitter.cpp:214] 3834687,HandleFailInvokeIsDelayScaleDown]job-97464ef0,driver]check if invoke is abnormal notify request code 0 requestid eaf61e9fe6a5c72e00
+I1201 20:29:25.921165 3834712 task_submitter.cpp:332] 3834687,HandleSuccessInvokeNotify]job-97464ef0,driver]scheduler time: 1605 ms, invoke time: 69 ms, req id: eaf61e9fe6a5c72e00, trace id: v25-HelloA
+GO_RESULT handler=HelloA A={PID:3834752 InstanceID:8b1c0000-0000-4000-8073-ebfa556ce8ae RuntimeID:runtime-8b1c0000-0000-4000-8073-ebfa556ce8ae-76a0d491bbae} B=&{PID:3834810 InstanceID:ae570e03-494f-4e24-8000-00000000006b RuntimeID:runtime-ae570e03-494f-4e24-8000-00000000006b-00003dd45e35} A_completion=eaf61e9fe6a5c72e0000 B_completion=1a66ce497b0711870000 ref2= total=0
+GO_COMPLETION target=0-v25-benchmark-go-a-data id=9ed4b36a581684170000
+I1201 20:29:25.921677 3834707 instance_manager.cpp:319] 3834687,NeedCreateNewIns]job-97464ef0,driver]required (1) < creating (1) + available (0); no need to create more for function: default/0-v25-benchmark-go-a-data/$latest
+I1201 20:29:25.981622 3834707 task_submitter.cpp:567] 3834687,SendInvokeReq]job-97464ef0,driver]invoke function BusinessA, instance: 7d2d4965-e276-482e-8000-000000000035, lease: , req: 9ed4b36a5816841700, trace: v25-BusinessA
+I1201 20:29:26.235708 3834710 task_submitter.cpp:214] 3834687,HandleFailInvokeIsDelayScaleDown]job-97464ef0,driver]check if invoke is abnormal notify request code 2002 requestid 9ed4b36a5816841700
+I1201 20:29:26.235809 3834710 task_submitter.cpp:214] 3834687,HandleFailInvokeIsDelayScaleDown]job-97464ef0,driver]check if invoke is abnormal notify request code 2002 requestid 9ed4b36a5816841700
+E1201 20:29:26.235903 3834710 task_submitter.cpp:255] 3834687,HandleFailInvokeNotify]job-97464ef0,driver]normal invoke requet fail, don't need retry, raw request id is 9ed4b36a5816841700, code is: 2002, trace id is v25-BusinessA, seq is 0, complete request id is 9ed4b36a5816841700
+E1201 20:29:26.236102 3834687 libruntime.cpp:956] 3834687,WaitBeforeGet]job-97464ef0,driver]WaitBeforeGet gets exceptionIds. exceptionIds: 9ed4b36a581684170000
+W1201 20:29:26.237959 3834687 normal_instance_manager.cpp:38] 3834687,operator()]job-97464ef0,driver]kill req send failed, instance id is 7d2d4965-e276-482e-8000-000000000035
+I1201 20:29:26.238194 3834744 fs_intf_grpc_reader_writer.cpp:175] 3834687,SingleRecv]job-97464ef0,driver]Read failed from function-proxy
+I1201 20:29:26.238196 3834744 fs_intf_grpc_client_reader_writer.cpp:171] 3834687,ReceiveHandler]job-97464ef0,driver]end to receiver from function-proxy
+I1201 20:29:26.248946 3834687 libruntime_manager.cpp:414] 3834687,Finalize]job-97464ef0,driver]finish to finalize libruntime with context:
+2026/12/01 20:29:26 invalid 0-v25-benchmark-go-a-data result frame:

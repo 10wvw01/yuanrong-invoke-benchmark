@@ -1,0 +1,7 @@
+{10.3.0.8:60715  0  10.3.0.8:50231  0  true job-5e05e293 driver   INFO  400 20 0 {<nil> <nil> <nil> <nil> <nil> <nil> <nil>} <nil> 2 -1 100 false false 10 [] false     200  false  0 default/0-v25-benchmark-go/$latest    true 10    false    false}
+I1201 20:24:59.115341 3826543 libruntime_manager.cpp:211] 3826543,Init]job-5e05e293,driver]Job ID: job-5e05e293, runtime ID: driver, log dir: , log level is INFO, is Driver true
+I1201 20:24:59.126415 3826543 client_manager.cpp:205] 3826543,Init]job-5e05e293,driver]http initial connection num 10
+E1201 20:24:59.134276 3826558 async_http_client.cpp:117] 3826543,OnRead]job-5e05e293,driver]requestId adf3e710c76e6dcb00 failed to read response , err message: bad version, client disconnect
+E1201 20:24:59.137265 3826543 libruntime_manager.cpp:245] 3826543,Init]job-5e05e293,driver]failed to init libruntime, job Id: job-5e05e293, tenant ID: default, code: 3002, msg: network error between client and frontend, error_code: bad version, requestId: adf3e710c76e6dcb00
+W1201 20:24:59.137291 3826543 libruntime_manager.cpp:251] 3826543,Init]job-5e05e293,driver]No libruntime in memory, close all gloabl timer
+2026/12/01 20:24:59 initialize Go Driver: failed to init libruntime, code: 3002, message: network error between client and frontend, error_code: bad version, requestId: adf3e710c76e6dcb00

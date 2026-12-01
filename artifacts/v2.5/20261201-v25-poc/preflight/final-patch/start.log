@@ -1,0 +1,52 @@
+2026-12-01 20:33:28.908 | INFO    | yr.cli.main:start:233 - Starting yr in master mode
+2026-12-01 20:33:28.921 | INFO    | yr.cli.utils:port_or_free:86 - port 32380 is occupied, use 59663 instead
+2026-12-01 20:33:28.922 | INFO    | yr.cli.utils:port_or_free:86 - port 31501 is occupied, use 50125 instead
+2026-12-01 20:33:28.922 | INFO    | yr.cli.utils:port_or_free:86 - port 22770 is occupied, use 32853 instead
+2026-12-01 20:33:28.922 | INFO    | yr.cli.utils:port_or_free:86 - port 22772 is occupied, use 54503 instead
+2026-12-01 20:33:28.922 | INFO    | yr.cli.utils:port_or_free:86 - port 22773 is occupied, use 48501 instead
+2026-12-01 20:33:28.922 | INFO    | yr.cli.utils:port_or_free:86 - port 22774 is occupied, use 34991 instead
+2026-12-01 20:33:28.922 | INFO    | yr.cli.utils:port_or_free:86 - port 58866 is occupied, use 37459 instead
+2026-12-01 20:33:29.005 | INFO    | yr.cli.system_launcher:start_all:449 - Starting system components...
+2026-12-01 20:33:29.005 | INFO    | yr.cli.system_launcher:_prepare_environment:693 - Created symlink /tmp/yr25.WAF4aaL9/latest -> /tmp/yr25.WAF4aaL9/20261201_203328
+2026-12-01 20:33:29.077 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:855 - Waiting for cluster to be ready...
+2026-12-01 20:33:42.082 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:865 - ✅ All components are healthy!
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:904 - Component Status:
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:905 - ------------------------------------------------------------
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:906 - Component            PID      Status
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:907 - ------------------------------------------------------------
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - etcd                 3840991  healthy
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_master            3841403  healthy
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_worker            3841014  healthy
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_master      3841360  healthy
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_proxy       3841897  healthy
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_agent       3841990  healthy
+2026-12-01 20:33:42.083 | INFO    | yr.cli.system_launcher:_print_status_from_session:913 - ------------------------------------------------------------
+To join an existing cluster, execute the following commands in your shell on worker nodes:
+
+yr start -s 'values.etcd.address=[ { ip = "10.3.0.8", peer_port = "59663", port = "32379" }, ]' -s 'values.ds_master.ip="10.3.0.8"' -s 'values.ds_master.port="12123"' -s 'values.function_master.ip="10.3.0.8"' -s 'values.function_master.global_scheduler_port="32853"'
+
+OR
+
+mkdir -p /etc/yuanrong/ && cat << EOF > /etc/yuanrong/config.toml && yr start
+[values.etcd]
+address = [
+    { ip = "10.3.0.8", peer_port = "59663", port = "32379" },
+]
+
+[values.ds_master]
+ip = "10.3.0.8"
+port = "12123"
+
+[values.function_master]
+ip = "10.3.0.8"
+global_scheduler_port = "32853"
+
+EOF
+
+OR
+
+yr start --master_address http://10.3.0.8:32853
+
+NOTE: If you have your own config file or additional -s overrides, merge them with the generated config and include the merged --config/-s options in the yr start command.
+
+❕Check logs in /tmp/yr25.WAF4aaL9/20261201_203328/logs for details.
