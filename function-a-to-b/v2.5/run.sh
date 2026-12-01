@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ $# != 1 ]]; then
-    echo "Usage: $0 BUILD_DIRECTORY" >&2
+if [[ $# < 1 || $# > 3 ]]; then
+    echo "Usage: $0 BUILD_DIRECTORY [PATH_PRECHECK_OUTPUT | --smoke OUTPUT | --formal OUTPUT]" >&2
     exit 2
 fi
 yr_command=${YR:-yr}
@@ -41,7 +41,34 @@ bus=$(sed -n 's/.*bus:\([^,]*\).*/\1/p' "$info")
 ds=$(sed -n 's/.*ds-worker:\([^,]*\).*/\1/p' "$info")
 export LD_LIBRARY_PATH="$out/service/go/bin"
 export YR_LOG_PATH="$session/driver-logs"
+if [[ $# == 3 ]]; then
+    [[ ${YR_V25_PATCHED:-0} == 1 ]]
+    here=$(cd "$(dirname "$0")" && pwd)
+    mode=()
+    case $2 in
+        --smoke) mode+=(--smoke) ;;
+        --formal) ;;
+        *) exit 2 ;;
+    esac
+    "$out/driver" --server "$ip:$bus" --data-system "$ip:$ds" \
+        --library "$LD_LIBRARY_PATH" --matrix "$(realpath -m "$3")" \
+        --probe-runner "$here/probes/record-path.sh" "${mode[@]}"
+    exit
+fi
 timeout 25 "$out/driver" --server "$ip:$bus" --data-system "$ip:$ds" --init-only
 args=()
 if [[ ${YR_V25_PATCHED:-0} == 1 ]]; then args+=(--business); fi
 timeout 35 "$out/driver" --server "$ip:$bus" --data-system "$ip:$ds" --library "$LD_LIBRARY_PATH" "${args[@]}"
+
+if [[ $# == 2 ]]; then
+    [[ ${YR_V25_PATCHED:-0} == 1 ]]
+    precheck=$(realpath "$2")
+    [[ -d $precheck ]]
+    for index in {1..10}; do
+        hot=0
+        if [[ $index == 10 ]]; then hot=10; fi
+        timeout 120 "$out/driver" --server "$ip:$bus" --data-system "$ip:$ds" \
+            --library "$LD_LIBRARY_PATH" --path-job "$precheck/job-$index" \
+            --hot-count "$hot" > "$precheck/job-$index.log" 2>&1
+    done
+fi

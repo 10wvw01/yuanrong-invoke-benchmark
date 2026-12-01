@@ -4,7 +4,9 @@ package poc
 import (
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"os"
 
 	"golang.org/x/sys/unix"
 
@@ -23,6 +25,13 @@ type Identity struct {
 }
 
 type Result struct {
+	BusinessMarks   []int64 `json:",omitempty"`
+	GetReturn       int64   `json:",omitempty"`
+	RefRestore      int64   `json:",omitempty"`
+	BeforeBoot      int64
+	T0              int64
+	T1              int64
+	Ref1            string
 	P3              int64
 	P4              int64
 	Worker          Identity
@@ -44,20 +53,26 @@ func Encode(result Result) ([]byte, error) {
 	return frame, nil
 }
 
-func RawClock() (int64, error) {
+func Clock(id int32) (int64, error) {
 	var clock unix.Timespec
-	if err := unix.ClockGettime(unix.CLOCK_MONOTONIC_RAW, &clock); err != nil {
+	if err := unix.ClockGettime(id, &clock); err != nil {
 		return 0, err
 	}
 	return clock.Nano(), nil
 }
 
-func Invoke(rt api.LibruntimeAPI, target, handler, library, trace string, bounds *[2]int64, args ...api.Arg) (Result, string, error) {
+func RawClock() (int64, error) {
+	return Clock(unix.CLOCK_MONOTONIC_RAW)
+}
+
+func Invoke(rt api.LibruntimeAPI, target, handler, library, trace, markPath string, bounds *[2]int64, args ...api.Arg) (Result, string, error) {
 	meta := api.FunctionMeta{FuncName: handler, FuncID: "default/" + target + "/$latest", Language: api.Golang}
 	env, err := json.Marshal(map[string]string{
-		"LD_LIBRARY_PATH": library,
-		"INIT_HANDLER":    "hello.Init",
-		"CALL_HANDLER":    "hello." + handler,
+		"LD_LIBRARY_PATH":         library,
+		"INIT_HANDLER":            "hello.Init",
+		"CALL_HANDLER":            "hello." + handler,
+		"YR_V25_MARK_FILE":        markPath,
+		"YR_V25_WORKLOAD_PROFILE": os.Getenv("YR_V25_WORKLOAD_PROFILE"),
 	})
 	if err != nil {
 		return Result{}, "", err
@@ -75,17 +90,18 @@ func Invoke(rt api.LibruntimeAPI, target, handler, library, trace string, bounds
 	if err != nil {
 		return Result{}, "", fmt.Errorf("submit %s: %w", target, err)
 	}
+	trackCompletion := bounds != nil && os.Getenv("YR_V25_WORKLOAD_PROFILE") == "G5"
 	objects, err := rt.Get([]string{completion}, 15000)
 	if err != nil {
 		return Result{}, completion, fmt.Errorf("get %s completion: %w", target, err)
 	}
-	if bounds != nil {
-		bounds[1], err = RawClock()
+	var getReturn int64
+	if trackCompletion {
+		getReturn, err = RawClock()
 		if err != nil {
 			return Result{}, completion, err
 		}
 	}
-	fmt.Printf("GO_COMPLETION target=%s id=%s\n", target, completion)
 	if len(objects) != 1 {
 		return Result{}, completion, fmt.Errorf("expected one %s completion, got %d", target, len(objects))
 	}
@@ -101,6 +117,26 @@ func Invoke(rt api.LibruntimeAPI, target, handler, library, trace string, bounds
 	}
 	if result.Worker.PID <= 0 || result.Worker.InstanceID == "" || result.Worker.RuntimeID == "" {
 		return Result{}, completion, fmt.Errorf("incomplete identity from %s: %+v", target, result.Worker)
+	}
+	if bounds != nil {
+		if result.Ref2 == "" {
+			return Result{}, completion, fmt.Errorf("no output reference in %s completion", target)
+		}
+		if trackCompletion {
+			result.GetReturn = getReturn
+			result.RefRestore, err = RawClock()
+			if err != nil {
+				return Result{}, completion, err
+			}
+		}
+		if _, err := rt.GIncreaseRef([]string{result.Ref2}); err != nil {
+			return Result{}, completion, err
+		}
+		bounds[1], err = RawClock()
+		if err != nil {
+			_, cleanup := rt.GDecreaseRef([]string{result.Ref2})
+			return Result{}, completion, errors.Join(err, cleanup)
+		}
 	}
 	return result, completion, nil
 }

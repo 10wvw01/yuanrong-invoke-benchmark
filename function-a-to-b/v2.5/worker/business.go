@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"os"
 
+	"golang.org/x/sys/unix"
+
 	"yuanrong.org/kernel/runtime/libruntime/api"
 	"yuanrong.org/kernel/runtime/libruntime/common/uuid"
 	"yuanrong.org/kernel/runtime/poc"
@@ -43,55 +45,68 @@ func release(id string) error {
 	return err
 }
 
-func BusinessA(args []api.Arg) (_ []byte, err error) {
+func BusinessA(args []api.Arg) (_ []byte, nested []string, err error) {
 	if len(args) == 2 && string(args[1].Data) == "ready" {
-		return poc.Encode(poc.Result{Worker: identity()})
+		frame, err := poc.Encode(poc.Result{Worker: identity()})
+		return frame, nil, err
 	}
 	randData := make([]byte, 7680)
 	if _, err := rand.Read(randData); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	input := make([]byte, payloadSize)
 	base64.StdEncoding.Encode(input, randData)
 	ref1, err := put(input)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	defer func() { err = errors.Join(err, release(ref1)) }()
-	fmt.Printf("GO_REF1 id=%s bytes=%d\n", ref1, len(input))
 	arg := api.Arg{Type: api.Value, Data: []byte(ref1), NestedObjectIDs: []string{ref1}}
-	var bounds [2]int64
-	result, completion, err := poc.Invoke(rt, poc.B+"-data", "BusinessBCompat", os.Getenv("LD_LIBRARY_PATH"), "v25-data-b-"+ref1, &bounds, arg)
+	beforeBoot, err := poc.Clock(unix.CLOCK_BOOTTIME)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	if !(bounds[0] <= result.P3 && result.P3 <= result.P4 && result.P4 <= bounds[1]) || bounds[0] <= 0 {
-		return nil, fmt.Errorf("inconsistent CLOCK_MONOTONIC_RAW boundaries: %v %d %d", bounds, result.P3, result.P4)
+	var bounds [2]int64
+	result, completion, err := poc.Invoke(rt, poc.B+"-data", "BusinessBCompat", os.Getenv("LD_LIBRARY_PATH"), "v25-data-b-"+ref1, os.Getenv("YR_V25_MARK_FILE"), &bounds, arg)
+	if completion != "" {
+		defer func() { err = errors.Join(err, release(completion)) }()
 	}
-	fmt.Printf("GO_CLOCK completion=%s T0=%d P3=%d P4=%d T1=%d\n", completion, bounds[0], result.P3, result.P4, bounds[1])
+	if err != nil {
+		return nil, nil, err
+	}
+	defer func() {
+		if len(nested) == 0 {
+			err = errors.Join(err, release(result.Ref2))
+		}
+	}()
+	if timed && !(bounds[0] <= result.P3 && result.P3 <= result.P4 && result.P4 <= bounds[1]) {
+		return nil, nil, fmt.Errorf("inconsistent CLOCK_MONOTONIC_RAW boundaries: %v %d %d", bounds, result.P3, result.P4)
+	}
+
 	if result.Ref2 == ref1 || result.Ref2 == completion || result.Ref2 == "" || result.LoopTotal != 200010000 {
-		return nil, fmt.Errorf("invalid B outcome: %+v", result)
+		return nil, nil, fmt.Errorf("invalid B outcome: %+v", result)
 	}
-	if _, err := rt.GIncreaseRef([]string{result.Ref2}); err != nil {
-		return nil, err
-	}
-	defer func() { err = errors.Join(err, release(result.Ref2)) }()
 	output, err := get(result.Ref2, 2*payloadSize)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	original, err := get(ref1, payloadSize)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if !bytes.Equal(original, input) || !bytes.Equal(output[:payloadSize], input) ||
 		!bytes.Equal(output[payloadSize:], bytes.Repeat([]byte{'B'}, payloadSize)) {
-		return nil, fmt.Errorf("object data mismatch")
+		return nil, nil, fmt.Errorf("object data mismatch")
 	}
-	fmt.Printf("GO_VERIFIED ref1=%s ref2=%s completion=%s input=%d output=%d total=%d\n",
-		ref1, result.Ref2, completion, len(original), len(output), result.LoopTotal)
-	return poc.Encode(poc.Result{Worker: identity(), Child: &result.Worker, ChildCompletion: completion,
-		Ref2: result.Ref2, LoopTotal: result.LoopTotal})
+
+	frame, err := poc.Encode(poc.Result{Worker: identity(), Child: &result.Worker, ChildCompletion: completion,
+		Ref1: ref1, Ref2: result.Ref2, LoopTotal: result.LoopTotal,
+		BusinessMarks: result.BusinessMarks, GetReturn: result.GetReturn, RefRestore: result.RefRestore,
+		BeforeBoot: beforeBoot, T0: bounds[0], T1: bounds[1], P3: result.P3, P4: result.P4})
+	if err != nil {
+		return nil, nil, err
+	}
+	return frame, []string{result.Ref2}, nil
 }
 
 //go:noinline
@@ -105,38 +120,85 @@ func loopTotal() int64 {
 
 // BusinessBCompat is loaded by the independent nested-completion patch only.
 func BusinessBCompat(args []api.Arg) ([]byte, []string, error) {
-	p3, err := poc.RawClock()
-	if err != nil {
-		return nil, nil, err
+	var p3, p4 int64
+	var err error
+	if timed {
+		p3, err = poc.RawClock()
+		if err != nil {
+			return nil, nil, err
+		}
 	}
 	if len(args) != 2 || len(args[1].Data) == 0 {
 		return nil, nil, fmt.Errorf("expected POSIX metadata and input reference payload")
 	}
 	ref1 := string(args[1].Data)
+	var businessMarks []int64
+	stamp := func() error {
+		value, err := poc.RawClock()
+		if err != nil {
+			return err
+		}
+		businessMarks = append(businessMarks, value)
+		return nil
+	}
+	if detailed {
+		businessMarks = make([]int64, 0, 5)
+	}
+	if detailed {
+		if err := stamp(); err != nil {
+			return nil, nil, err
+		}
+	}
 	input, err := get(ref1, payloadSize)
 	if err != nil {
 		return nil, nil, err
+	}
+	if detailed {
+		if err := stamp(); err != nil {
+			return nil, nil, err
+		}
 	}
 	for _, value := range input {
 		if value >= 128 {
 			return nil, nil, fmt.Errorf("non-ASCII input")
 		}
 	}
+	if detailed {
+		if err := stamp(); err != nil {
+			return nil, nil, err
+		}
+	}
 	total := loopTotal()
+	if detailed {
+		if err := stamp(); err != nil {
+			return nil, nil, err
+		}
+	}
 	output := make([]byte, 2*payloadSize)
 	copy(output, input)
 	for i := payloadSize; i < len(output); i++ {
 		output[i] = 'B'
 	}
+	if detailed {
+		if err := stamp(); err != nil {
+			return nil, nil, err
+		}
+	}
 	ref2, err := put(output)
 	if err != nil {
 		return nil, nil, err
 	}
-	p4, err := poc.RawClock()
-	if err != nil {
-		return nil, []string{ref2}, err
+	if timed {
+		p4, err = poc.RawClock()
+		if err != nil {
+			return nil, []string{ref2}, err
+		}
 	}
-	fmt.Printf("GO_REF2 id=%s bytes=%d loop_total=%d\n", ref2, len(output), total)
-	frame, err := poc.Encode(poc.Result{Worker: identity(), Ref2: ref2, LoopTotal: total, P3: p3, P4: p4})
+	if marks != nil {
+		if err := marks.Publish(p3, p4); err != nil {
+			return nil, []string{ref2}, err
+		}
+	}
+	frame, err := poc.Encode(poc.Result{Worker: identity(), Ref2: ref2, LoopTotal: total, P3: p3, P4: p4, BusinessMarks: businessMarks})
 	return frame, []string{ref2}, err
 }
