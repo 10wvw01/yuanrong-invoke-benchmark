@@ -29,11 +29,16 @@ def worker_a(urn, trace):
 
 @yr.invoke
 def business_a(urn, trace):
+    identity = dict(pid=os.getpid(), instance_id=os.environ["INSTANCE_ID"],
+                    runtime_id=os.environ["YR_RUNTIME_ID"])
+    if urn is None:
+        return identity
     original = b64encode(os.urandom(7680)).decode("ascii")
     ref1 = yr.put(original)
     worker_b = yr.cpp_function("FunctionB", urn).options(
         yr.InvokeOptions(**RESOURCES, trace_id=trace)
     )
+    before_boot_ns = time.clock_gettime_ns(time.CLOCK_BOOTTIME)
     t0 = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
     completion = worker_b.invoke([ref1.id])
     result = yr.get(completion, timeout=20)
@@ -51,7 +56,7 @@ def business_a(urn, trace):
         raise RuntimeError("Data System input or output verification failed")
     return dict(input_id=ref1.id, output_id=ref2.id, completion=completion.id,
                 input_bytes=len(source), output_bytes=len(output), validated=True,
-                t0_ns=t0, t1_ns=t1)
+                t0_ns=t0, t1_ns=t1, before_boot_ns=before_boot_ns, a=identity)
 
 
 def main():

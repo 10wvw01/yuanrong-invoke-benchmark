@@ -28,3 +28,17 @@ yr stop --log-dir-prefix "$poc/sessions"
 ```
 
 业务 Smoke 使用跨语言 MessagePack 字符串对象，调用只传递引用 ID，C++ SDK 恢复 `ObjectRef<std::string>`。A 在同步 get 返回后恢复输出 ObjectRef，再独立 GET 和校验原对象及新对象。V2.3 Python `Message` 及其嵌套引用封装与这条路径存在协议差异。性能对照需增加相同协议下的控制组，并单独报告 C++ Runtime、跨语言封装及 C ABI 的影响。
+
+## 正式无探针组 G0
+
+在上述隔离部署中，先加 `--preflight` 验证 10 次冷态、10 次热态的业务路径，再使用新的输出目录执行正式采样。正式组共三轮，每轮 10 个独立冷态作业，仅第十个作业保留实例并进入预热与 1000 次热态采样。采集器沿用 V2.3 的预热判据、T0/T1 计时口径和样本标准差。路径预检核查 Function Proxy 日志、Worker ELF 和实例身份。该入口覆盖无探针组，原生探针、专项控制组和完整报告需要独立验收。
+
+```bash
+# agent_pid 取上述隔离部署启动日志中的 function_agent PID
+proxy_log=$(find "$poc/sessions/latest/logs/function_system" -name '*function_proxy.log')
+runtime="$poc/wheel/yr/runtime/service/cpp/bin/runtime"
+common=(--master-info "$info" --proxy-log "$proxy_log" --agent-pid "$agent_pid" --cpp-runtime "$runtime")
+python "$v/benchmark.py" "${common[@]}" --preflight --output "$poc/preflight"
+run="artifacts/v2.4/$(date +%Y%m%d)-v24-r1"
+python "$v/benchmark.py" "${common[@]}" --output "$run"
+```
