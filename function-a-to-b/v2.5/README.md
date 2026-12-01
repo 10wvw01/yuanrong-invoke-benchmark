@@ -1,6 +1,6 @@
 # openYuanrong V2.5 — Golang A → Golang B 跨进程函数调用实验
 
-V2.5 当前交付的是实机可行性 PoC。使用未修改的 0.10.0 Go 源码共同构建 POSIX Runtime 和业务插件后，独立 Go Driver 可以通过 Function System 调用 Go A，Go A 再异步调用另一个进程里的 Go B 并同步获取 completion。完整的嵌套输出引用需要对 Go POSIX completion 发布路径打补丁。严格对照的正式采样停在这一门禁。
+V2.5 修复版已完成正式采样。未修改的 0.10.0 Go 源码共同构建可完成 Go Driver → Go A → Go B 的跨进程 Hello。完整业务需要 Go POSIX completion 发布补丁，故正式结果的范围为使用补丁的 Go 语言栈与 V2.3 Python 语言栈对照。
 
 ## 构建和运行
 
@@ -31,6 +31,32 @@ YR_V25_PATCHED=1 ./run.sh "$work/patched"
 - `patches/` 是独立的 Go POSIX 修复补丁，默认构建保持上游源码。
 - `compare_fingerprints.py` 静态核对共有 Go ABI 指纹，实际加载由 Worker 日志和闭环结果验证。
 
-两条执行命令均为 PoC。V2.5 暂无正式采样驱动、五阶段探针套件或 v0.6 报告生成入口。V2.3 的原始采集和离线工具仍在原目录。
+## 修复版采样和报告
 
-[实机证据与清单](../../artifacts/v2.5/20261201-v25-poc/) · [FDR 验收](../../artifacts/v2.5/20261201-v25-poc/source-analysis/fdr.md)
+以下命令也从本目录执行。路径预检用两个经库指纹锁定的原生探针、Go mmap 和 Request ID 核验。正式采集的独立 Go 作业负责调度、回收、预热及写入原始记录。探针需要可访问 perf 和 tracefs 的权限。
+
+```bash
+export YR_V25_PATCHED=1
+mkdir "$work/path"
+./probes/record-path.sh "$work/patched/service/go/bin/libcpplibruntime.so" \
+  "$work/path" ./run.sh "$work/patched" "$work/path"
+python3 analysis/verify_path.py "$work/path"
+./run.sh "$work/patched" --smoke "$work/smoke"
+mkdir "$work/formal"
+./run.sh "$work/patched" --formal "$work/formal/raw"
+```
+
+创建正式结果目录后再运行 `--formal`，原始输出目录本身须为新路径。此处 `"$work/formal"` 是结果根目录。场景组按 V2.3 正序、逆序、正序运行，单组失败时保留诊断目录并从该组首个冷态作业复采。正式路径包含 24 个组轮次。G0 每轮 10 冷、1000 热，其余各 10 冷、100 热。预热独立记录。
+
+离线汇总从仓库根目录运行。根据核验结果选择超过 5% 的组做独立开销复核，已发布结果的复核组为 G3。
+
+```bash
+project=function-a-to-b/v2.5
+run=artifacts/v2.5/20261201-v25-r1
+python3 "$project/analysis/summarize.py" "$run/raw" "$run/summary"
+python3 "$project/analysis/report.py" "$run"
+```
+
+如从新实验生成最终两份 v0.6，先固定真实采集代码与结果 Commit，再给 `analysis/report.py` 同时传递 `--code` 和 `--result`。统计使用逐样本闭合及 Type 7 百分位。G3/G4/G5 采用 Go 可核实的专项边界，单组件传输、原生对象服务内部 RPC 等未测区间见时序及 FDR。
+
+[正式结果](../../artifacts/v2.5/20261201-v25-r1/) · [冷态 v0.6](../../summary/openYuanrong_V2.5_冷态实验报告_v0.6.html) · [热态 v0.6](../../summary/openYuanrong_V2.5_热态实验报告_v0.6.html) · [实机 PoC](../../artifacts/v2.5/20261201-v25-poc/)
