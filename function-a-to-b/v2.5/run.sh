@@ -55,13 +55,27 @@ if [[ $# == 3 ]]; then
                 G5) control=Control-G5 ;;
                 *) exit 2 ;;
             esac
-            mkdir -p "$root/$profile/$control" "$root/$profile/$profile"
+            mkdir "$root/$profile"
             common=(--server "$ip:$bus" --data-system "$ip:$ds" --library "$LD_LIBRARY_PATH")
-            "$out/driver" "${common[@]}" --capture-group "$control" --output "$root/$profile/$control" \
-                > "$root/$profile/$control/capture.log" 2>&1
-            YR_V25_PROBE_GROUP=$profile "$here/probes/record-path.sh" "$LD_LIBRARY_PATH/libcpplibruntime.so" \
-                "$root/$profile/$profile" "$out/driver" "${common[@]}" --capture-group "$profile" \
-                --output "$root/$profile/$profile"
+            for capture in "$control" "$profile"; do
+                directory="$root/$profile/$capture"
+                command=("$out/driver" "${common[@]}" --capture-group "$capture" --output "$directory")
+                if [[ $capture == "$profile" ]]; then
+                    command=("$here/probes/record-path.sh" "$LD_LIBRARY_PATH/libcpplibruntime.so" "$directory" "${command[@]}")
+                fi
+                for attempt in {1..12}; do
+                    mkdir "$directory"
+                    if YR_V25_PROBE_GROUP=$capture "${command[@]}" > "$directory/capture.log" 2>&1; then
+                        break
+                    fi
+                    if [[ $attempt == 12 ]]; then
+                        echo "Recheck failed for $profile/$capture; see $directory/capture.log" >&2
+                        exit 1
+                    fi
+                    mv "$directory" "$directory.attempt-$attempt.failed"
+                    printf 'GO_RECHECK_RETRY %s %s attempt=%s\n' "$profile" "$capture" "$attempt"
+                done
+            done
             printf 'GO_RECHECK_COMPLETE %s %s\n' "$profile" "$control"
         done
         exit
