@@ -1,4 +1,4 @@
-"""Collect the V2.4 C++/Go no-probe benchmark in isolated serial jobs."""
+"""Collect the V2.4 C++/Go benchmark and diagnostic workloads in isolated serial jobs."""
 
 import argparse
 import csv
@@ -187,12 +187,15 @@ def main():
         parser.add_argument(f"--{key}", type=Path, required=True)
     parser.add_argument("--agent-pid", type=int, required=True)
     parser.add_argument("--preflight", action="store_true")
+    parser.add_argument("--profile", choices=("benchmark", "basic", "control"), default="benchmark")
     args = parser.parse_args()
     args.cpp_runtime = args.cpp_runtime.resolve(strict=True)
     args.output.mkdir(parents=True)
     file = args.output / "manifest.json"
+    hot_samples = 10 if args.preflight else (1000 if args.profile == "benchmark" else 100)
+    group = {"benchmark": "G0", "basic": "G2", "control": "Control"}[args.profile]
     manifest = dict(experiment_version="V2.4", experiment_variant="python-a-cpp-runtime-go-b",
-                    run_kind="path-preflight" if args.preflight else "formal-G0",
+                    run_kind=f"path-preflight-{group}" if args.preflight else f"formal-{group}",
                     status="capturing", runtime_b="openYuanrong C++ Runtime 0.10.0 / Go 1.24.1 c-shared",
                     code_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                     runtime_sha256=hashlib.file_digest(args.cpp_runtime.open("rb"), "sha256").hexdigest(),
@@ -209,12 +212,12 @@ def main():
             folder.mkdir()
             results[round_id] = []
             for index in range(1, 11):
-                hot = (10 if args.preflight else 1000) if index == 10 else 0
+                hot = hot_samples if index == 10 else 0
                 results[round_id].extend(run_job(args, folder / f"job-{index:02d}", round_id, index, hot, seen))
             with (folder / "verified-samples.jsonl").open("w") as stream:
                 for row in results[round_id]:
                     print(json.dumps(row), file=stream)
-            manifest["rounds"].append(dict(round_id=round_id, cold=10, hot=10 if args.preflight else 1000))
+            manifest["rounds"].append(dict(round_id=round_id, cold=10, hot=hot_samples))
             save(file, manifest)
         summarize(args.output / "summary.csv", results)
         manifest["status"] = "verified"

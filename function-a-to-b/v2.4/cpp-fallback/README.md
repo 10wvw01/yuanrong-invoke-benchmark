@@ -42,3 +42,16 @@ python "$v/benchmark.py" "${common[@]}" --preflight --output "$poc/preflight"
 run="artifacts/v2.4/$(date +%Y%m%d)-v24-r1"
 python "$v/benchmark.py" "${common[@]}" --output "$run"
 ```
+
+## 五阶段诊断 G2
+
+使用与 G0 相同的 C++ Worker 插件。P1/P2 沿用经 SHA-256 核验的 Python ELF 探针及 Request ID。P3/P4 分别是 C++ `FunctionB` 的入口和返回，覆盖 C++ GET、Go 计算及 C++ PUT。G2 以此定义 M04，因此测量边界包括 C++ 包装。通过 Proxy Request ID、A/B PID、运行时身份及串行调用窗口关联，所有阶段统一使用 `CLOCK_MONOTONIC_RAW`。
+
+```bash
+sdk=$(python -c 'import yr.fnruntime as m; print(m.__file__)')
+python "$v/diagnostics.py" --sdk "$sdk" --worker "$poc/bridge/plugin/libv24_worker.so" \
+  --output "$poc/diagnostic-preflight" --preflight -- "${common[@]}"
+python "$v/diagnostics.py" --sdk "$sdk" --worker "$poc/bridge/plugin/libv24_worker.so" \
+  --output "$poc/diagnostic-basic" -- "${common[@]}"
+python "$v/benchmark.py" "${common[@]}" --profile control --output "$poc/basic-control"
+```
