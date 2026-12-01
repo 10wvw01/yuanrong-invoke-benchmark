@@ -43,16 +43,19 @@ def table(header, rows):
     return f'<div class="tablewrap"><table><thead><tr>{columns}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def chart(title, rows, state):
-    scale = max((value for _, value in rows), default=0)
+def chart(title, rows, state, baseline=None):
+    scale = max([value for _, value in rows] + (baseline or []), default=0)
     result = [f'<div class="chart"><h3>{escape(title)}</h3>']
     if rows:
         result.append(f'<div class="axis">统一线性尺度 · 0 ～ {scale:.6f} ms</div>')
-    for label, value in rows:
-        result.append(f'<div class="baritem"><b>{escape(label)}</b><div class="barrow focus">'
-                      '<span class="barlabel">Mean</span><div class="track">'
-                      f'<div class="bar {state}" style="width:{100 * value / scale:.8f}%"></div></div>'
-                      f'<span class="value">{value:.6f} ms</span></div></div>')
+    for index, (label, value) in enumerate(rows):
+        result.append(f'<div class="baritem"><b>{escape(label)}</b>')
+        series = (("Mean", value),) if baseline is None else (("V2.3", baseline[index]), ("V2.4", value))
+        for name, duration in series:
+            result.append(f'<div class="barrow focus"><span class="barlabel">{name}</span><div class="track">'
+                          f'<div class="bar {state}" style="width:{100 * duration / scale:.8f}%"></div></div>'
+                          f'<span class="value">{duration:.6f} ms</span></div>')
+        result.append("</div>")
     if not rows:
         result.append('<p class="caption">本阶段无已验收的独立子区间。</p>')
     return "".join(result) + "</div>"
@@ -69,18 +72,18 @@ def sequence(cold, values, template, g4, g5):
     x = [146, 410, 674, 938, 1202, 1466]
     edges = [(0, 0, f"T0 → P1 请求构建 {values['M01']:.6f} ms", "#ebeef2")]
     if cold:
-        edges.extend(((0, 1, "冷态请求实例", "#ffedd5"), (1, 2, "部署 C++ Worker", "#ffedd5"),
-                      (2, 3, "启动与初始化 · 见 G3", "#ffedd5")))
+        edges.extend(((0, 1, "冷态请求实例 · 未单测", "#ffedd5"), (1, 2, "部署 C++ Worker · 未单测", "#ffedd5"),
+                      (2, 3, "启动与初始化 · 边界见 G3", "#ffedd5")))
     else:
-        edges.append((0, 1, "复用已就绪实例", "#ffedd5"))
+        edges.append((0, 1, "复用已就绪实例 · 未单测", "#ffedd5"))
     edges.extend(((0, 1, f"P1 → P2 调度与实例选择 {values['M02']:.6f} ms（合并）", "#ffedd5"),
                   (1, 3, f"P2 → P3 调用及执行准备 {values['M03']:.6f} ms（合并）", "#dbeafe"),
                   (3, 5, f"GET 原始对象 {g4['get']:.6f} ms（SDK 合并）", "#dcfce7"),
                   (3, 4, f"Go 计算及追加 {g4['go']:.6f} ms（C ABI 合并）", "#dcfce7"),
                   (4, 4, f"Go 逐次累加 {g4['loop']:.6f} ms（上项子区间）", "#dcfce7"),
                   (3, 5, f"PUT 输出对象 {g4['put']:.6f} ms（SDK 合并）", "#dcfce7"),
-                  (3, 1, f"P4 至 B 结果提交入口 {g5['P4_to_B_return_call']:.6f} ms", "#f3e8ff"),
-                  (1, 0, f"B 提交至 A 结果处理器 {g5['B_result_to_A_result_handler']:.6f} ms（合并）", "#f3e8ff"),
+                  (3, 3, f"P4 至 B 结果提交入口 {g5['P4_to_B_return_call']:.6f} ms", "#f3e8ff"),
+                  (3, 0, f"B 提交至 A 结果处理器 {g5['B_result_to_A_result_handler']:.6f} ms（合并）", "#f3e8ff"),
                   (0, 0, f"P4 → T1 结果发布与同步获取 {values['M05']:.6f} ms（合并）", "#f3e8ff")))
     height = 108 + len(edges) * 72
     marker = re.search(r"<defs>.*?</defs>", template, re.S)[0].replace("markerheight", "markerHeight") \
@@ -134,7 +137,10 @@ def render(run, code_commit, result_commit, root, state):
     chart_items = [[], measurements(groups[0], dict(list(G3_LABELS.items())[5:])),
                    measurements(groups[0], dict(list(G3_LABELS.items())[:5])),
                    measurements(groups[1], G4_LABELS), measurements(groups[2], G5_LABELS)]
-    charts = chart(f"{label}五阶段 Mean 耗时", [(f"{stage} {STAGES[stage]}", value) for stage, value in stages.items()], state)
+    stage_comparison = {row["metric"]: float(row["v23_ms"]) for row in read(run / "summary/language-comparison.csv")
+                        if row["state"] == state and row["metric"] in STAGES}
+    charts = chart(f"{label}五阶段 Mean 对照", [(f"{stage} {STAGES[stage]}", value) for stage, value in stages.items()],
+                   state, [stage_comparison[stage] for stage in stages])
     for stage, items in zip(STAGES, chart_items):
         top = sorted(items, key=lambda item: item[1], reverse=True)[:5]
         charts += chart(f"{stage} · Top {len(top)} / 最多 5 项", top, state)

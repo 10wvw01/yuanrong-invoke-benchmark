@@ -1,0 +1,42 @@
+{
+  "openYuanrong_V2.4_冷态实验报告_v0.5.html": [
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "svgOverflow": false,
+      "overlap": false,
+      "clippedBarLabels": 0,
+      "sections": 6,
+      "pageErrors": []
+    },
+    {
+      "viewport": 390,
+      "documentWidth": 390,
+      "svgOverflow": false,
+      "overlap": false,
+      "clippedBarLabels": 0,
+      "sections": 6,
+      "pageErrors": []
+    }
+  ],
+  "openYuanrong_V2.4_热态实验报告_v0.5.html": [
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "svgOverflow": false,
+      "overlap": false,
+      "clippedBarLabels": 0,
+      "sections": 6,
+      "pageErrors": []
+    },
+    {
+      "viewport": 390,
+      "documentWidth": 390,
+      "svgOverflow": false,
+      "overlap": false,
+      "clippedBarLabels": 0,
+      "sections": 6,
+      "pageErrors": []
+    }
+  ]
+}

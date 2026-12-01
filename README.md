@@ -1018,8 +1018,11 @@ artifacts/v2.2/20261201-v22-r1/
 
 ## openYuanrong V2.4 — C++ Runtime 调用 Go B
 
-已在 openYuanrong 0.10.0 单节点进程部署验证 Python A → Function Proxy → C++ Worker → Go SO。Hello 验证了实例隔离和复用，两次业务 Smoke 均通过 10KB→20KB、输入保留和三对象身份检查。C++ SDK 负责 Data System 引用操作，Go SO 执行业务循环和追加。跨语言协议改为 MessagePack ASCII 字符串及引用 ID。正式 G0 已完成三轮，共 30 个冷态和 3,000 个热态样本。冷态均值 242.324 ms，热态均值 11.198 ms。专项诊断及完整报告待验收。
+已在 openYuanrong 0.10.0 单节点进程部署验证 Python A → Function Proxy → C++ Worker → Go SO。Hello 验证了实例隔离和复用，两次业务 Smoke 均通过 10KB→20KB、输入保留和三对象身份检查。C++ SDK 负责 Data System 引用操作，Go SO 执行业务循环和追加。跨语言协议改为 MessagePack ASCII 字符串及引用 ID。正式 G0 已完成三轮，共 30 个冷态和 3,000 个热态样本。冷态均值 242.324 ms，热态均值 11.198 ms。G2–G5 各完成 30 冷、300 热，五阶段逐样本闭合。两份 v0.5 已通过 Chromium 渲染验收。
 
 - [备用方案代码及复现命令](function-a-to-b/v2.4/cpp-fallback/README.md)
 - [备用方案实机验证与日志](artifacts/v2.4/20261201-v24-cpp-poc/README.md)
 - [正式 G0 数据与 V2.3 对照](artifacts/v2.4/20261201-v24-r1/summary/README.md)
+- [正式诊断与探针开销](artifacts/v2.4/20261201-v24-r1/summary/README.md)
+- [冷态实验报告 v0.5](summary/openYuanrong_V2.4_冷态实验报告_v0.5.html)
+- [热态实验报告 v0.5](summary/openYuanrong_V2.4_热态实验报告_v0.5.html)

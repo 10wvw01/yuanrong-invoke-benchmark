@@ -1,0 +1,18 @@
+{
+  "cold": {
+    "css_equal": true,
+    "svg_valid": true,
+    "charts": 6,
+    "fixed_git_links": 13,
+    "source_csv_verified": true,
+    "anchors": 6
+  },
+  "hot": {
+    "css_equal": true,
+    "svg_valid": true,
+    "charts": 6,
+    "fixed_git_links": 13,
+    "source_csv_verified": true,
+    "anchors": 6
+  }
+}
