@@ -1026,3 +1026,10 @@ V2.4 计划沿用 V2.3 的 Python Driver、Python A、20000 次循环与 Data Sy
 - [V2.3 正式基线 CSV](artifacts/v2.3/20261201-v23-r1/summary/summary.csv)
 
 正式采样和两份 v0.5 报告等待原生 Go 门禁通过。
+
+### V2.4 备用方案 · C++ Runtime 调用 Go B
+
+已在 openYuanrong 0.10.0 单节点进程部署验证 Python A → Function Proxy → C++ Worker → Go SO。Hello 验证了实例隔离和复用，两次业务 Smoke 均通过 10KB→20KB、输入保留和三对象身份检查。C++ SDK 负责 Data System 引用操作，Go SO 执行业务循环和追加。跨语言协议改为 MessagePack ASCII 字符串及引用 ID。当前结果为 Smoke，正式冷热态采样和性能报告尚未生成。
+
+- [备用方案代码及复现命令](function-a-to-b/v2.4/cpp-fallback/README.md)
+- [备用方案实机验证与日志](artifacts/v2.4/20261201-v24-cpp-poc/README.md)

@@ -25,3 +25,7 @@ yr stop --log-dir-prefix "$poc_root/sessions"
 用 `python function-a-to-b/v2.4/compare_fingerprints.py GORUNTIME PLUGIN_SO` 对照 ELF 包指纹。排查顺序为 Driver 的 `bus` gRPC 端口、Proxy 创建 Request ID、Worker stdout、共享库加载和 Go 插件指纹。 [实机环境与日志](../../artifacts/v2.4/20261201-v24-poc/)
 
 完整实验入口、跨语言数据协议、探针挂载、统计及报告生成等待 Hello、ObjectRef 验收和六边界验证。当前复现命令只运行 PoC。
+
+## C++ Runtime 备用方案
+
+备用方案已通过实机 Hello、实例复用及 10KB→20KB 业务 Smoke。 [代码与复现命令](cpp-fallback/README.md) · [验证证据](../../artifacts/v2.4/20261201-v24-cpp-poc/README.md)

@@ -1,0 +1,5 @@
+Bazel 6.5.0 candidate using openYuanrong tag 0.10.0
+Target //api/cpp:runtime
+Standalone source worktree configured before the published split C++ SDK wheel was located.
+ERROR: /tmp/yr-v24-cpp/source/WORKSPACE:405:17: fetching local_repository rule //external:datasystem_sdk_config: java.io.IOException: No WORKSPACE file found in /tmp/yr-v24-cpp/bazel-cache/0d436c224a10cc71f0b234efae52f044/external/datasystem_sdk_config
+ERROR: Error computing the main repository mapping: no such package '@datasystem_sdk_config//bazel/sdk': No WORKSPACE file found in /tmp/yr-v24-cpp/bazel-cache/0d436c224a10cc71f0b234efae52f044/external/datasystem_sdk_config

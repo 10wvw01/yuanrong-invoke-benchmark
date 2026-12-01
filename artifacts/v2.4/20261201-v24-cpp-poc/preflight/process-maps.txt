@@ -1,0 +1,5 @@
+pid=3960067
+exe=/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/bin/runtime
+/tmp/yr-v24-cpp/bridge/dependencies/libv24_go.so
+/tmp/yr-v24-cpp/bridge/plugin/libv24_worker.so
+/tmp/yr-v24-cpp/wheel/yr/runtime/service/cpp/lib/libyr-api.so

@@ -1,0 +1,31 @@
+{
+  "run_id": "20261201-v24-cpp-poc",
+  "experiment_version": "V2.4",
+  "experiment_variant": "python-a-cpp-runtime-go-b",
+  "run_kind": "smoke",
+  "status": "hello-and-business-smoke-passed",
+  "runtime_b": "openYuanrong C++ Runtime 0.10.0 with Go c-shared 1.24.1",
+  "code_commit": "c7ea1fca24f587060e7635dda107beae9cfdc24b",
+  "baseline_code_commit": "67886ba",
+  "baseline_result_commit": "bcef802",
+  "baseline_run": "artifacts/v2.3/20261201-v23-r1/",
+  "data_protocol": "MessagePack ASCII string objects and reference IDs",
+  "resources": {
+    "cpu_millicores": 400,
+    "memory_mb": 256,
+    "concurrency": 1,
+    "retry_times": 0
+  },
+  "loop_iterations": 20000,
+  "loop_total_verified_by_local_cpp_harness": 200010000,
+  "formal_sampling_started": false,
+  "formal_samples": {
+    "cold": 0,
+    "hot": 0
+  },
+  "smoke_samples": {
+    "hello": 2,
+    "business": 2,
+    "hello_identity_recheck": 2
+  }
+}
