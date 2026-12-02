@@ -1,0 +1,77 @@
+--- a/api/go/libruntime/libruntimesdkimpl/libruntimesdkimpl.go
++++ b/api/go/libruntime/libruntimesdkimpl/libruntimesdkimpl.go
+@@ -21,6 +21,7 @@
+ 	"fmt"
+ 	"os"
+ 	"sync"
++	"yuanrong.org/kernel/runtime/m01trace"
+ 
+ 	"yuanrong.org/kernel/runtime/libruntime/api"
+ 	"yuanrong.org/kernel/runtime/libruntime/clibruntime"
+@@ -51,6 +52,10 @@
+ func (l *libruntimeSDKImpl) InvokeByFunctionName(
+ 	funcMeta api.FunctionMeta, args []api.Arg, invokeOpt api.InvokeOptions,
+ ) (string, error) {
++	if m01trace.Enabled() {
++		m01trace.Record(m01trace.SDK, false)
++		defer m01trace.Record(m01trace.SDK, true)
++	}
+ 	return clibruntime.InvokeByFunctionName(funcMeta, args, invokeOpt)
+ }
+ 
+--- a/api/go/libruntime/clibruntime/clibruntime.go
++++ b/api/go/libruntime/clibruntime/clibruntime.go
+@@ -34,6 +34,7 @@
+ 	"sync"
+ 	"time"
+ 	"unsafe"
++	"yuanrong.org/kernel/runtime/m01trace"
+ 
+ 	"yuanrong.org/kernel/runtime/libruntime/api"
+ 	"yuanrong.org/kernel/runtime/libruntime/common/uuid"
+@@ -910,18 +911,45 @@
+ 
+ // InvokeByFunctionName Supports system functions and faas.
+ func InvokeByFunctionName(funcMeta api.FunctionMeta, args []api.Arg, invokeOpt api.InvokeOptions) (string, error) {
++	tracing := m01trace.Enabled()
++	if tracing {
++		m01trace.Record(m01trace.Invoke, false)
++		defer m01trace.Record(m01trace.Invoke, true)
++		m01trace.Record(m01trace.FunctionMeta, false)
++	}
+ 	cFuncMeta := cFunctionMeta(funcMeta)
++	if tracing {
++		m01trace.Record(m01trace.FunctionMeta, true)
++	}
+ 
+ 	defer freeCFunctionMeta(cFuncMeta)
+ 
++	if tracing {
++		m01trace.Record(m01trace.Args, false)
++	}
+ 	cArgs, cArgsLen := cArgs(args)
++	if tracing {
++		m01trace.Record(m01trace.Args, true)
++	}
+ 	defer freeCArgs(cArgs, cArgsLen)
+ 
++	if tracing {
++		m01trace.Record(m01trace.Options, false)
++	}
+ 	cInvokeOpt := cInvokeOptions(invokeOpt)
++	if tracing {
++		m01trace.Record(m01trace.Options, true)
++	}
+ 	defer freeCInvokeOptions(cInvokeOpt)
+ 
+ 	var cRetObjID *C.char
++	if tracing {
++		m01trace.Record(m01trace.Cgo, false)
++	}
+ 	cErr := C.CInvokeByFunctionName(cFuncMeta, cArgs, cArgsLen, cInvokeOpt, &cRetObjID)
++	if tracing {
++		m01trace.Record(m01trace.Cgo, true)
++	}
+ 	code := int(cErr.code)
+ 	if code != 0 {
+ 		return "", codeNotZeroErr(code, cErr, "")

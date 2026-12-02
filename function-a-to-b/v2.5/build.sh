@@ -20,13 +20,22 @@ git -C "$source_repo" archive "$revision" api/go | tar -x -C "$out"
 if [[ ${YR_V25_PATCHED:-0} == 1 ]]; then
     patch --directory="$out" -p1 < "$here/patches/posix-nested-completion.patch"
 fi
+if [[ ${YR_V25_DEBUG_M01:-0} == 1 ]]; then
+    [[ ${YR_V25_PATCHED:-0} == 1 ]]
+    patch --directory="$out" -p1 < "$here/patches/m01-go-trace.patch"
+fi
 for component in "$service"/*; do
     [[ ${component##*/} == go ]] || ln -s "$component" "$out/service/"
 done
 cp -a "$service/go/." "$out/service/go/"
-cp -r "$here/driver" "$here/worker" "$here/poc" "$out/api/go/"
+cp -r "$here/driver" "$here/worker" "$here/poc" "$here/m01trace" "$out/api/go/"
 cd "$out/api/go"
 "$go_command" env -json GOVERSION GOROOT GOMODCACHE GOOS GOARCH GOAMD64 CGO_ENABLED CC CGO_CFLAGS CGO_LDFLAGS GOFLAGS
+if [[ ${YR_V25_DEBUG_M01:-0} == 1 ]]; then
+    "$go_command" version > "$out/debug-go-version.txt"
+    touch "$out/debug-m01-build"
+    "$go_command" test ./m01trace -run '^$' -bench . -benchmem -count 5 > "$out/debug-go-overhead.txt"
+fi
 "$go_command" build -p 2 -buildmode=pie -o "$out/goruntime" ./runtime
 "$go_command" build -p 2 -buildmode=plugin -o "$out/plugin/hello.so" ./worker
 "$go_command" build -p 2 -o "$out/driver" ./driver

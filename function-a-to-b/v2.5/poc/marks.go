@@ -91,3 +91,7 @@ func (m *Marks) Read(sequence uint64) (int64, int64, error) {
 	}
 	return int64(binary.LittleEndian.Uint64(record[8:])), int64(binary.LittleEndian.Uint64(record[16:])), nil
 }
+
+func (m *Marks) Sequence() uint64 {
+	return atomic.LoadUint64((*uint64)(unsafe.Pointer(&m.data[0])))
+}

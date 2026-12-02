@@ -31,6 +31,16 @@ register p p1 0x72d880 'request=+0(+0x250(+0(%si))):ustring'
 register p p2 0x72e4b6 'request=+0(+0x250(+0(%bx))):ustring'
 case ${YR_V25_PROBE_GROUP:-G1} in
     G1|G2) ;;
+    DebugM01)
+        [[ $(readelf -n "$native" | awk '/Build ID:/ {print $3}') == f33b92ccaf063c1529d25025c0b7003735801a27 ]]
+        manifest=$(dirname "$(realpath "$0")")/m01-functions.tsv
+        while IFS=$'\t' read -r event offset rest; do
+            [[ $event == '# event' ]] && continue
+            register p "$event" "0x$offset"
+            register r "${event}_end" "0x$offset"
+        done < "$manifest"
+        ;;
+
     G3)
         register p init 0x441870
         register r init_end 0x441870
@@ -50,7 +60,11 @@ case ${YR_V25_PROBE_GROUP:-G1} in
 esac
 printf '%s\n' "${events[@]}" > "$out/probe-inventory.txt"
 perf_events=$(printf "$group:%s," "${events[@]}")
-sudo -n perf record --clockid CLOCK_MONOTONIC_RAW -m 128 -D -1 --control="fifo:$control,$ack" \
+extra=()
+if [[ ${YR_V25_PROBE_GROUP:-G1} == DebugM01 ]]; then
+    extra=(-e sched:sched_switch -e sched:sched_wakeup -e syscalls:sys_enter_futex -e syscalls:sys_exit_futex)
+fi
+sudo -n perf record "${extra[@]}" --clockid CLOCK_MONOTONIC_RAW -m 128 -D -1 --control="fifo:$control,$ack" \
     -a -e "${perf_events%,}" -o "$out/perf.data" > "$out/perf-record.log" 2>&1 &
 perf_pid=$!
 printf 'enable\n' >&3

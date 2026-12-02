@@ -14,6 +14,7 @@ import (
 
 	"yuanrong.org/kernel/runtime/libruntime/api"
 	"yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl"
+	"yuanrong.org/kernel/runtime/m01trace"
 	"yuanrong.org/kernel/runtime/poc"
 )
 
@@ -135,6 +136,13 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 	if hasProbes(profile) {
 		path = filepath.Join(dir, "marks.bin")
 	}
+	debug := profile == "DebugM01"
+	if debug {
+		path = filepath.Join(dir, "marks.bin")
+		if err := m01trace.Create(path + ".m01"); err != nil {
+			return err
+		}
+	}
 	var marks *poc.Marks
 	var err error
 	if path != "-" {
@@ -168,7 +176,8 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 	}
 	exe := filepath.Join(library, "goruntime")
 	lib := filepath.Join(library, "libcpplibruntime.so")
-	if _, err := startTicks(ready.Worker, exe, lib); err != nil {
+	aTicks, err := startTicks(ready.Worker, exe, lib)
+	if err != nil {
 		return err
 	}
 	if _, err := rt.GDecreaseRef([]string{readyCompletion}); err != nil {
@@ -232,6 +241,18 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 		} else if *result.Child != b {
 			return 0, fmt.Errorf("B instance changed: %+v", result.Child)
 		}
+		if debug {
+			for _, worker := range []struct {
+				id    poc.Identity
+				ticks int64
+			}{{ready.Worker, aTicks}, {b, bTicks}} {
+				ticks, err := startTicks(worker.id, exe, lib)
+				if err != nil || ticks != worker.ticks {
+					return 0, fmt.Errorf("worker changed during sample %d: %+v start=%d expected=%d: %v",
+						index, worker.id, ticks, worker.ticks, err)
+				}
+			}
+		}
 		for _, id := range []string{result.Ref1, result.Ref2, result.ChildCompletion, completion} {
 			if id == "" || seen[id] {
 				return 0, fmt.Errorf("invalid or repeated object ID %q", id)
@@ -263,6 +284,23 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 		}
 		sequence++
 		return result.T1 - result.T0, nil
+	}
+	if debug {
+		if err := writeJSON(filepath.Join(dir, "driver-identity.json"), map[string]any{
+			"driver_pid": os.Getpid(), "a": ready.Worker, "a_start_ticks": aTicks, "library": lib,
+		}); err != nil {
+			return err
+		}
+		for i := 1; i <= m01trace.Samples; i++ {
+			state := "formal"
+			if i <= 30 {
+				state = "warmup"
+			}
+			if _, err := call(state, i); err != nil {
+				return fmt.Errorf("M01 sample %d: %w", i, err)
+			}
+		}
+		return nil
 	}
 	if _, err := call("cold", 1); err != nil {
 		return err

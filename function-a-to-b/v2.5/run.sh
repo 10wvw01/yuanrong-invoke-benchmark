@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ $# < 1 || $# > 3 ]]; then
-    echo "Usage: $0 BUILD_DIRECTORY [PATH_PRECHECK_OUTPUT | --smoke OUTPUT | --formal OUTPUT | --resume OUTPUT | --recheck OUTPUT]" >&2
+    echo "Usage: $0 BUILD_DIRECTORY [PATH_PRECHECK_OUTPUT | --smoke OUTPUT | --formal OUTPUT | --resume OUTPUT | --recheck OUTPUT | --debug-m01 OUTPUT]" >&2
     exit 2
 fi
 yr_command=${YR:-yr}
+if [[ ${2:-} == --debug-m01 ]]; then
+    [[ $# == 3 && ${YR_V25_PATCHED:-0} == 1 && -f "$1/debug-m01-build" ]]
+    root=$(realpath -m "$3")
+    mkdir -p "$(dirname "$root")"
+    mkdir "$root"
+fi
 out=$(realpath "$1")
 driver=${YR_V25_DRIVER:-$out/driver}
 [[ -x "$out/service/go/bin/goruntime" && -x "$driver" ]]
@@ -45,6 +51,16 @@ export YR_LOG_PATH="$session/driver-logs"
 if [[ $# == 3 ]]; then
     [[ ${YR_V25_PATCHED:-0} == 1 ]]
     here=$(cd "$(dirname "$0")" && pwd)
+    if [[ $2 == --debug-m01 ]]; then
+        printf '%s\n' "$session" > "$root/session-path.txt"
+        cp "$out"/debug-go-{version,overhead}.txt "$root/"
+        export YR_V25_WORKLOAD_PROFILE=DebugM01
+        YR_V25_PROBE_GROUP=DebugM01 "$here/probes/record-path.sh" \
+            "$LD_LIBRARY_PATH/libcpplibruntime.so" "$root" "$driver" \
+            --server "$ip:$bus" --data-system "$ip:$ds" --library "$LD_LIBRARY_PATH" \
+            --debug-m01 "$root/rows"
+        exit
+    fi
     if [[ $2 == --recheck ]]; then
         root=$(realpath -m "$3")
         mkdir "$root"

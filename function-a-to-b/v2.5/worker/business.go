@@ -13,6 +13,7 @@ import (
 
 	"yuanrong.org/kernel/runtime/libruntime/api"
 	"yuanrong.org/kernel/runtime/libruntime/common/uuid"
+	"yuanrong.org/kernel/runtime/m01trace"
 	"yuanrong.org/kernel/runtime/poc"
 )
 
@@ -87,6 +88,10 @@ func BusinessA(args []api.Arg) (_ []byte, nested []string, err error) {
 	beforeBoot, err := poc.Clock(unix.CLOCK_BOOTTIME)
 	if err != nil {
 		return nil, nil, err
+	}
+	if m01trace.Enabled() {
+		m01trace.Select(int(marks.Sequence()) + 1)
+		defer m01trace.Select(0)
 	}
 	var bounds [2]int64
 	result, completion, err := poc.Invoke(rt, poc.B+"-data", "BusinessBCompat", os.Getenv("LD_LIBRARY_PATH"), "v25-data-b-"+ref1, os.Getenv("YR_V25_MARK_FILE"), &bounds, arg)
