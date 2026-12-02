@@ -28,6 +28,32 @@ GO = (
     ("go_options", "go_invoke", GO_PACKAGE + "clibruntime.cInvokeOptions", GO_CLIB, 2028),
     ("go_cgo", "go_invoke", GO_PACKAGE + "clibruntime._Cfunc_CInvokeByFunctionName", GO_CLIB, 924),
 )
+FUNCTION_PURPOSE = {'go_sdk': '接收 A 发起的按函数名调用，转交 Go 的 C ABI 封装。',
+ 'go_invoke': '依次转换元数据、参数和选项，调用原生接口并处理返回值与临时资源。',
+ 'go_meta': '把 handler、函数 ID 等元数据转换成 C 结构和 C 字符串。',
+ 'go_args': '构建 C 参数数组，借用 ref1 字节指针，并单独转换嵌套对象 ID。',
+ 'go_options': '将 CPU、内存、trace ID、委托环境等选项转换成 C 结构。',
+ 'go_cgo': '通过生成的 CGO 包装器从 Go 进入原生 C ABI。',
+ 'c_api': '接收 C 参数，构建 C++ 对象，查找当前 Runtime 并调用原生提交方法。',
+ 'c_meta': '把 C 元数据字段转换为 C++ 字符串和 FunctionMeta。',
+ 'c_args': '分配 C++ 参数对象，复制 ref1 的标识符字节，并构建嵌套 ID 集合。',
+ 'c_options': '把 C 选项转换为 C++ InvokeOptions，包括 trace ID 和委托环境键值。',
+ 'invoke': '生成请求和返回对象 ID，创建 InvokeSpec，校验参数并启动依赖解析。',
+ 'check': '校验 InvokeSpec 中的并发、资源与调度选项。',
+ 'preprocess': '整理嵌套引用、检查参数大小，并把对象引用绑定到请求。',
+ 'incref': '确认 ref1 对象存在并增加本地引用计数。',
+ 'add_return': '在本地对象存储登记 B 调用的返回对象占位。',
+ 'push': '把 InvokeSpec 登记到请求管理器，供之后跟踪请求。',
+ 'resolve': '查找 ref1 等前置依赖并注册就绪回调。',
+ 'ready': '检查 ref1 的就绪状态。对象已就绪时直接触发回调。',
+ 'on_ready': '收到依赖完成通知后，将提交闭包交给派发线程池。',
+ 'enqueue': '在队列锁保护下放入闭包，然后通知线程池。',
+ 'dispatch': '在派发线程上接续引用检查、请求构建和任务提交。',
+ 'put_ref': '遍历入参的嵌套引用，检查对象是否已可通过 DataSystem 使用。',
+ 'also_put': '遍历嵌套对象 ID 集合，对每个对象调用 DoPutToDS。',
+ 'do_put': '检查对象的存储状态，已在 DataSystem 时提前返回，否则按状态处理。',
+ 'build_request': '构建 protobuf 请求并填入函数元数据、ref1、嵌套引用和请求 ID。',
+ 'submit_adaptor': '判断别名和函数组分支，将普通无状态调用交给 TaskSubmitter。'}
 BASELINE_US = 144.74031633333334
 
 
@@ -479,7 +505,7 @@ def run_analysis(run, out):
             key = result["Event"]
             dispatcher = dispatcher or key == "dispatch"
             by_entry_order.append(dict(EntryOrder=index, ThreadRole="dispatch" if dispatcher else "caller",
-                                       ParentEvent=manifest[key][0], **result))
+                                       ParentEvent=manifest[key][0], Purpose=FUNCTION_PURPOSE[key], **result))
         write_csv(out / "function-execution-order.csv", list(by_entry_order[0]), by_entry_order)
         function_rows.sort(key=lambda row: -row["MeanM01ExclusiveUS"])
         write_csv(out / "function-summary.csv", list(function_rows[0]), function_rows)
