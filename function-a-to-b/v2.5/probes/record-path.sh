@@ -61,10 +61,12 @@ esac
 printf '%s\n' "${events[@]}" > "$out/probe-inventory.txt"
 perf_events=$(printf "$group:%s," "${events[@]}")
 extra=()
+ring_pages=128
 if [[ ${YR_V25_PROBE_GROUP:-G1} == DebugM01 ]]; then
+    ring_pages=1024
     extra=(-e sched:sched_switch -e sched:sched_wakeup -e syscalls:sys_enter_futex -e syscalls:sys_exit_futex)
 fi
-sudo -n perf record "${extra[@]}" --clockid CLOCK_MONOTONIC_RAW -m 128 -D -1 --control="fifo:$control,$ack" \
+sudo -n perf record "${extra[@]}" --clockid CLOCK_MONOTONIC_RAW -m "$ring_pages" -D -1 --control="fifo:$control,$ack" \
     -a -e "${perf_events%,}" -o "$out/perf.data" > "$out/perf-record.log" 2>&1 &
 perf_pid=$!
 printf 'enable\n' >&3

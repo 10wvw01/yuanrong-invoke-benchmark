@@ -1,0 +1,90 @@
+go version go1.24.1 linux/amd64
+0000000000467120 <yuanrong.org/kernel/runtime/poc.Invoke>:
+  4671a0:	41 ff d7             	call   *%r15
+  4671c2:	41 ff d7             	call   *%r15
+  467515:	41 ff d7             	call   *%r15
+  467572:	e8 49 fb ff ff       	call   4670c0 <yuanrong.org/kernel/runtime/poc.Clock>
+  4675c1:	41 ff d7             	call   *%r15
+  4675f2:	41 ff d7             	call   *%r15
+  467615:	41 ff d0             	call   *%r8
+  4676e6:	ff d2                	call   *%rdx
+  467717:	e8 a4 f9 ff ff       	call   4670c0 <yuanrong.org/kernel/runtime/poc.Clock>
+  467834:	41 ff d7             	call   *%r15
+  467993:	41 ff d7             	call   *%r15
+  4679f5:	e8 c6 f6 ff ff       	call   4670c0 <yuanrong.org/kernel/runtime/poc.Clock>
+  467a74:	ff d2                	call   *%rdx
+  467a84:	e8 37 f6 ff ff       	call   4670c0 <yuanrong.org/kernel/runtime/poc.Clock>
+  467b14:	ff d2                	call   *%rdx
+  467b80:	41 ff d7             	call   *%r15
+  467bb8:	41 ff d7             	call   *%r15
+  467c46:	41 ff d7             	call   *%r15
+  467c80:	41 ff d7             	call   *%r15
+  467cb7:	41 ff d7             	call   *%r15
+  467d7b:	41 ff d7             	call   *%r15
+  467db3:	41 ff d7             	call   *%r15
+  467e88:	41 ff d7             	call   *%r15
+  467f5c:	41 ff d7             	call   *%r15
+  467f88:	41 ff d7             	call   *%r15
+  467fb7:	41 ff d7             	call   *%r15
+  468081:	41 ff d7             	call   *%r15
+SDK and generated CGO wrapper in the Go runtime executable
+go version go1.24.1 linux/amd64
+                 U CInvokeByFunctionName
+0000000000992820 T _cgo_70ba07509228_Cfunc_CInvokeByFunctionName
+00000000008f4be0 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName
+00000000009027c0 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap1
+00000000008f53a0 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap2
+00000000008f5340 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap3
+00000000008f52e0 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap4
+00000000008e7e60 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime._Cfunc_CInvokeByFunctionName.abi0
+00000000008fe200 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.cArgs
+00000000008fdec0 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.cFunctionMeta
+00000000008fea20 t local.yuanrong.org/kernel/runtime/libruntime/clibruntime.cInvokeOptions
+00000000009039e0 t local.yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName
+0000000000905900 t local.yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName.deferwrap1
+0000000000920060 t local.yuanrong.org/kernel/runtime/yr.(*ClusterModeRuntime).InvokeByFunctionName
+00000000008f4be0 T yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName
+00000000009027c0 T yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap1
+0000000000bbe5b0 D yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap1·f
+00000000008f53a0 T yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap2
+00000000008f5340 T yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap3
+00000000008f52e0 T yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap4
+00000000008e7e60 T yuanrong.org/kernel/runtime/libruntime/clibruntime._Cfunc_CInvokeByFunctionName.abi0
+0000000000fc81a8 D yuanrong.org/kernel/runtime/libruntime/clibruntime._cgo_70ba07509228_Cfunc_CInvokeByFunctionName
+00000000008fe200 T yuanrong.org/kernel/runtime/libruntime/clibruntime.cArgs
+00000000008fdec0 T yuanrong.org/kernel/runtime/libruntime/clibruntime.cFunctionMeta
+00000000008fea20 T yuanrong.org/kernel/runtime/libruntime/clibruntime.cInvokeOptions
+00000000009039e0 T yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName
+0000000000905900 T yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName.deferwrap1
+0000000000bbe370 D yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName.deferwrap1·f
+0000000000920060 T yuanrong.org/kernel/runtime/yr.(*ClusterModeRuntime).InvokeByFunctionName
+00000000009039e0 <yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName>:
+  903a59:	e8 a2 24 fe ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  903b20:	e8 bb 10 ff ff       	call   8f4be0 <yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName>
+  903b60:	e8 9b 1d 00 00       	call   905900 <yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName.deferwrap1>
+00000000008f4be0 <yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName>:
+  8f4c60:	e8 9b 12 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4c83:	e8 78 12 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4cb4:	e8 07 92 00 00       	call   8fdec0 <yuanrong.org/kernel/runtime/libruntime/clibruntime.cFunctionMeta>
+  8f4cd8:	e8 23 12 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4d37:	e8 c4 11 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4d54:	e8 a7 94 00 00       	call   8fe200 <yuanrong.org/kernel/runtime/libruntime/clibruntime.cArgs>
+  8f4d80:	e8 7b 11 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4dec:	e8 0f 11 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4e20:	e8 fb 9b 00 00       	call   8fea20 <yuanrong.org/kernel/runtime/libruntime/clibruntime.cInvokeOptions>
+  8f4e44:	e8 b7 10 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4eb9:	e8 42 10 ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f4f67:	e8 f4 2e ff ff       	call   8e7e60 <yuanrong.org/kernel/runtime/libruntime/clibruntime._Cfunc_CInvokeByFunctionName.abi0>
+  8f4fcf:	e8 2c 0f ff ff       	call   8e5f00 <yuanrong.org/kernel/runtime/m01trace.Record>
+  8f50ab:	ff d0                	call   *%rax
+  8f50d6:	ff d0                	call   *%rax
+  8f5101:	ff d0                	call   *%rax
+  8f511a:	e8 a1 d6 00 00       	call   9027c0 <yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap1>
+  8f51bb:	ff d0                	call   *%rax
+  8f51e6:	ff d0                	call   *%rax
+  8f5211:	ff d0                	call   *%rax
+  8f522f:	e8 8c d5 00 00       	call   9027c0 <yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName.deferwrap1>
+00000000008e7e60 <yuanrong.org/kernel/runtime/libruntime/clibruntime._Cfunc_CInvokeByFunctionName.abi0>:
+  8e7eb1:	e8 6a 1d b6 ff       	call   449c20 <runtime.cgocall>
+0000000000992820 <_cgo_70ba07509228_Cfunc_CInvokeByFunctionName>:
+  99285a:	e8 51 09 a4 ff       	call   3d31b0 <CInvokeByFunctionName@plt>

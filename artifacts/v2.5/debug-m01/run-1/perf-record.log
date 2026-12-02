@@ -1,0 +1,9 @@
+Events disabled
+Events enabled
+[ perf record: Woken up 2194 times to write data ]
+Warning:
+Processed 5329429 events and lost 7 chunks!
+
+Check IO/CPU overload!
+
+[ perf record: Captured and wrote 555.897 MB /tmp/yr-v25-debug-m01-run-1/perf.data (5316235 samples) ]

@@ -1,0 +1,10 @@
+{
+  "a": {
+    "PID": 457395,
+    "InstanceID": "24401a99-1300-4000-8000-0000d789e968",
+    "RuntimeID": "runtime-24401a99-1300-4000-8000-0000d789e968-000000dd6f4f"
+  },
+  "a_start_ticks": 1608484084,
+  "driver_pid": 457334,
+  "library": "/tmp/yr-v25-debug-m01-build/service/go/bin/libcpplibruntime.so"
+}

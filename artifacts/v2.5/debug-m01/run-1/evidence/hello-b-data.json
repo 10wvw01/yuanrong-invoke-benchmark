@@ -1,0 +1,10 @@
+{
+  "funcMetaData": {
+    "name": "0-v25-benchmark-go-b-data", "version": "$latest", "tenantId": "default",
+    "functionVersionUrn": "sn:cn:yrk:default:function:0-v25-benchmark-go-b-data:$latest",
+    "handler": "BusinessBCompat", "runtime": "go1.13", "timeout": 60
+  },
+  "codeMetaData": {"storage_type": "local", "code_path": "/tmp/yr-v25-debug-m01-build/plugin"},
+  "resourceMetaData": {"cpu": 400, "memory": 256},
+  "extendedMetaData": {"instance_meta_data": {"minInstance": 0, "concurrentNum": 1, "cacheInstance": 0}}
+}

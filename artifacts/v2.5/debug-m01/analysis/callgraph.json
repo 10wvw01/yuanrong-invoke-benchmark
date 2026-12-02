@@ -1,0 +1,158 @@
+{
+  "go_sdk": {
+    "parent": "-",
+    "function": "yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl.(*libruntimeSDKImpl).InvokeByFunctionName",
+    "file": "api/go/libruntime/libruntimesdkimpl/libruntimesdkimpl.go",
+    "line": 51
+  },
+  "go_invoke": {
+    "parent": "go_sdk",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.InvokeByFunctionName",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 912
+  },
+  "go_meta": {
+    "parent": "go_invoke",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.cFunctionMeta",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 1905
+  },
+  "go_args": {
+    "parent": "go_invoke",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.cArgs",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 1940
+  },
+  "go_options": {
+    "parent": "go_invoke",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.cInvokeOptions",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 2028
+  },
+  "go_cgo": {
+    "parent": "go_invoke",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime._Cfunc_CInvokeByFunctionName",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 924
+  },
+  "c_api": {
+    "parent": "go_cgo",
+    "function": "CInvokeByFunctionName",
+    "file": "api/go/libruntime/cpplibruntime/cpplibruntime.cpp",
+    "line": 848
+  },
+  "c_meta": {
+    "parent": "c_api",
+    "function": "BuildFunctionMeta",
+    "file": "api/go/libruntime/cpplibruntime/cpplibruntime.cpp",
+    "line": 561
+  },
+  "c_args": {
+    "parent": "c_api",
+    "function": "BuildInvokeArgs",
+    "file": "api/go/libruntime/cpplibruntime/cpplibruntime.cpp",
+    "line": 583
+  },
+  "c_options": {
+    "parent": "c_api",
+    "function": "BuildInvokeOptions",
+    "file": "api/go/libruntime/cpplibruntime/cpplibruntime.cpp",
+    "line": 702
+  },
+  "invoke": {
+    "parent": "c_api",
+    "function": "YR::Libruntime::Libruntime::InvokeByFunctionName",
+    "file": "src/libruntime/libruntime.cpp",
+    "line": 637
+  },
+  "check": {
+    "parent": "invoke",
+    "function": "YR::Libruntime::Libruntime::CheckSpec",
+    "file": "src/libruntime/libruntime.cpp",
+    "line": 184
+  },
+  "preprocess": {
+    "parent": "invoke",
+    "function": "YR::Libruntime::Libruntime::PreProcessArgs",
+    "file": "src/libruntime/libruntime.cpp",
+    "line": 315
+  },
+  "incref": {
+    "parent": "preprocess",
+    "function": "YR::Libruntime::MemoryStore::IncreaseObjRef",
+    "file": "src/libruntime/objectstore/memory_store.cpp",
+    "line": 536
+  },
+  "add_return": {
+    "parent": "invoke",
+    "function": "YR::Libruntime::MemoryStore::AddReturnObject",
+    "file": "src/libruntime/objectstore/memory_store.cpp",
+    "line": 1099
+  },
+  "push": {
+    "parent": "invoke",
+    "function": "YR::Libruntime::InvokeAdaptor::PushInvokeSpec",
+    "file": "src/libruntime/invokeadaptor/invoke_adaptor.cpp",
+    "line": 1931
+  },
+  "resolve": {
+    "parent": "invoke",
+    "function": "YR::Libruntime::DependencyResolver::ResolveDependencies",
+    "file": "src/libruntime/dependency_resolver.cpp",
+    "line": 21
+  },
+  "ready": {
+    "parent": "resolve",
+    "function": "YR::Libruntime::MemoryStore::AddReadyCallback",
+    "file": "src/libruntime/objectstore/memory_store.cpp",
+    "line": 949
+  },
+  "on_ready": {
+    "parent": "ready",
+    "function": "YR::Libruntime::Libruntime::InvokeByFunctionName::{dependency callback}::operator()",
+    "file": "src/libruntime/libruntime.cpp",
+    "line": 701
+  },
+  "enqueue": {
+    "parent": "on_ready",
+    "function": "YR::utility::ThreadPool::Handle",
+    "file": "src/utility/thread_pool.cpp",
+    "line": 83
+  },
+  "dispatch": {
+    "parent": "-",
+    "function": "YR::Libruntime::Libruntime::InvokeByFunctionName::{dispatch callback}::operator()",
+    "file": "src/libruntime/libruntime.cpp",
+    "line": 680
+  },
+  "put_ref": {
+    "parent": "dispatch",
+    "function": "YR::Libruntime::Libruntime::PutRefArgToDs",
+    "file": "src/libruntime/libruntime.cpp",
+    "line": 454
+  },
+  "also_put": {
+    "parent": "put_ref",
+    "function": "YR::Libruntime::MemoryStore::AlsoPutToDS(std::unordered_set<std::string> const&, CreateParam const&)",
+    "file": "src/libruntime/objectstore/memory_store.cpp",
+    "line": 514
+  },
+  "do_put": {
+    "parent": "also_put",
+    "function": "YR::Libruntime::MemoryStore::DoPutToDS",
+    "file": "src/libruntime/objectstore/memory_store.cpp",
+    "line": 455
+  },
+  "build_request": {
+    "parent": "dispatch",
+    "function": "YR::Libruntime::InvokeSpec::BuildInstanceInvokeRequest",
+    "file": "src/libruntime/invoke_spec.cpp",
+    "line": 366
+  },
+  "submit_adaptor": {
+    "parent": "dispatch",
+    "function": "YR::Libruntime::InvokeAdaptor::SubmitFunction",
+    "file": "src/libruntime/invokeadaptor/invoke_adaptor.cpp",
+    "line": 1332
+  }
+}

@@ -1,0 +1,22 @@
+# event	offset	parent	function	source	line
+c_api	4325f0	go_cgo	CInvokeByFunctionName	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	848
+c_meta	408c00	c_api	BuildFunctionMeta	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	561
+c_args	42eeb0	c_api	BuildInvokeArgs	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	583
+c_options	430c00	c_api	BuildInvokeOptions	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	702
+get_rt	403e20	c_api	getLibRuntime	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	75
+invoke	766df0	c_api	YR::Libruntime::Libruntime::InvokeByFunctionName	src/libruntime/libruntime.cpp	637
+check	74d560	invoke	YR::Libruntime::Libruntime::CheckSpec	src/libruntime/libruntime.cpp	184
+preprocess	751970	invoke	YR::Libruntime::Libruntime::PreProcessArgs	src/libruntime/libruntime.cpp	315
+incref	7bb8f0	preprocess	YR::Libruntime::MemoryStore::IncreaseObjRef	src/libruntime/objectstore/memory_store.cpp	536
+add_return	7b2c10	invoke	YR::Libruntime::MemoryStore::AddReturnObject	src/libruntime/objectstore/memory_store.cpp	1099
+push	6be0b0	invoke	YR::Libruntime::InvokeAdaptor::PushInvokeSpec	src/libruntime/invokeadaptor/invoke_adaptor.cpp	1931
+resolve	469b00	invoke	YR::Libruntime::DependencyResolver::ResolveDependencies	src/libruntime/dependency_resolver.cpp	21
+ready	7c3ac0	resolve	YR::Libruntime::MemoryStore::AddReadyCallback	src/libruntime/objectstore/memory_store.cpp	949
+on_ready	749d20	ready	YR::Libruntime::Libruntime::InvokeByFunctionName::{dependency callback}::operator()	src/libruntime/libruntime.cpp	701
+enqueue	923680	on_ready	YR::utility::ThreadPool::Handle	src/utility/thread_pool.cpp	83
+dispatch	754e00	-	YR::Libruntime::Libruntime::InvokeByFunctionName::{dispatch callback}::operator()	src/libruntime/libruntime.cpp	680
+put_ref	7531d0	dispatch	YR::Libruntime::Libruntime::PutRefArgToDs	src/libruntime/libruntime.cpp	454
+also_put	7b9ff0	put_ref	YR::Libruntime::MemoryStore::AlsoPutToDS(std::unordered_set<std::string> const&, CreateParam const&)	src/libruntime/objectstore/memory_store.cpp	514
+do_put	7b8cb0	also_put	YR::Libruntime::MemoryStore::DoPutToDS	src/libruntime/objectstore/memory_store.cpp	455
+build_request	66ea10	dispatch	YR::Libruntime::InvokeSpec::BuildInstanceInvokeRequest	src/libruntime/invoke_spec.cpp	366
+submit_adaptor	6ed200	dispatch	YR::Libruntime::InvokeAdaptor::SubmitFunction	src/libruntime/invokeadaptor/invoke_adaptor.cpp	1332

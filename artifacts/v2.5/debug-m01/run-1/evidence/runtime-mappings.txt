@@ -1,0 +1,20 @@
+GO_INIT {PID:457395 InstanceID:24401a99-1300-4000-8000-0000d789e968 RuntimeID:runtime-24401a99-1300-4000-8000-0000d789e968-000000dd6f4f}
+GO_EXE /tmp/yr-v25-debug-m01-build/service/go/bin/goruntime
+GO_MAP 76e30a600000-76e30a7f5000 r--p 00000000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 76e30a7f5000-76e30aad1000 r-xp 001f5000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 76e30aad1000-76e30ab4b000 r--p 004d1000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 76e30ab4b000-76e30ae18000 r--p 0054a000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 76e30ae18000-76e30ae60000 rw-p 00817000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 76e370600000-76e3725c7000 r-xp 00000000 fd:02 671636                     /tmp/yr-v25-debug-m01-build/service/go/bin/libcpplibruntime.so
+GO_MAP 76e3725c7000-76e372663000 r--p 01fc6000 fd:02 671636                     /tmp/yr-v25-debug-m01-build/service/go/bin/libcpplibruntime.so
+GO_MAP 76e372663000-76e372698000 rw-p 02062000 fd:02 671636                     /tmp/yr-v25-debug-m01-build/service/go/bin/libcpplibruntime.so
+GO_INIT {PID:457498 InstanceID:411d0000-0000-4000-8045-028a72becdc3 RuntimeID:runtime-411d0000-0000-4000-8045-028a72becdc3-c9b094fe686e}
+GO_EXE /tmp/yr-v25-debug-m01-build/service/go/bin/goruntime
+GO_MAP 7841f4600000-7841f47f5000 r--p 00000000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 7841f47f5000-7841f4ad1000 r-xp 001f5000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 7841f4ad1000-7841f4b4b000 r--p 004d1000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 7841f4b4b000-7841f4e18000 r--p 0054a000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 7841f4e18000-7841f4e60000 rw-p 00817000 fd:02 671707                     /tmp/yr-v25-debug-m01-build/plugin/hello.so
+GO_MAP 78424aa00000-78424c9c7000 r-xp 00000000 fd:02 671636                     /tmp/yr-v25-debug-m01-build/service/go/bin/libcpplibruntime.so
+GO_MAP 78424c9c7000-78424ca63000 r--p 01fc6000 fd:02 671636                     /tmp/yr-v25-debug-m01-build/service/go/bin/libcpplibruntime.so
+GO_MAP 78424ca63000-78424ca98000 rw-p 02062000 fd:02 671636                     /tmp/yr-v25-debug-m01-build/service/go/bin/libcpplibruntime.so

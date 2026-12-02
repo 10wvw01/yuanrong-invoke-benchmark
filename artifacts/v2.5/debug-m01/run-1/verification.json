@@ -1,0 +1,121 @@
+{
+  "valid": false,
+  "executed": 1030,
+  "complete": {
+    "warmup": 30,
+    "formal": 992
+  },
+  "p1_complete": {
+    "warmup": 30,
+    "formal": 992
+  },
+  "go_pairs_complete": {
+    "warmup": 30,
+    "formal": 1000
+  },
+  "clock_verified": true,
+  "probes_clean": true,
+  "lost_events": [
+    " 456240/456570  16084962.615044791: PERF_RECORD_LOST lost 4466",
+    " 457325/457325  16084962.615676474: PERF_RECORD_LOST lost 5652",
+    " 452314/452314  16084962.674765793: PERF_RECORD_LOST lost 2830",
+    " 457325/457325  16084962.675105652: PERF_RECORD_LOST lost 4158",
+    " 457325/457325  16084967.976464172: PERF_RECORD_LOST lost 5042",
+    " 457325/457325  16084968.039091692: PERF_RECORD_LOST lost 14026",
+    " 456689/456964  16084968.039154566: PERF_RECORD_LOST lost 6120"
+  ],
+  "faults": [
+    {
+      "sample": 402,
+      "reason": "P1/P2 hit count 0/0"
+    },
+    {
+      "sample": 403,
+      "reason": "P1/P2 hit count 0/0"
+    },
+    {
+      "sample": 405,
+      "reason": "P1/P2 hit count 0/0"
+    },
+    {
+      "sample": 406,
+      "reason": "P1/P2 hit count 0/0"
+    },
+    {
+      "sample": 669,
+      "reason": "P1/P2 hit count 0/0"
+    },
+    {
+      "sample": 670,
+      "reason": "P1/P2 hit count 0/0"
+    },
+    {
+      "sample": 672,
+      "reason": "P1/P2 hit count 0/0"
+    },
+    {
+      "sample": 673,
+      "reason": "P1/P2 hit count 0/0"
+    }
+  ],
+  "warmup_last_two_medians_us": [
+    276.236,
+    235.869
+  ],
+  "warmup_relative_difference": 0.1461322926772759,
+  "warmup_stable": false,
+  "formal_m01": {
+    "Mean": 269.02818044354837,
+    "P50": 237.258,
+    "P95": 446.367,
+    "P99": 821.58203,
+    "Max": 1595.946
+  },
+  "baseline_mean_us": 144.74031633333334,
+  "probe_hits_a": {
+    "get_rt": 49265,
+    "get_rt_end": 49264,
+    "enqueue": 3083,
+    "enqueue_end": 3083,
+    "also_put": 3066,
+    "also_put_end": 3066,
+    "c_api": 1023,
+    "c_meta": 1023,
+    "c_meta_end": 1023,
+    "c_args": 1023,
+    "c_args_end": 1023,
+    "c_options": 1023,
+    "c_options_end": 1023,
+    "invoke": 1023,
+    "check": 1023,
+    "check_end": 1023,
+    "preprocess": 1023,
+    "incref": 1023,
+    "incref_end": 1023,
+    "preprocess_end": 1023,
+    "add_return": 1023,
+    "add_return_end": 1023,
+    "push": 1023,
+    "push_end": 1023,
+    "resolve": 1023,
+    "ready": 1023,
+    "on_ready": 1023,
+    "on_ready_end": 1023,
+    "ready_end": 1023,
+    "resolve_end": 1023,
+    "invoke_end": 1023,
+    "c_api_end": 1023,
+    "dispatch": 1022,
+    "put_ref": 1022,
+    "do_put": 2044,
+    "do_put_end": 2044,
+    "put_ref_end": 1022,
+    "build_request": 1022,
+    "build_request_end": 1022,
+    "submit_adaptor": 1022,
+    "p1": 1022,
+    "submit_adaptor_end": 1022,
+    "dispatch_end": 1022,
+    "p2": 1022
+  }
+}

@@ -3,7 +3,6 @@ c_api	4325f0	go_cgo	CInvokeByFunctionName	api/go/libruntime/cpplibruntime/cpplib
 c_meta	408c00	c_api	BuildFunctionMeta	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	561
 c_args	42eeb0	c_api	BuildInvokeArgs	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	583
 c_options	430c00	c_api	BuildInvokeOptions	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	702
-get_rt	403e20	c_api	getLibRuntime	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	75
 invoke	766df0	c_api	YR::Libruntime::Libruntime::InvokeByFunctionName	src/libruntime/libruntime.cpp	637
 check	74d560	invoke	YR::Libruntime::Libruntime::CheckSpec	src/libruntime/libruntime.cpp	184
 preprocess	751970	invoke	YR::Libruntime::Libruntime::PreProcessArgs	src/libruntime/libruntime.cpp	315

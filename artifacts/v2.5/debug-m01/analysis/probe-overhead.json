@@ -1,0 +1,40 @@
+{
+  "go_ns_per_operation": {
+    "RawClock": {
+      "values": [
+        202.7,
+        212.9,
+        206.6,
+        203.5,
+        236.5
+      ],
+      "median": 206.6
+    },
+    "RecordWrite": {
+      "values": [
+        4.775,
+        4.328,
+        4.332,
+        4.371,
+        4.358
+      ],
+      "median": 4.358
+    },
+    "EnterExit": {
+      "values": [
+        589.6,
+        599.3,
+        569.9,
+        569.2,
+        567.6
+      ],
+      "median": 569.9
+    }
+  },
+  "baseline_mean_us": 144.74031633333334,
+  "observed_mean_us": 269.02818044354837,
+  "relative_change": 0.8586955401146366,
+  "matched_control": false,
+  "native_probe_overhead_us": null,
+  "discarded_string_constructor_probe_mean_entries_per_complete_formal_sample": 18.880040322580644
+}
