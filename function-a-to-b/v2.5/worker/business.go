@@ -14,6 +14,7 @@ import (
 	"yuanrong.org/kernel/runtime/libruntime/api"
 	"yuanrong.org/kernel/runtime/libruntime/common/uuid"
 	"yuanrong.org/kernel/runtime/m01trace"
+	"yuanrong.org/kernel/runtime/m03trace"
 	"yuanrong.org/kernel/runtime/poc"
 )
 
@@ -157,6 +158,8 @@ func loopTotal() int64 {
 
 // BusinessBCompat is loaded by the independent nested-completion patch only.
 func BusinessBCompat(args []api.Arg) ([]byte, []string, error) {
+	m03trace.Mark(m03trace.Business, false)
+	defer m03trace.Mark(m03trace.Business, true)
 	var p3, p4 int64
 	var err error
 	if timed {

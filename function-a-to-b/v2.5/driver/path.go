@@ -15,6 +15,7 @@ import (
 	"yuanrong.org/kernel/runtime/libruntime/api"
 	"yuanrong.org/kernel/runtime/libruntime/libruntimesdkimpl"
 	"yuanrong.org/kernel/runtime/m01trace"
+	"yuanrong.org/kernel/runtime/m03trace"
 	"yuanrong.org/kernel/runtime/poc"
 )
 
@@ -136,8 +137,14 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 	if hasProbes(profile) {
 		path = filepath.Join(dir, "marks.bin")
 	}
-	debug := profile == "DebugM01"
-	if debug {
+	m03 := profile == "DebugM03"
+	debug := profile == "DebugM01" || m03
+	if m03 {
+		path = filepath.Join(dir, "marks.bin")
+		if err := m03trace.Create(path); err != nil {
+			return err
+		}
+	} else if debug {
 		path = filepath.Join(dir, "marks.bin")
 		if err := m01trace.Create(path + ".m01"); err != nil {
 			return err
@@ -297,7 +304,17 @@ func pathJob(library, dir string, hotCount int, profile string, fixedWarmup bool
 				state = "warmup"
 			}
 			if _, err := call(state, i); err != nil {
-				return fmt.Errorf("M01 sample %d: %w", i, err)
+				return fmt.Errorf("%s sample %d: %w", profile, i, err)
+			}
+			if m03 && i == 1 {
+				if err := attachM03(dir, ready.Worker, b, aTicks, bTicks); err != nil {
+					return err
+				}
+			}
+			if m03 {
+				if err := checkM03Proxy(); err != nil {
+					return err
+				}
 			}
 		}
 		return nil

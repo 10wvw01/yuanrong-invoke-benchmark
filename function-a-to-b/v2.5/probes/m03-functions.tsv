@@ -1,0 +1,17 @@
+A	submit	72d880	pair	request=+0(+0x250(+0(%si))):ustring	YR::Libruntime::TaskSubmitter::SubmitFunction	src/libruntime/invokeadaptor/task_submitter.cpp	397
+A	schedule	737af0	pair	-	YR::Libruntime::TaskSubmitter::ScheduleRequest	src/libruntime/invokeadaptor/task_submitter.cpp	599
+A	available	6ada30	pair	-	YR::Libruntime::InsManager::GetAvailableIns	src/libruntime/invokeadaptor/instance_manager.cpp	194
+A	send_invoke	72e260	pair	-	YR::Libruntime::TaskSubmitter::SendInvokeReq	src/libruntime/invokeadaptor/task_submitter.cpp	565
+A	p2	72e4b6	point	request=+0(+0x250(+0(%bx))):ustring	YR::Libruntime::TaskSubmitter::SendInvokeReq	src/libruntime/invokeadaptor/task_submitter.cpp	584
+A	fs_invoke	487b40	pair	-	YR::Libruntime::FSClient::InvokeAsync	src/libruntime/fsclient/fs_client.cpp	87
+A	intf_invoke	4ae4e0	pair	-	YR::Libruntime::FSIntfImpl::InvokeAsync	src/libruntime/fsclient/fs_intf_impl.cpp	444
+Proxy	proxy_in	668c70	pair	-	functionsystem::InvocationHandler::Invoke	functionsystem/src/function_proxy/busproxy/invocation_handler/invocation_handler.cpp	61
+Proxy	proxy_req	66960c	point	request=+0(%si):ustring	functionsystem::InvocationHandler::Invoke	functionsystem/src/function_proxy/busproxy/invocation_handler/invocation_handler.cpp	90
+Proxy	convert	666320	pair	-	functionsystem::InvokeRequestToCallRequest	functionsystem/src/function_proxy/busproxy/invocation_handler/invocation_handler.cpp	34
+Proxy	actor_call	617510	pair	-	functionsystem::busproxy::InstanceProxy::Call	functionsystem/src/function_proxy/busproxy/instance_proxy/instance_proxy.cpp	54
+Proxy	trigger	6547f0	pair	request=+0(+0(%si)):ustring	functionsystem::busproxy::RequestDispatcher::TriggerCall	functionsystem/src/function_proxy/busproxy/instance_proxy/request_dispatcher.cpp	138
+Proxy	proxy_send	654b58	point	-	functionsystem::busproxy::RequestDispatcher::TriggerCall	functionsystem/src/function_proxy/busproxy/instance_proxy/request_dispatcher.cpp	175
+B	handle_call	4907a0	pair	-	YR::Libruntime::FSIntf::HandleCallRequest	src/libruntime/fsclient/fs_intf.cpp	131
+B	process_call	490e50	pair	-	YR::Libruntime::FSIntf::ProcessCallRequest	src/libruntime/fsclient/fs_intf.cpp	145
+B	exec_wrapper	41cb90	pair	-	FunctionExecutionWrapper	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	375
+B	callback_plt	1b65d0	point	-	GoFunctionExecution@plt	api/go/libruntime/cpplibruntime/cpplibruntime.cpp	410

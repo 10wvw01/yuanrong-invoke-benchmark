@@ -24,11 +24,16 @@ if [[ ${YR_V25_DEBUG_M01:-0} == 1 ]]; then
     [[ ${YR_V25_PATCHED:-0} == 1 ]]
     patch --directory="$out" -p1 < "$here/patches/m01-go-trace.patch"
 fi
+if [[ ${YR_V25_DEBUG_M03:-0} == 1 ]]; then
+    [[ ${YR_V25_PATCHED:-0} == 1 ]]
+    patch --directory="$out" -p1 < "$here/patches/m03-go-trace.patch"
+    touch "$out/debug-m03-build"
+fi
 for component in "$service"/*; do
     [[ ${component##*/} == go ]] || ln -s "$component" "$out/service/"
 done
 cp -a "$service/go/." "$out/service/go/"
-cp -r "$here/driver" "$here/worker" "$here/poc" "$here/m01trace" "$out/api/go/"
+cp -r "$here/driver" "$here/worker" "$here/poc" "$here/m01trace" "$here/m03trace" "$out/api/go/"
 cd "$out/api/go"
 "$go_command" env -json GOVERSION GOROOT GOMODCACHE GOOS GOARCH GOAMD64 CGO_ENABLED CC CGO_CFLAGS CGO_LDFLAGS GOFLAGS
 if [[ ${YR_V25_DEBUG_M01:-0} == 1 ]]; then

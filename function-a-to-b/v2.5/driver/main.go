@@ -19,6 +19,7 @@ func run() error {
 	initOnly := flag.Bool("init-only", false, "Stop after Driver initialization")
 	job := flag.String("path-job", "", "Output directory for a single isolated path verification job")
 	debugM01 := flag.String("debug-m01", "", "Collect one 30+1000 M01 session")
+	debugM03 := flag.String("debug-m03", "", "Collect one M02 and M03 session")
 	hotCount := flag.Int("hot-count", 0, "Path verification hot samples for the final job")
 	matrix := flag.String("matrix", "", "Collect the repaired experimental matrix in this directory")
 	resume := flag.Bool("resume", false, "Resume the validated formal schedule")
@@ -52,6 +53,9 @@ func run() error {
 	fmt.Printf("GO_DRIVER pid=%d is_driver=%t\n", os.Getpid(), yr.GetConfigManager().IsDriver)
 	if *initOnly {
 		return nil
+	}
+	if *debugM03 != "" {
+		return pathJob(*library, *debugM03, 1000, "DebugM03", false)
 	}
 	if *debugM01 != "" {
 		return pathJob(*library, *debugM01, 1000, "DebugM01", false)

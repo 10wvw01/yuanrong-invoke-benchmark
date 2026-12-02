@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ $# < 1 || $# > 3 ]]; then
-    echo "Usage: $0 BUILD_DIRECTORY [PATH_PRECHECK_OUTPUT | --smoke OUTPUT | --formal OUTPUT | --resume OUTPUT | --recheck OUTPUT | --debug-m01 OUTPUT]" >&2
+    echo "Usage: $0 BUILD_DIRECTORY [PATH_PRECHECK_OUTPUT | --smoke OUTPUT | --formal OUTPUT | --resume OUTPUT | --recheck OUTPUT | --debug-m01 OUTPUT | --debug-m03 OUTPUT]" >&2
     exit 2
 fi
 yr_command=${YR:-yr}
 if [[ ${2:-} == --debug-m01 ]]; then
     [[ $# == 3 && ${YR_V25_PATCHED:-0} == 1 && -f "$1/debug-m01-build" ]]
+    root=$(realpath -m "$3")
+    mkdir -p "$(dirname "$root")"
+    mkdir "$root"
+fi
+if [[ ${2:-} == --debug-m03 ]]; then
+    [[ $# == 3 && ${YR_V25_PATCHED:-0} == 1 && -f "$1/debug-m03-build" ]]
     root=$(realpath -m "$3")
     mkdir -p "$(dirname "$root")"
     mkdir "$root"
@@ -51,6 +57,19 @@ export YR_LOG_PATH="$session/driver-logs"
 if [[ $# == 3 ]]; then
     [[ ${YR_V25_PATCHED:-0} == 1 ]]
     here=$(cd "$(dirname "$0")" && pwd)
+    if [[ $2 == --debug-m03 ]]; then
+        printf '%s\n' "$session" > "$root/session-path.txt"
+        export YR_V25_WORKLOAD_PROFILE=DebugM03
+        YR_V25_M03_PROXY_PID=$(ss -H -ltnp "sport = :$bus" | sed -n 's/.*"function_proxy",pid=\([0-9]*\),.*/\1/p' | sort -u)
+        [[ $YR_V25_M03_PROXY_PID =~ ^[0-9]+$ ]]
+        export YR_V25_M03_PROXY_PID
+        YR_V25_M03_PROXY_EXE=$(readlink -f "/proc/$YR_V25_M03_PROXY_PID/exe")
+        export YR_V25_M03_PROXY_EXE
+        "$here/probes/record-m03.sh" "$LD_LIBRARY_PATH/libcpplibruntime.so" "$root" "$driver" \
+            --server "$ip:$bus" --data-system "$ip:$ds" --library "$LD_LIBRARY_PATH" \
+            --debug-m03 "$root/rows"
+        exit
+    fi
     if [[ $2 == --debug-m01 ]]; then
         printf '%s\n' "$session" > "$root/session-path.txt"
         cp "$out"/debug-go-{version,overhead}.txt "$root/"

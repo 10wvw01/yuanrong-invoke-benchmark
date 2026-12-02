@@ -1,0 +1,65 @@
+--- a/api/go/libruntime/clibruntime/clibruntime.go
++++ b/api/go/libruntime/clibruntime/clibruntime.go
+@@ -28,6 +28,8 @@
+ */
+ import "C"
+ import (
++	"yuanrong.org/kernel/runtime/m03trace"
++
+ 	"errors"
+ 	"fmt"
+ 	"reflect"
+@@ -2582,10 +2584,23 @@
+ 	funcMeta *C.CFunctionMeta, invokeType C.CInvokeType, args *C.CArg, argsSize C.int, returnObjs *C.CDataObject,
+ 	returnObjsSize C.int,
+ ) *C.CErrorInfo {
++	m03trace.Mark(m03trace.Callback, false)
++	defer m03trace.Mark(m03trace.Callback, true)
++	m03trace.Mark(m03trace.Metadata, false)
+ 	goFuncMeta := GoFunctionMeta(funcMeta)
++	m03trace.Mark(m03trace.Metadata, true)
++	m03trace.Mark(m03trace.InvokeType, false)
+ 	goInvokeType := GoInvokeType(invokeType)
++	m03trace.Mark(m03trace.InvokeType, true)
++	m03trace.Mark(m03trace.Arguments, false)
+ 	goArgs := GoArgs(args, argsSize)
++	m03trace.Mark(m03trace.Arguments, true)
++	m03trace.Mark(m03trace.Returns, false)
+ 	goRetObjs := GoDataObject(returnObjs, returnObjsSize)
++	m03trace.Mark(m03trace.Returns, true)
++	if len(goRetObjs) > 0 {
++		m03trace.Request(goRetObjs[0].ID)
++	}
+ 	err := cfg.Hooks.FunctionExecutionCb(goFuncMeta, goInvokeType, goArgs, goRetObjs)
+ 	return errtoCerr(err)
+ }
+--- a/api/go/posixsdk/posixhandler.go
++++ b/api/go/posixsdk/posixhandler.go
+@@ -21,6 +21,8 @@
+ package posixsdk
+ 
+ import (
++	"yuanrong.org/kernel/runtime/m03trace"
++
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
+@@ -234,6 +236,8 @@
+ func (h *posixHandlers) FunctionExecute(
+ 	funcMeta api.FunctionMeta, invokeType config.InvokeType, args []api.Arg, returnobjs []config.DataObject,
+ ) error {
++	m03trace.Mark(m03trace.POSIX, false)
++	defer m03trace.Mark(m03trace.POSIX, true)
+ 	var ret []byte
+ 	var nested []string
+ 	var err error
+@@ -244,7 +248,9 @@
+ 		if h.CallWithRefsHandler == nil {
+ 			ret, err = h.CallHandler(args)
+ 		} else {
++			m03trace.Mark(m03trace.Handler, false)
+ 			ret, nested, err = h.CallWithRefsHandler(args)
++			m03trace.Mark(m03trace.Handler, true)
+ 			defer func() {
+ 				if len(nested) != 0 {
+ 					if _, releaseErr := h.libruntimeAPI.GDecreaseRef(nested); releaseErr != nil {

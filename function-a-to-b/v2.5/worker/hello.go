@@ -7,6 +7,7 @@ import (
 
 	"yuanrong.org/kernel/runtime/libruntime/api"
 	"yuanrong.org/kernel/runtime/m01trace"
+	"yuanrong.org/kernel/runtime/m03trace"
 	"yuanrong.org/kernel/runtime/poc"
 )
 
@@ -33,6 +34,11 @@ func Init(_ []api.Arg, sdk api.LibruntimeAPI) ([]byte, error) {
 	}
 	if os.Getenv("YR_V25_WORKLOAD_PROFILE") == "DebugM01" && os.Getenv("CALL_HANDLER") == "hello.BusinessA" {
 		if err := m01trace.Open(markFile + ".m01"); err != nil {
+			return nil, err
+		}
+	}
+	if os.Getenv("YR_V25_WORKLOAD_PROFILE") == "DebugM03" && os.Getenv("CALL_HANDLER") == "hello.BusinessBCompat" {
+		if err := m03trace.Open(markFile); err != nil {
 			return nil, err
 		}
 	}
