@@ -473,6 +473,14 @@ def run_analysis(run, out):
             result["M01ExclusivePct"] = 100 * result["MeanM01ExclusiveUS"] / complete_m01_mean
             result["UnambiguousM01Pct"] = 100 * result["MeanUnambiguousM01US"] / complete_m01_mean
             function_rows.append(result)
+        by_entry_order = []
+        dispatcher = False
+        for index, result in enumerate(function_rows, 1):
+            key = result["Event"]
+            dispatcher = dispatcher or key == "dispatch"
+            by_entry_order.append(dict(EntryOrder=index, ThreadRole="dispatch" if dispatcher else "caller",
+                                       ParentEvent=manifest[key][0], **result))
+        write_csv(out / "function-execution-order.csv", list(by_entry_order[0]), by_entry_order)
         function_rows.sort(key=lambda row: -row["MeanM01ExclusiveUS"])
         write_csv(out / "function-summary.csv", list(function_rows[0]), function_rows)
         fields = ("SampleID", "Function", "SpanID", "ParentSpanID", "M01ExclusiveUS", "UnambiguousM01US",

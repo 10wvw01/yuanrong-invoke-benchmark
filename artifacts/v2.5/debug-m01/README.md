@@ -2,6 +2,8 @@
 
 唯一一次运行完成 1,030 次调用，正式期完整关联 992/1,000。基于完整样本的诊断、失败验收和优化候选见 [报告](report.md)。固定源码和 P1 证据见 [调用链](source-callgraph.md)，计时与配对见 [打点设计](instrumentation-design.md)。
 
+[按函数进入顺序排列的统计](analysis/function-execution-order.csv) 包括线程角色、父调用、源码位置及 Inclusive / Exclusive 分布。
+
 当前目录保留一份跨越两个阶段的原始 perf 数据，方便复查事件丢失与跨阶段状态。按阶段的文本和 JSONL 位于 `run-1/warmup`、`run-1/formal`。两段文本为分析视图，时间按样本窗口裁剪。`run-1/perf-decoded.log.gz` 保留分析相关的完整事件流和所有 perf 丢失记录。全系统原始事件以无损 `perf.data.zst` 保存。
 
 从仓库根目录复核已保存的采集数据。
