@@ -1,0 +1,50 @@
+{
+  "rows": 30,
+  "complete": 29,
+  "observed": {
+    "M02": 29,
+    "M03-A": 29,
+    "Proxy": 29,
+    "M03-B": 29,
+    "M03-C": 30,
+    "M03-DISPATCH": 29,
+    "M03": 29
+  },
+  "warmup": {
+    "M02": {
+      "before": 104.021,
+      "after": 88.772,
+      "stable": false
+    },
+    "M03-A": {
+      "before": 555.29,
+      "after": 375.826,
+      "stable": false
+    },
+    "Proxy": {
+      "before": 395.524,
+      "after": 338.069,
+      "stable": false
+    },
+    "M03-B": {
+      "before": 500.895,
+      "after": 449.419,
+      "stable": false
+    },
+    "M03-C": {
+      "before": 14.808,
+      "after": 13.419,
+      "stable": false
+    },
+    "M03-DISPATCH": {
+      "before": 1475.196,
+      "after": 1274.945,
+      "stable": false
+    },
+    "M03": {
+      "before": 1493.205,
+      "after": 1298.213,
+      "stable": false
+    }
+  }
+}

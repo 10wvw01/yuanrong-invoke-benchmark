@@ -1,0 +1,89 @@
+{
+  "executed": 1030,
+  "formal_complete": 1000,
+  "lost": [],
+  "switch_records": 734004,
+  "warmup": {
+    "M02": {
+      "before": 104.021,
+      "after": 88.772,
+      "stable": false
+    },
+    "M03-A": {
+      "before": 555.29,
+      "after": 375.826,
+      "stable": false
+    },
+    "Proxy": {
+      "before": 395.524,
+      "after": 338.069,
+      "stable": false
+    },
+    "M03-B": {
+      "before": 500.895,
+      "after": 449.419,
+      "stable": false
+    },
+    "M03-C": {
+      "before": 14.808,
+      "after": 13.419,
+      "stable": false
+    },
+    "M03-DISPATCH": {
+      "before": 1475.196,
+      "after": 1274.945,
+      "stable": false
+    },
+    "M03": {
+      "before": 1493.205,
+      "after": 1298.213,
+      "stable": false
+    }
+  },
+  "unmatched": {},
+  "native_hits": {
+    "proxy_in": 2058,
+    "convert": 2058,
+    "convert_end": 2058,
+    "proxy_req": 2058,
+    "proxy_in_end": 2058,
+    "actor_call": 2058,
+    "trigger": 2058,
+    "proxy_send": 2058,
+    "trigger_end": 2058,
+    "actor_call_end": 2058,
+    "handle_call": 2058,
+    "handle_call_end": 2058,
+    "process_call": 2058,
+    "process_call_end": 2058,
+    "exec_wrapper": 2058,
+    "callback_plt": 2058,
+    "submit": 1029,
+    "submit_end": 1029,
+    "schedule": 1029,
+    "available": 1029,
+    "available_end": 1029,
+    "send_invoke": 1029,
+    "p2": 1029,
+    "fs_invoke": 1029,
+    "intf_invoke": 1029,
+    "intf_invoke_end": 1029,
+    "fs_invoke_end": 1029,
+    "send_invoke_end": 1029,
+    "schedule_end": 1029,
+    "exec_wrapper_end": 2058
+  },
+  "raw_clock_verified": true,
+  "probes_clean": true,
+  "stage_boundary_counts": {
+    "M02": 1000,
+    "M03-A": 1000,
+    "Proxy": 1000,
+    "M03-B": 1000,
+    "M03-C": 1000,
+    "M03-DISPATCH": 1000,
+    "M03": 1000
+  },
+  "dispatch_closure_count": 1000,
+  "acquisition_complete": true
+}

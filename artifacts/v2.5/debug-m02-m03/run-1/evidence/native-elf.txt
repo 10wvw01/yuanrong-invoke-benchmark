@@ -1,0 +1,503 @@
+2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed  /tmp/m0203/build/service/go/bin/libcpplibruntime.so
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 10 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000230 0x000230 R   0x8
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1fc6828 0x1fc6828 R E 0x1000
+  LOAD           0x1fc6b60 0x0000000001fc7b60 0x0000000001fc7b60 0x0cfa08 0x109ae40 RW  0x1000
+  DYNAMIC        0x205e940 0x000000000205f940 0x000000000205f940 0x000260 0x000260 RW  0x8
+  NOTE           0x000270 0x0000000000000270 0x0000000000000270 0x000020 0x000020 R   0x8
+  NOTE           0x000290 0x0000000000000290 0x0000000000000290 0x000024 0x000024 R   0x4
+  GNU_EH_FRAME   0x1f46acc 0x0000000001f46acc 0x0000000001f46acc 0x07fd5c 0x07fd5c R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  TLS            0x1fc6b60 0x0000000001fc7b60 0x0000000001fc7b60 0x0014f0 0x00b4b4 R   0x20
+  GNU_RELRO      0x1fc6b60 0x0000000001fc7b60 0x0000000001fc7b60 0x09b4a0 0x09b4a0 RW  0x20
+
+ Section to Segment mapping:
+  Segment Sections...
+   00
+   01     .note.gnu.property .note.gnu.build-id .dynsym .dynstr .gnu.hash .gnu.version .gnu.version_d .gnu.version_r .rela.dyn .rela.plt .init .plt .text malloc_hook .fini .rodata .gcc_except_table protodesc_cold flags_help_cold .eh_frame .eh_frame_hdr
+   02     .tdata .data.rel.ro.local .fini_array .init_array .data.rel.ro .dynamic .got .got.plt .tm_clone_table .data .bss
+   03     .dynamic
+   04     .note.gnu.property
+   05     .note.gnu.build-id
+   06     .eh_frame_hdr
+   07
+   08     .tdata .tbss
+   09     .tdata .data.rel.ro.local .fini_array .init_array .data.rel.ro .dynamic .got .got.plt
+
+Displaying notes found in: .note.gnu.property
+  Owner                Data size 	Description
+  GNU                  0x00000010	NT_GNU_PROPERTY_TYPE_0	      Properties: x86 feature used: x86, x87, XMM, YMM, XSAVE
+
+Displaying notes found in: .note.gnu.build-id
+  Owner                Data size 	Description
+  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)	    Build ID: f33b92ccaf063c1529d25025c0b7003735801a27
+
+Displaying notes found in: .gnu.build.attributes
+  Owner                Data size 	Description
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x1b60a8 to 0x1764711
+
+Displaying notes found in: .note.gnu.gold-version
+  Owner                Data size 	Description
+  GNU                  0x00000009	NT_GNU_GOLD_VERSION (gold version)	    Version: gold 1.16
+
+String dump of section '.gnu_debuglink':
+  [     0]  libcpplibruntime.so.sym
+dbc5b1b1a6588490ad703263fdff383f47f4b45bc13a6907982be6fe83d673ae  ../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy
+
+Elf file type is DYN (Position-Independent Executable file)
+Entry point 0x550be0
+There are 14 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000310 0x000310 R   0x8
+  INTERP         0x000350 0x0000000000000350 0x0000000000000350 0x00001c 0x00001c R   0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1bf010 0x1bf010 R   0x1000
+  LOAD           0x1c0000 0x00000000001c0000 0x00000000001c0000 0x174ef85 0x174ef85 R E 0x1000
+  LOAD           0x190f000 0x000000000190f000 0x000000000190f000 0x695158 0x695158 R   0x1000
+  LOAD           0x1fa4ea0 0x0000000001fa5ea0 0x0000000001fa5ea0 0x0935c0 0x1fc9c8 RW  0x1000
+  DYNAMIC        0x201f608 0x0000000002020608 0x0000000002020608 0x000500 0x000500 RW  0x8
+  NOTE           0x000370 0x0000000000000370 0x0000000000000370 0x000040 0x000040 R   0x8
+  NOTE           0x0003b0 0x00000000000003b0 0x00000000000003b0 0x000044 0x000044 R   0x4
+  TLS            0x1fa4ea0 0x0000000001fa5ea0 0x0000000001fa5ea0 0x000030 0x000060 R   0x20
+  GNU_PROPERTY   0x000370 0x0000000000000370 0x0000000000000370 0x000040 0x000040 R   0x8
+  GNU_EH_FRAME   0x1adc958 0x0000000001adc958 0x0000000001adc958 0x064d84 0x064d84 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x1fa4ea0 0x0000000001fa5ea0 0x0000000001fa5ea0 0x07d160 0x07d160 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00
+   01     .interp
+   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt
+   03     .init .plt .plt.got .text .fini
+   04     .rodata protodesc_cold .eh_frame_hdr .eh_frame .gcc_except_table
+   05     .tdata .init_array .fini_array .data.rel.ro .dynamic .got .data .bss
+   06     .dynamic
+   07     .note.gnu.property
+   08     .note.gnu.build-id .note.ABI-tag
+   09     .tdata .tbss
+   10     .note.gnu.property
+   11     .eh_frame_hdr
+   12
+   13     .tdata .init_array .fini_array .data.rel.ro .dynamic .got
+
+Displaying notes found in: .note.gnu.property
+  Owner                Data size 	Description
+  GNU                  0x00000030	NT_GNU_PROPERTY_TYPE_0	      Properties: x86 ISA needed: x86-64-baseline, x86 feature used: x86, x87, XMM, x86 ISA used: x86-64-baseline
+
+Displaying notes found in: .note.gnu.build-id
+  Owner                Data size 	Description
+  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)	    Build ID: 43d0a17d214bb0dd5174bfb40f12b5c858c95933
+
+Displaying notes found in: .note.ABI-tag
+  Owner                Data size 	Description
+  GNU                  0x00000010	NT_GNU_ABI_TAG (ABI version tag)	    OS: Linux, ABI: 3.2.0
+
+Displaying notes found in: .gnu.build.attributes
+  Owner                Data size 	Description
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x550be0 to 0x550c06
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x550c06 to 0x550c06
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x1c0000 to 0x1c0016
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x190ef78 to 0x190ef80
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x190ef77 to 0x190ef77
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x1c0016 to 0x1c001b
+  GA$<version>3a1              0x00000010	OPEN	    Applies to region from 0x190ef80 to 0x190ef85
+
+String dump of section '.gnu_debuglink':
+  [     0]  function_proxy.sym
+001513a0 0000000000000034 000023a4 FDE cie=0014f000 pc=000000000041cb90..000000000041cecd
+00156dc8 0000000000000034 00007dcc FDE cie=0014f000 pc=0000000000487b40..0000000000487c08
+00157ec0 000000000000004c 00008ec4 FDE cie=0014f000 pc=00000000004907a0..0000000000490e3e
+00157f38 0000000000000074 00008f3c FDE cie=0014f000 pc=0000000000490e50..0000000000491bcc
+0015b080 000000000000003c 0000c084 FDE cie=0014f000 pc=00000000004ae4e0..00000000004afcdb
+0017d038 0000000000000034 0002e03c FDE cie=0014f000 pc=00000000006ada30..00000000006add27
+001857c0 0000000000000044 000367c4 FDE cie=0014f000 pc=000000000072d880..000000000072ddbd
+00185870 0000000000000054 00036874 FDE cie=0014f000 pc=000000000072e260..000000000072ea13
+001860f8 0000000000000064 000370fc FDE cie=0014f000 pc=0000000000737af0..0000000000738c5a
+00021b94 000000000000003c 000204c0 FDE cie=000016d8 pc=0000000000617510..0000000000617d77
+00023340 0000000000000060 00021c6c FDE cie=000016d8 pc=00000000006547f0..000000000065534b
+00024868 0000000000000038 00023194 FDE cie=000016d8 pc=0000000000666320..0000000000666acc
+00024b74 0000000000000048 000234a0 FDE cie=000016d8 pc=0000000000668c70..0000000000669c87
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .plt:
+
+00000000001b65d0 <GoFunctionExecution@plt>:
+  1b65d0:	ff 25 92 b9 ea 01    	jmp    *0x1eab992(%rip)        # 2061f68 <GoFunctionExecution>
+  1b65d6:	68 4f 00 00 00       	push   $0x4f
+  1b65db:	e9 f0 fa ff ff       	jmp    1b60d0 <_ZN3re25hooks7contextE+0x1aac48>
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000041cdef <CCreateStreamProducer@@Base+0x275f>:
+  41cdef:	ff 48 8b             	decl   -0x75(%rax)
+  41cdf2:	95                   	xchg   %eax,%ebp
+  41cdf3:	18 ff                	sbb    %bh,%bh
+  41cdf5:	ff                   	(bad)
+  41cdf6:	ff 48 c1             	decl   -0x3f(%rax)
+  41cdf9:	f9                   	stc
+  41cdfa:	04 8b                	add    $0x8b,%al
+  41cdfc:	b5 04                	mov    $0x4,%ch
+  41cdfe:	ff                   	(bad)
+  41cdff:	ff                   	(bad)
+  41ce00:	ff 48 8b             	decl   -0x75(%rax)
+  41ce03:	bd f8 fe ff ff       	mov    $0xfffffef8,%ebp
+  41ce08:	4d 89 f0             	mov    %r14,%r8
+  41ce0b:	e8 c0 97 d9 ff       	call   1b65d0 <GoFunctionExecution@plt>
+  41ce10:	49 89 c5             	mov    %rax,%r13
+  41ce13:	49 8b 04 24          	mov    (%r12),%rax
+  41ce17:	49 39 44 24 08       	cmp    %rax,0x8(%r12)
+  41ce1c:	74 24                	je     41ce42 <CCreateStreamProducer@@Base+0x27b2>
+  41ce1e:	66 90                	xchg   %ax,%ax
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000006ed39d <CInit@@Base+0x2abb2d>:
+  6ed39d:	00 83 40 08 01 48    	add    %al,0x48010840(%rbx)
+  6ed3a3:	8d b5 10 ff ff ff    	lea    -0xf0(%rbp),%esi
+  6ed3a9:	e8 d2 04 04 00       	call   72d880 <CInit@@Base+0x2ec010>
+  6ed3ae:	48                   	rex.W
+  6ed3af:	8b                   	.byte 0x8b
+  6ed3b0:	bd                   	.byte 0xbd
+  6ed3b1:	18 ff                	sbb    %bh,%bh
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000072d880 <CInit@@Base+0x2ec010>:
+  72d880:	55                   	push   %rbp
+  72d881:	48 89 e5             	mov    %rsp,%rbp
+  72d884:	41 57                	push   %r15
+  72d886:	41 56                	push   %r14
+  72d888:	41 55                	push   %r13
+  72d88a:	49 89 fd             	mov    %rdi,%r13
+  72d88d:	41 54                	push   %r12
+  72d88f:	53                   	push   %rbx
+  72d890:	48 89 f3             	mov    %rsi,%rbx
+  72d893:	48 81 ec 88 06 00 00 	sub    $0x688,%rsp
+  72d89a:	4c 8d 25 77 9d 96 01 	lea    0x1969d77(%rip),%r12        # 2097618 <pthread_mutex_unlock@@Base+0xc390f8>
+  72d8a1:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  72d8a8:	00 00
+  72d8aa:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  72d8ae:	31 c0                	xor    %eax,%eax
+  72d8b0:	41 0f b6 04 24       	movzbl (%r12),%eax
+  72d8b5:	84 c0                	test   %al,%al
+  72d8b7:	0f 84 eb 02 00 00    	je     72dba8 <CInit@@Base+0x2ec338>
+  72d8bd:	48                   	rex.W
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000072e493 <CInit@@Base+0x2ecc23>:
+  72e493:	c6                   	(bad)
+  72e494:	c8 07 00 00          	enter  $0x7,$0x0
+  72e498:	4c 89 fa             	mov    %r15,%rdx
+  72e49b:	48 89 45 88          	mov    %rax,-0x78(%rbp)
+  72e49f:	48 8d 05 7a 69 ff ff 	lea    -0x9686(%rip),%rax        # 724e20 <CInit@@Base+0x2e35b0>
+  72e4a6:	48 c7 45 a8 00 00 00 	movq   $0x0,-0x58(%rbp)
+  72e4ad:	00
+  72e4ae:	c6 45 b0 00          	movb   $0x0,-0x50(%rbp)
+  72e4b2:	48 89 45 80          	mov    %rax,-0x80(%rbp)
+  72e4b6:	e8 85 96 d5 ff       	call   487b40 <CInit@@Base+0x462d0>
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000737ce4 <CInit@@Base+0x2f6474>:
+  737ce4:	48 8b 85 f0 fd ff ff 	mov    -0x210(%rbp),%rax
+  737ceb:	4d 8d 66 78          	lea    0x78(%r14),%r12
+  737cef:	4c 89 e7             	mov    %r12,%rdi
+  737cf2:	48 8d b0 08 01 00 00 	lea    0x108(%rax),%rsi
+  737cf9:	e8 92 f0 fe ff       	call   726d90 <CInit@@Base+0x2e5520>
+  737cfe:	48 8b 95 b0 fd ff ff 	mov    -0x250(%rbp),%rdx
+  737d05:	48 8b 30             	mov    (%rax),%rsi
+  737d08:	4c 89 ff             	mov    %r15,%rdi
+  737d0b:	e8 20 5d f7 ff       	call   6ada30 <CInit@@Base+0x26c1c0>
+  737d10:	48 83 7d 88 00       	cmpq   $0x0,-0x78(%rbp)
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000073828d <CInit@@Base+0x2f6a1d>:
+  73828d:	c7                   	(bad)
+  73828e:	4c 89 85 98 fd ff ff 	mov    %r8,-0x268(%rbp)
+  738295:	e8 a6 e2 a7 ff       	call   1b6540 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc@plt>
+  73829a:	4c 8b 85 98 fd ff ff 	mov    -0x268(%rbp),%r8
+  7382a1:	85 c0                	test   %eax,%eax
+  7382a3:	0f 85 37 05 00 00    	jne    7387e0 <CInit@@Base+0x2f6f70>
+  7382a9:	48 83 ec 08          	sub    $0x8,%rsp
+  7382ad:	48 8b 7d 80          	mov    -0x80(%rbp),%rdi
+  7382b1:	44 89 ee             	mov    %r13d,%esi
+  7382b4:	48 8d 05 f5 72 07 01 	lea    0x10772f5(%rip),%rax        # 17af5b0 <pthread_mutex_unlock@@Base+0x351090>
+  7382bb:	48 8d 0d 22 38 03 01 	lea    0x1033822(%rip),%rcx        # 176bae4 <pthread_mutex_unlock@@Base+0x30d5c4>
+  7382c2:	4c 8b 8d c8 fd ff ff 	mov    -0x238(%rbp),%r9
+  7382c9:	c7 85 08 fe ff ff 5f 	movl   $0x25f,-0x1f8(%rbp)
+  7382d0:	02 00 00
+  7382d3:	4c 8d 85 d8 fd ff ff 	lea    -0x228(%rbp),%r8
+  7382da:	48 89 8d 10 fe ff ff 	mov    %rcx,-0x1f0(%rbp)
+  7382e1:	48 8d 15 10 7d 07 01 	lea    0x1077d10(%rip),%rdx        # 17afff8 <pthread_mutex_unlock@@Base+0x351ad8>
+  7382e8:	b9 1f 00 00 00       	mov    $0x1f,%ecx
+  7382ed:	ff b5 10 fe ff ff    	push   -0x1f0(%rbp)
+  7382f3:	ff b5 08 fe ff ff    	push   -0x1f8(%rbp)
+  7382f9:	50                   	push   %rax
+  7382fa:	48 89 85 00 fe ff ff 	mov    %rax,-0x200(%rbp)
+  738301:	e8 5a 6a ff ff       	call   72ed60 <CInit@@Base+0x2ed4f0>
+  738306:	48 83 c4 20          	add    $0x20,%rsp
+  73830a:	e9 54 f9 ff ff       	jmp    737c63 <CInit@@Base+0x2f63f3>
+  73830f:	90                   	nop
+  738310:	e8 0b 46 cd ff       	call   40c920 <CFunctionExecution@@Base+0x2c20>
+  738315:	4c 89 ff             	mov    %r15,%rdi
+  738318:	48 89 c6             	mov    %rax,%rsi
+
+/tmp/m0203/build/service/go/bin/libcpplibruntime.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000490bc0 <CInit@@Base+0x4f350>:
+  490bc0:	10 0f                	adc    %cl,(%rdi)
+  490bc2:	84 49 01             	test   %cl,0x1(%rcx)
+  490bc5:	00 00                	add    %al,(%rax)
+  490bc7:	48 8d 05 92 4f c2 01 	lea    0x1c24f92(%rip),%rax        # 20b5b60 <pthread_mutex_unlock@@Base+0xc57640>
+  490bce:	4c 8b 80 90 00 00 00 	mov    0x90(%rax),%r8
+  490bd5:	48 83 ec 08          	sub    $0x8,%rsp
+  490bd9:	48 8d 05 80 2f 31 01 	lea    0x1312f80(%rip),%rax        # 17a3b60 <pthread_mutex_unlock@@Base+0x345640>
+  490be0:	48 8d 0d 42 64 2d 01 	lea    0x12d6442(%rip),%rcx        # 1767029 <pthread_mutex_unlock@@Base+0x308b09>
+  490be7:	48 89 8d 20 ff ff ff 	mov    %rcx,-0xe0(%rbp)
+  490bee:	8b b5 04 ff ff ff    	mov    -0xfc(%rbp),%esi
+  490bf4:	48 8d 15 2d 31 31 01 	lea    0x131312d(%rip),%rdx        # 17a3d28 <pthread_mutex_unlock@@Base+0x345808>
+  490bfb:	b9 24 00 00 00       	mov    $0x24,%ecx
+  490c00:	ff                   	.byte 0xff
+  490c01:	b5 20                	mov    $0x20,%ch
+  490c03:	ff                   	.byte 0xff
+
+../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000668c70 <_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_deallocate_bucketsEv@@Base+0x105c0>:
+  668c70:	55                   	push   %rbp
+  668c71:	48 89 e5             	mov    %rsp,%rbp
+  668c74:	41 57                	push   %r15
+  668c76:	41 56                	push   %r14
+  668c78:	41 55                	push   %r13
+  668c7a:	41 54                	push   %r12
+  668c7c:	49 89 f4             	mov    %rsi,%r12
+  668c7f:	53                   	push   %rbx
+  668c80:	48 81 ec 78 03 00 00 	sub    $0x378,%rsp
+  668c87:	48 89 bd e8 fc ff ff 	mov    %rdi,-0x318(%rbp)
+  668c8e:	48 8b 1a             	mov    (%rdx),%rbx
+  668c91:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  668c98:	00 00
+  668c9a:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  668c9e:	31 c0                	xor    %eax,%eax
+  668ca0:	48 85 db             	test   %rbx,%rbx
+  668ca3:	0f 84 17 08 00 00    	je     6694c0 <_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_deallocate_bucketsEv@@Base+0x10e10>
+  668ca9:	83 7b 54 04          	cmpl   $0x4,0x54(%rbx)
+  668cad:	0f 85 65 07 00 00    	jne    669418 <_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_deallocate_bucketsEv@@Base+0x10d68>
+  668cb3:	4c 8b 6b 48          	mov    0x48(%rbx),%r13
+  668cb7:	48 c7 85 f0 fc ff ff 	movq   $0x0,-0x310(%rbp)
+  668cbe:	00 00 00 00
+  668cc2:	bf 88 00 00 00       	mov    $0x88,%edi
+
+../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000668e35 <_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_deallocate_bucketsEv@@Base+0x10785>:
+  668e35:	ff 48 8d             	decl   -0x73(%rax)
+  668e38:	85 10                	test   %edx,(%rax)
+  668e3a:	fd                   	std
+  668e3b:	ff                   	(bad)
+  668e3c:	ff 48 8d             	decl   -0x73(%rax)
+  668e3f:	95                   	xchg   %eax,%ebp
+  668e40:	f0 fc                	lock cld
+  668e42:	ff                   	(bad)
+  668e43:	ff 4c 89 e6          	decl   -0x1a(%rcx,%rcx,4)
+  668e47:	48 89 c7             	mov    %rax,%rdi
+  668e4a:	48 89 85 c0 fc ff ff 	mov    %rax,-0x340(%rbp)
+  668e51:	e8 ca d4 ff ff       	call   666320 <_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_deallocate_bucketsEv@@Base+0xdc70>
+
+../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000006695a0 <_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_deallocate_bucketsEv@@Base+0x10ef0>:
+  6695a0:	48 8d 0d f1 d7 93 01 	lea    0x193d7f1(%rip),%rcx        # 1fa6d98 <_ZTSN13observability3api7metrics7CounterIdEE@@Base+0x504b78>
+  6695a7:	48 83 e2 fc          	and    $0xfffffffffffffffc,%rdx
+  6695ab:	48 83 e0 fc          	and    $0xfffffffffffffffc,%rax
+  6695af:	48 c7 85 b0 fe ff ff 	movq   $0x0,-0x150(%rbp)
+  6695b6:	00 00 00 00
+  6695ba:	48 89 8d 90 fc ff ff 	mov    %rcx,-0x370(%rbp)
+  6695c1:	4c 8d 95 a0 fe ff ff 	lea    -0x160(%rbp),%r10
+  6695c8:	45 31 c9             	xor    %r9d,%r9d
+  6695cb:	4c 8d b5 f0 fd ff ff 	lea    -0x210(%rbp),%r14
+  6695d2:	48 89 8d a0 fe ff ff 	mov    %rcx,-0x160(%rbp)
+  6695d9:	48 8d 8d c0 fe ff ff 	lea    -0x140(%rbp),%rcx
+  6695e0:	48 89 8d a8 fe ff ff 	mov    %rcx,-0x158(%rbp)
+  6695e7:	4c 8b 00             	mov    (%rax),%r8
+  6695ea:	48 c7 85 b8 fe ff ff 	movq   $0xfa,-0x148(%rbp)
+  6695f1:	fa 00 00 00
+  6695f5:	48 8b 78 08          	mov    0x8(%rax),%rdi
+  6695f9:	49 8b 44 24 08       	mov    0x8(%r12),%rax
+  6695fe:	48 89 8d a8 fc ff ff 	mov    %rcx,-0x358(%rbp)
+  669605:	48 8b 4a 08          	mov    0x8(%rdx),%rcx
+  669609:	48 8b 32             	mov    (%rdx),%rsi
+  66960c:	4c 89 85 f0 fd ff ff 	mov    %r8,-0x210(%rbp)
+  669613:	4d 89 f0             	mov    %r14,%r8
+  669616:	48 89 85 28 fe ff ff 	mov    %rax,-0x1d8(%rbp)
+  66961d:	48 8b 85 d0 fd ff ff 	mov    -0x230(%rbp),%rax
+  669624:	48 89 8d 08 fe ff ff 	mov    %rcx,-0x1f8(%rbp)
+  66962b:	48 8b 8d b0 fd ff ff 	mov    -0x250(%rbp),%rcx
+  669632:	49 8b 14 24          	mov    (%r12),%rdx
+  669636:	48 89 85 30 fe ff ff 	mov    %rax,-0x1d0(%rbp)
+  66963d:	48 89 8d 10 fe ff ff 	mov    %rcx,-0x1f0(%rbp)
+  669644:	48 8b 8d b8 fd ff ff 	mov    -0x248(%rbp),%rcx
+  66964b:	48 8b 85 d8 fd ff ff 	mov    -0x228(%rbp),%rax
+  669652:	48 89 bd f8 fd ff ff 	mov    %rdi,-0x208(%rbp)
+  669659:	4c 89 d7             	mov    %r10,%rdi
+  66965c:	48 89 b5 00 fe ff ff 	mov    %rsi,-0x200(%rbp)
+  669663:	48 8d 35 ee 16 2c 01 	lea    0x12c16ee(%rip),%rsi        # 192ad58 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits@@Base+0x1b58>
+  66966a:	48 89 8d 18 fe ff ff 	mov    %rcx,-0x1e8(%rbp)
+  669671:	b9 dd dd 0d 00       	mov    $0xddddd,%ecx
+  669676:	48 89 95 20 fe ff ff 	mov    %rdx,-0x1e0(%rbp)
+  66967d:	ba 45 00 00 00       	mov    $0x45,%edx
+  669682:	4c 89 95 b8 fc ff ff 	mov    %r10,-0x348(%rbp)
+  669689:	48 89 85 38 fe ff ff 	mov    %rax,-0x1c8(%rbp)
+  669690:	e8 eb f0 f1 ff       	call   588780 <_ZNSt6vectorINSt7__cxx119sub_matchIN9__gnu_cxx17__normal_iteratorIPKcNS0_12basic_stringIcSt11char_traitsIcESaIcEEEEEEESaISC_EE14_M_fill_assignEmRKSC_@@Base+0x3370>
+
+../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000061759c <_ZNSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_mESaIS9_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixERS8_@@Base+0xf52c>:
+  61759c:	bd 60 fe ff ff       	mov    $0xfffffe60,%ebp
+  6175a1:	e8 0a c2 f6 ff       	call   5837b0 <_ZN13observability3api4logs13GetCoreLoggerEv@@Base>
+  6175a6:	48 83 ec 08          	sub    $0x8,%rsp
+  6175aa:	4c 8b 43 78          	mov    0x78(%rbx),%r8
+  6175ae:	be 02 00 00 00       	mov    $0x2,%esi
+  6175b3:	48 8d 05 f6 a9 30 01 	lea    0x130a9f6(%rip),%rax        # 1921fb0 <_ZTSN4absl12lts_2024072213time_internal4cctz14ZoneInfoSourceE@@Base+0xdd0>
+  6175ba:	48 8d 0d 01 b2 30 01 	lea    0x130b201(%rip),%rcx        # 19227c2 <_ZTSN4absl12lts_2024072213time_internal4cctz14ZoneInfoSourceE@@Base+0x15e2>
+  6175c1:	4c 8b 8b 90 00 00 00 	mov    0x90(%rbx),%r9
+  6175c8:	41 55                	push   %r13
+  6175ca:	48 8d 15 df ae 30 01 	lea    0x130aedf(%rip),%rdx        # 19224b0 <_ZTSN4absl12lts_2024072213time_internal4cctz14ZoneInfoSourceE@@Base+0x12d0>
+  6175d1:	ff b5 40 fe ff ff    	push   -0x1c0(%rbp)
+  6175d7:	48                   	rex.W
+
+../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000006547f0 <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x8300>:
+  6547f0:	55                   	push   %rbp
+  6547f1:	48 89 e5             	mov    %rsp,%rbp
+  6547f4:	41 57                	push   %r15
+  6547f6:	49 89 f7             	mov    %rsi,%r15
+  6547f9:	41 56                	push   %r14
+  6547fb:	41 55                	push   %r13
+  6547fd:	41 54                	push   %r12
+  6547ff:	53                   	push   %rbx
+  654800:	48 89 fb             	mov    %rdi,%rbx
+  654803:	48 81 ec 88 01 00 00 	sub    $0x188,%rsp
+  65480a:	48 8b b7 30 01 00 00 	mov    0x130(%rdi),%rsi
+  654811:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  654818:	00 00
+  65481a:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  65481e:	31 c0                	xor    %eax,%eax
+  654820:	48 85 f6             	test   %rsi,%rsi
+  654823:	0f 84 6f 05 00 00    	je     654d98 <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x88a8>
+  654829:	48 8d bd 90 fe ff ff 	lea    -0x170(%rbp),%rdi
+  654830:	4c 89 fa             	mov    %r15,%rdx
+  654833:	e8 18 6b 02 00       	call   67b350 <_ZN8nlohmann16json_abi_v3_11_36detail10type_errorD0Ev@@Base+0x2360>
+  654838:	48                   	rex.W
+  654839:	8b                   	.byte 0x8b
+  65483a:	85                   	.byte 0x85
+  65483b:	90                   	nop
+
+../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000006549a0 <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x84b0>:
+  6549a0:	4d 89 f9             	mov    %r15,%r9
+  6549a3:	be 02 00 00 00       	mov    $0x2,%esi
+  6549a8:	48 8d 05 31 49 2d 01 	lea    0x12d4931(%rip),%rax        # 19292e0 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits@@Base+0xe0>
+  6549af:	52                   	push   %rdx
+  6549b0:	48 8d 0d 50 4e 2d 01 	lea    0x12d4e50(%rip),%rcx        # 1929807 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits@@Base+0x607>
+  6549b7:	48 8b bd 50 ff ff ff 	mov    -0xb0(%rbp),%rdi
+  6549be:	53                   	push   %rbx
+  6549bf:	48 8d 15 f2 4a 2d 01 	lea    0x12d4af2(%rip),%rdx        # 19294b8 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits@@Base+0x2b8>
+  6549c6:	48 89 8d 40 ff ff ff 	mov    %rcx,-0xc0(%rbp)
+  6549cd:	b9 32 00 00 00       	mov    $0x32,%ecx
+  6549d2:	ff b5 40 ff ff ff    	push   -0xc0(%rbp)
+  6549d8:	48 89 85 30 ff ff ff 	mov    %rax,-0xd0(%rbp)
+  6549df:	c7 85 38 ff ff ff aa 	movl   $0xaa,-0xc8(%rbp)
+  6549e6:	00 00 00
+  6549e9:	ff b5 38 ff ff ff    	push   -0xc8(%rbp)
+  6549ef:	50                   	push   %rax
+  6549f0:	48 8b 85 90 fe ff ff 	mov    -0x170(%rbp),%rax
+  6549f7:	4c 8d 40 40          	lea    0x40(%rax),%r8
+  6549fb:	e8 b0 53 00 00       	call   659db0 <_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_deallocate_bucketsEv@@Base+0x1700>
+  654a00:	48 8b bd 58 ff ff ff 	mov    -0xa8(%rbp),%rdi
+  654a07:	48 83 c4 30          	add    $0x30,%rsp
+  654a0b:	48 85 ff             	test   %rdi,%rdi
+  654a0e:	74 05                	je     654a15 <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x8525>
+  654a10:	e8 eb 6b f1 ff       	call   56b600 <_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv@@Base>
+  654a15:	48 8b bb 60 01 00 00 	mov    0x160(%rbx),%rdi
+  654a1c:	0f b6 05 ff e7 9e 01 	movzbl 0x19ee7ff(%rip),%eax        # 2043222 <_ZN4absl12lts_2024072213cord_internal24shallow_subcords_enabledE@@Base+0x4417>
+  654a23:	84 c0                	test   %al,%al
+  654a25:	0f 85 bd 04 00 00    	jne    654ee8 <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x89f8>
+  654a2b:	e8                   	.byte 0xe8
+  654a2c:	50                   	push   %rax
+  654a2d:	e1 b6                	loope  6549e5 <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x84f5>
+
+../.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000654b1d <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x862d>:
+  654b1d:	48 8b 85 78 fe ff ff 	mov    -0x188(%rbp),%rax
+  654b24:	48 89 de             	mov    %rbx,%rsi
+  654b27:	4c 8d a5 70 ff ff ff 	lea    -0x90(%rbp),%r12
+  654b2e:	49 89 45 40          	mov    %rax,0x40(%r13)
+  654b32:	4c 8d ad f0 fe ff ff 	lea    -0x110(%rbp),%r13
+  654b39:	4c 89 ef             	mov    %r13,%rdi
+  654b3c:	e8 bf f7 ff ff       	call   654300 <_ZN7litebus6FutureINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev@@Base+0x7e10>
+  654b41:	48 8b b3 50 01 00 00 	mov    0x150(%rbx),%rsi
+  654b48:	4c 89 ea             	mov    %r13,%rdx
+  654b4b:	4c 89 f7             	mov    %r14,%rdi
+  654b4e:	48 8b 06             	mov    (%rsi),%rax
+  654b51:	48 03 70 e8          	add    -0x18(%rax),%rsi
+  654b55:	48 8b 06             	mov    (%rsi),%rax
+  654b58:	ff 50 20             	call   *0x20(%rax)

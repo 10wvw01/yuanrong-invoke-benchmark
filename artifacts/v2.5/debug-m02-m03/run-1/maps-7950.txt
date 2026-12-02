@@ -1,0 +1,5 @@
+5f259a372000-5f259a532000 r--p 00000000 fd:02 1451883                    /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy
+5f259a532000-5f259bc81000 r-xp 001c0000 fd:02 1451883                    /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy
+5f259bc81000-5f259c317000 r--p 0190f000 fd:02 1451883                    /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy
+5f259c317000-5f259c395000 r--p 01fa4000 fd:02 1451883                    /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy
+5f259c395000-5f259c3ac000 rw-p 02022000 fd:02 1451883                    /home/ubuntu/codes/openyuanrong/.venv/lib/python3.11/site-packages/yr/functionsystem/bin/function_proxy

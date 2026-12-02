@@ -1,0 +1,34 @@
+{
+  "G2 M02 P1 to P2": {
+    "samples": 3000,
+    "mean_us": 81.77135533333335
+  },
+  "G2 M03 P2 to P3": {
+    "samples": 3000,
+    "mean_us": 804.2664216666666
+  },
+  "G3 H08 P2 to native PLT callback": {
+    "samples": 3000,
+    "mean_us": 781.6521163333333
+  },
+  "G3 H09 native PLT callback to P3": {
+    "samples": 3000,
+    "mean_us": 27.866721666666667
+  },
+  "G3 M03 P2 to P3": {
+    "samples": 3000,
+    "mean_us": 809.518838
+  },
+  "Supplement P2 to Proxy Invoke log": {
+    "samples": 10,
+    "mean_us": 263.7815
+  },
+  "Supplement Proxy Invoke log to Call log": {
+    "samples": 10,
+    "mean_us": 76.2008
+  },
+  "Supplement Proxy Call log to native PLT callback": {
+    "samples": 10,
+    "mean_us": 348.0034
+  }
+}

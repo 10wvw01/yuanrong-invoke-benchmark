@@ -1,0 +1,177 @@
+{
+  "submit": {
+    "process": "A",
+    "function": "YR::Libruntime::TaskSubmitter::SubmitFunction",
+    "file": "src/libruntime/invokeadaptor/task_submitter.cpp",
+    "line": 397,
+    "parent": null
+  },
+  "schedule": {
+    "process": "A",
+    "function": "YR::Libruntime::TaskSubmitter::ScheduleRequest",
+    "file": "src/libruntime/invokeadaptor/task_submitter.cpp",
+    "line": 599,
+    "parent": null
+  },
+  "available": {
+    "process": "A",
+    "function": "YR::Libruntime::InsManager::GetAvailableIns",
+    "file": "src/libruntime/invokeadaptor/instance_manager.cpp",
+    "line": 194,
+    "parent": "schedule"
+  },
+  "send_invoke": {
+    "process": "A",
+    "function": "YR::Libruntime::TaskSubmitter::SendInvokeReq",
+    "file": "src/libruntime/invokeadaptor/task_submitter.cpp",
+    "line": 565,
+    "parent": "schedule"
+  },
+  "p2": {
+    "process": "A",
+    "function": "YR::Libruntime::TaskSubmitter::SendInvokeReq",
+    "file": "src/libruntime/invokeadaptor/task_submitter.cpp",
+    "line": 584,
+    "parent": null
+  },
+  "fs_invoke": {
+    "process": "A",
+    "function": "YR::Libruntime::FSClient::InvokeAsync",
+    "file": "src/libruntime/fsclient/fs_client.cpp",
+    "line": 87,
+    "parent": "send_invoke"
+  },
+  "intf_invoke": {
+    "process": "A",
+    "function": "YR::Libruntime::FSIntfImpl::InvokeAsync",
+    "file": "src/libruntime/fsclient/fs_intf_impl.cpp",
+    "line": 444,
+    "parent": "fs_invoke"
+  },
+  "proxy_in": {
+    "process": "Proxy",
+    "function": "functionsystem::InvocationHandler::Invoke",
+    "file": "functionsystem/src/function_proxy/busproxy/invocation_handler/invocation_handler.cpp",
+    "line": 61,
+    "parent": null
+  },
+  "proxy_req": {
+    "process": "Proxy",
+    "function": "functionsystem::InvocationHandler::Invoke",
+    "file": "functionsystem/src/function_proxy/busproxy/invocation_handler/invocation_handler.cpp",
+    "line": 90,
+    "parent": null
+  },
+  "convert": {
+    "process": "Proxy",
+    "function": "functionsystem::InvokeRequestToCallRequest",
+    "file": "functionsystem/src/function_proxy/busproxy/invocation_handler/invocation_handler.cpp",
+    "line": 34,
+    "parent": "proxy_in"
+  },
+  "actor_call": {
+    "process": "Proxy",
+    "function": "functionsystem::busproxy::InstanceProxy::Call",
+    "file": "functionsystem/src/function_proxy/busproxy/instance_proxy/instance_proxy.cpp",
+    "line": 54,
+    "parent": null
+  },
+  "trigger": {
+    "process": "Proxy",
+    "function": "functionsystem::busproxy::RequestDispatcher::TriggerCall",
+    "file": "functionsystem/src/function_proxy/busproxy/instance_proxy/request_dispatcher.cpp",
+    "line": 138,
+    "parent": "actor_call"
+  },
+  "proxy_send": {
+    "process": "Proxy",
+    "function": "functionsystem::busproxy::RequestDispatcher::TriggerCall",
+    "file": "functionsystem/src/function_proxy/busproxy/instance_proxy/request_dispatcher.cpp",
+    "line": 175,
+    "parent": null
+  },
+  "handle_call": {
+    "process": "B",
+    "function": "YR::Libruntime::FSIntf::HandleCallRequest",
+    "file": "src/libruntime/fsclient/fs_intf.cpp",
+    "line": 131,
+    "parent": null
+  },
+  "process_call": {
+    "process": "B",
+    "function": "YR::Libruntime::FSIntf::ProcessCallRequest",
+    "file": "src/libruntime/fsclient/fs_intf.cpp",
+    "line": 145,
+    "parent": null
+  },
+  "exec_wrapper": {
+    "process": "B",
+    "function": "FunctionExecutionWrapper",
+    "file": "api/go/libruntime/cpplibruntime/cpplibruntime.cpp",
+    "line": 375,
+    "parent": "process_call"
+  },
+  "callback_plt": {
+    "process": "B",
+    "function": "GoFunctionExecution@plt",
+    "file": "api/go/libruntime/cpplibruntime/cpplibruntime.cpp",
+    "line": 410,
+    "parent": null
+  },
+  "go_callback": {
+    "process": "B",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.GoFunctionExecution",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 2581,
+    "parent": null
+  },
+  "go_meta": {
+    "process": "B",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.GoFunctionMeta",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 2506,
+    "parent": "go_callback"
+  },
+  "go_type": {
+    "process": "B",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.GoInvokeType",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 2523,
+    "parent": "go_callback"
+  },
+  "go_args": {
+    "process": "B",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.GoArgs",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 2528,
+    "parent": "go_callback"
+  },
+  "go_returns": {
+    "process": "B",
+    "function": "yuanrong.org/kernel/runtime/libruntime/clibruntime.GoDataObject",
+    "file": "api/go/libruntime/clibruntime/clibruntime.go",
+    "line": 2540,
+    "parent": "go_callback"
+  },
+  "go_posix": {
+    "process": "B",
+    "function": "yuanrong.org/kernel/runtime/posixsdk.(*posixHandlers).FunctionExecute",
+    "file": "api/go/posixsdk/posixhandler.go",
+    "line": 228,
+    "parent": "go_callback"
+  },
+  "go_handler": {
+    "process": "B",
+    "function": "(*posixHandlers).CallWithRefsHandler (indirect callsite)",
+    "file": "api/go/posixsdk/posixhandler.go",
+    "line": 237,
+    "parent": "go_posix"
+  },
+  "go_business": {
+    "process": "B",
+    "function": "yuanrong.org/kernel/runtime/worker.BusinessBCompat",
+    "file": "function-a-to-b/v2.5/worker/business.go",
+    "line": 160,
+    "parent": "go_handler"
+  }
+}

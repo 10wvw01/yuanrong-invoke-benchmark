@@ -1,0 +1,49 @@
+{
+  "base_commit": "21cc17efbabe9c16f58a0a0c999917549cf68b3e",
+  "capture_commit": "0191bc999b421cbbe3f10e9a0edfedda314914cf",
+  "yuanrong": "0.10.0",
+  "yuanrong_commit": "eb5bd9716f77e8fcf03227255587c5cfef6f1b6c",
+  "proxy_repository": "https://github.com/openeuler-mirror/yuanrong-functionsystem",
+  "proxy_source_commit": "ed739c0ed23fd9135bfa7ea2c0176e523065a965",
+  "runtime_sha256": "2621b0c6444c966f9a93210f0270e7ad06cdf6f559dbbfd5848cdc0d21c18bed",
+  "runtime_build_id": "f33b92ccaf063c1529d25025c0b7003735801a27",
+  "proxy_sha256": "dbc5b1b1a6588490ad703263fdff383f47f4b45bc13a6907982be6fe83d673ae",
+  "proxy_build_id": "43d0a17d214bb0dd5174bfb40f12b5c858c95933",
+  "go": "1.24.1",
+  "cgo": true,
+  "architecture": "linux/amd64",
+  "kernel": "6.8.0-117-generic",
+  "vcpus": 2,
+  "raw_clock": "CLOCK_MONOTONIC_RAW",
+  "perf_ring_pages": 512,
+  "experiment_runs": 1,
+  "warmup_calls": 30,
+  "formal_calls": 1000,
+  "perf_attached_before_call": 2,
+  "session": "yr25.TnW8fCFT",
+  "experiment_date_local": "2026-12-02",
+  "cpu_millicores_per_worker": 400,
+  "memory_mb_per_worker": 256,
+  "concurrency_per_worker": 1,
+  "business_retry_count": 0,
+  "serial": true,
+  "processes": {
+    "a": {
+      "PID": 8298,
+      "InstanceID": "06b47a83-1300-4000-8000-0000c0e1f67c",
+      "RuntimeID": "runtime-06b47a83-1300-4000-8000-0000c0e1f67c-3e1d1a842365"
+    },
+    "a_start_ticks": 85084,
+    "b": {
+      "PID": 8403,
+      "InstanceID": "99433816-541d-4000-8000-000000c7f227",
+      "RuntimeID": "runtime-99433816-541d-4000-8000-000000c7f227-000000006b58"
+    },
+    "b_start_ticks": 85097,
+    "driver_pid": 8208,
+    "proxy_pid": 7950,
+    "proxy_start_ticks": "84566"
+  },
+  "perf_sha256": "35babaa3babefa0ef401e84fa990d04f6a649efa510e5e4222221362a08c1aa8",
+  "decoded_gzip_sha256": "9c57a1990f4109addf2d40d8f7bfaf979fccd5db2d5b8feb6d667c1b78344c30"
+}

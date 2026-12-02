@@ -1,0 +1,16 @@
+goos: linux
+goarch: amd64
+pkg: yuanrong.org/kernel/runtime/m03trace
+cpu: AMD EPYC 9754 128-Core Processor
+BenchmarkRawClock-2   	 6229476	       191.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRawClock-2   	 6368119	       191.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRawClock-2   	 6295459	       189.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRawClock-2   	 6330630	       191.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRawClock-2   	 6124053	       190.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSpan-2       	 2215072	       544.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSpan-2       	 2201978	       546.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSpan-2       	 2142619	       550.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSpan-2       	 2211280	       544.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSpan-2       	 2220238	       539.9 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	yuanrong.org/kernel/runtime/m03trace	11.981s

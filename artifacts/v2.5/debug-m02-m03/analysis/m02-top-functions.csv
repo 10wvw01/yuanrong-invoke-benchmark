@@ -1,0 +1,5 @@
+Stage,Process,PID,Function,File,Line,Purpose,Samples,MeanInclusiveUS,MeanExclusiveUS,P50ExclusiveUS,P95ExclusiveUS,P99ExclusiveUS,MaxExclusiveUS,StageContributionPct,OnCPUUS,RunnableUS,OtherOffCPUUS,BlockedUS
+M02,A,8298,YR::Libruntime::TaskSubmitter::SubmitFunction,src/libruntime/invokeadaptor/task_submitter.cpp,397,按资源条件找调度器，锁内将请求放入队列并通知调度线程,1000,26.278502,26.278502,18.6035,68.64495,130.6622,273.075,22.369482949043064,20.272499,6.006003,0.0,
+M02,A,8298,YR::Libruntime::TaskSubmitter::SendInvokeReq,src/libruntime/invokeadaptor/task_submitter.cpp,565,准备 Invoke 上下文、实例信息及回调,1000,23.502868,23.502868,12.4485,70.432,98.93611,641.003,20.00673421109049,13.190305,10.312563,0.0,
+M02,A,8298,YR::Libruntime::TaskSubmitter::ScheduleRequest,src/libruntime/invokeadaptor/task_submitter.cpp,599,从请求队列取出候选，检查取消或降级，并填充实例及路径信息,1000,37.642938,9.237588,8.009,15.881,50.410120000000006,78.252,7.863464487294017,8.718377,0.519211,0.0,
+M02,A,8298,YR::Libruntime::InsManager::GetAvailableIns,src/libruntime/invokeadaptor/instance_manager.cpp,194,锁内领取处于可用状态的实例并更新未完成计数,1000,4.902482,4.902482,4.15,5.32045,32.928709999999995,77.533,4.17322066177861,4.532464,0.37001799999999996,0.0,

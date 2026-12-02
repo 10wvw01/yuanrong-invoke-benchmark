@@ -1,0 +1,10 @@
+{
+  "a": {
+    "PID": 8298,
+    "InstanceID": "06b47a83-1300-4000-8000-0000c0e1f67c",
+    "RuntimeID": "runtime-06b47a83-1300-4000-8000-0000c0e1f67c-3e1d1a842365"
+  },
+  "a_start_ticks": 85084,
+  "driver_pid": 8208,
+  "library": "/tmp/m0203/build/service/go/bin/libcpplibruntime.so"
+}

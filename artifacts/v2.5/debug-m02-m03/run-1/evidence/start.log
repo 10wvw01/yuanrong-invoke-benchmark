@@ -1,0 +1,45 @@
+2026-12-02 14:39:56.312 | INFO    | yr.cli.main:start:233 - Starting yr in master mode
+2026-12-02 14:39:56.401 | INFO    | yr.cli.system_launcher:start_all:449 - Starting system components...
+2026-12-02 14:39:56.401 | INFO    | yr.cli.system_launcher:_prepare_environment:693 - Created symlink /tmp/yr25.TnW8fCFT/latest -> /tmp/yr25.TnW8fCFT/20261202_143956
+2026-12-02 14:39:56.450 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:855 - Waiting for cluster to be ready...
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_wait_for_daemon_ready:865 - ✅ All components are healthy!
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:904 - Component Status:
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:905 - ------------------------------------------------------------
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:906 - Component            PID      Status
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:907 - ------------------------------------------------------------
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - etcd                 7039     healthy
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_master            7441     healthy
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - ds_worker            7060     healthy
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_master      7901     healthy
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_proxy       7950     healthy
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:912 - function_agent       8070     healthy
+2026-12-02 14:40:10.957 | INFO    | yr.cli.system_launcher:_print_status_from_session:913 - ------------------------------------------------------------
+To join an existing cluster, execute the following commands in your shell on worker nodes:
+
+yr start -s 'values.etcd.address=[ { ip = "10.3.0.8", peer_port = "32380", port = "32379" }, ]' -s 'values.ds_master.ip="10.3.0.8"' -s 'values.ds_master.port="12123"' -s 'values.function_master.ip="10.3.0.8"' -s 'values.function_master.global_scheduler_port="22770"'
+
+OR
+
+mkdir -p /etc/yuanrong/ && cat << EOF > /etc/yuanrong/config.toml && yr start
+[values.etcd]
+address = [
+    { ip = "10.3.0.8", peer_port = "32380", port = "32379" },
+]
+
+[values.ds_master]
+ip = "10.3.0.8"
+port = "12123"
+
+[values.function_master]
+ip = "10.3.0.8"
+global_scheduler_port = "22770"
+
+EOF
+
+OR
+
+yr start --master_address http://10.3.0.8:22770
+
+NOTE: If you have your own config file or additional -s overrides, merge them with the generated config and include the merged --config/-s options in the yr start command.
+
+❕Check logs in /tmp/yr25.TnW8fCFT/20261202_143956/logs for details.

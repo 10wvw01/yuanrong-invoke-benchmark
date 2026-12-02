@@ -1,0 +1,4 @@
+Stage,Process,PID,Function,File,Line,Purpose,Samples,MeanInclusiveUS,MeanExclusiveUS,P50ExclusiveUS,P95ExclusiveUS,P99ExclusiveUS,MaxExclusiveUS,StageContributionPct,OnCPUUS,RunnableUS,OtherOffCPUUS,BlockedUS
+M03-A,A,8298,YR::Libruntime::FSIntfImpl::InvokeAsync,src/libruntime/fsclient/fs_intf_impl.cpp,444,构建追踪和 WiredRequest，登记请求并提交消息,1000,65.459385,65.459385,33.662,220.34949999999998,393.5021,591.756,13.84449366267636,34.809552000000004,30.649832999999997,0.0,
+M03-A,A,8298,YR::Libruntime::FSClient::InvokeAsync,src/libruntime/fsclient/fs_client.cpp,87,转发至 Function System 接口实现,1000,72.88987399999999,7.430489,4.353999999999999,5.82055,42.8804,1614.884,1.5715295502865845,6.260603,1.169886,0.0,
+M03-A,A,8298,YR::Libruntime::TaskSubmitter::SendInvokeReq,src/libruntime/invokeadaptor/task_submitter.cpp,565,准备 Invoke 上下文、实例信息及回调,1000,78.940478,6.050604,4.18,10.9454,51.51959,195.842,1.2796873776520241,4.714283999999999,1.33632,0.0,
